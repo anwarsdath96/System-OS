@@ -2960,6 +2960,14 @@ body.light-mode #fitnessDomainPage .save-row button:hover{
 .execution-day-btn:hover{background:var(--surface-2);border-color:rgba(101,169,255,.45);color:var(--text);}
 .execution-day-btn.active{border-color:rgba(101,169,255,.65);background:linear-gradient(135deg,#15345a,#173a63 52%,#10253d);color:#fff;box-shadow:0 0 0 1px rgba(92,151,240,.12);}
 .execution-editor{display:none;min-height:0;flex-direction:column;gap:32px;margin-top:2px;}
+.execution-field-row{display:flex;align-items:center;gap:10px;width:auto;max-width:100%;}
+.execution-check{appearance:none;-webkit-appearance:none;width:16px;height:16px;flex:0 0 16px;margin:0;border:1px solid var(--line-strong);border-radius:4px;background:var(--surface-2);cursor:pointer;position:relative;outline:none;}
+.execution-check:checked{background:var(--accent);border-color:var(--accent);}
+.execution-check:checked::after{content:"";position:absolute;left:4px;top:1px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);}
+.execution-check:focus-visible{box-shadow:0 0 0 3px rgba(72,134,204,.16);}
+body.light-mode .execution-check{background:#fff;border-color:#c6d3e1;}
+body.light-mode .execution-check:checked{background:var(--accent);border-color:var(--accent);}
+
 .execution-editor.active{display:flex;}
 .execution-group{display:flex;flex-direction:column;align-items:flex-start;gap:10px;}
 .execution-text{display:block;width:250px;max-width:100%;height:38px;min-height:38px;resize:none;overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface-3);color:var(--text);padding:8px 10px;font:inherit;font-size:13px;line-height:1.4;outline:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.02);}
@@ -3760,16 +3768,16 @@ body.light-mode .execution-text::placeholder{color:#9aa7b7;}
             </div>
             <div class="execution-editor" id="executionEditor">
               <div class="execution-group">
-                <textarea class="execution-text" id="executionText1" placeholder=""></textarea>
+                <div class="execution-field-row"><input type="checkbox" class="execution-check" id="executionCheck1" aria-label="Mark text block 1 complete"><textarea class="execution-text" id="executionText1" placeholder=""></textarea></div>
               </div>
               <div class="execution-group">
-                <textarea class="execution-text" id="executionText2" placeholder=""></textarea>
-                <textarea class="execution-text" id="executionText3" placeholder=""></textarea>
+                <div class="execution-field-row"><input type="checkbox" class="execution-check" id="executionCheck2" aria-label="Mark text block 2 complete"><textarea class="execution-text" id="executionText2" placeholder=""></textarea></div>
+                <div class="execution-field-row"><input type="checkbox" class="execution-check" id="executionCheck3" aria-label="Mark text block 3 complete"><textarea class="execution-text" id="executionText3" placeholder=""></textarea></div>
               </div>
               <div class="execution-group">
-                <textarea class="execution-text" id="executionText4" placeholder=""></textarea>
-                <textarea class="execution-text" id="executionText5" placeholder=""></textarea>
-                <textarea class="execution-text" id="executionText6" placeholder=""></textarea>
+                <div class="execution-field-row"><input type="checkbox" class="execution-check" id="executionCheck4" aria-label="Mark text block 4 complete"><textarea class="execution-text" id="executionText4" placeholder=""></textarea></div>
+                <div class="execution-field-row"><input type="checkbox" class="execution-check" id="executionCheck5" aria-label="Mark text block 5 complete"><textarea class="execution-text" id="executionText5" placeholder=""></textarea></div>
+                <div class="execution-field-row"><input type="checkbox" class="execution-check" id="executionCheck6" aria-label="Mark text block 6 complete"><textarea class="execution-text" id="executionText6" placeholder=""></textarea></div>
               </div>
               <div class="execution-save-status" id="executionSaveStatus" aria-live="polite"></div>
             </div>
@@ -3823,7 +3831,7 @@ function toggleTheme(){
 const SUPABASE_URL = "https://tgrgfksbbcvgyinipxqo.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_qXwSi3Go5Zf1ShGbg0Lb_w_5YVNlt28";
 
-const supabaseClient = (SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("PASTE_") && !SUPABASE_PUBLISHABLE_KEY.includes("PASTE_"))
+const supabaseClient = (window.supabase && SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("PASTE_") && !SUPABASE_PUBLISHABLE_KEY.includes("PASTE_"))
   ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
       auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: true }
     })
@@ -3881,6 +3889,7 @@ let currentItem = 0;
 let workspaceMode = "overview";
 let selectedDate = getDateString(new Date());
 let currentPage = "entry";
+let dataLoadError = false; // prevents destructive saves after failed reads
 let entryHub = blankEntryHub();
 function blankEntryHub(){
   return {
@@ -4015,6 +4024,7 @@ async function submitAuth(){
 
 async function logout(){
   if(!supabaseClient) return;
+  if(!protectUnsavedChanges("log out")) return;
   await supabaseClient.auth.signOut();
   currentUser=null;
   document.getElementById("userEmail").textContent="";
@@ -4038,6 +4048,7 @@ function renderMobileDrawer(){
   engines.forEach(([,fn],i)=>document.getElementById("mEngine"+i).onclick=fn);
 }
 async function setMobileTab(tab){
+  if(tab!==mobileTab && !protectUnsavedChanges("switch mobile tabs")) return;
   mobileTab=tab;
   document.body.classList.toggle("mobile-tab-home", tab==="home");
   ["mobileNavEntry","mobileNavHome","mobileNavStats"].forEach(id=>{
@@ -4152,6 +4163,8 @@ async function getEntries(systemName, startDate=null, endDate=null){
 }
 async function getEntriesExact(systemName, startDate=null, endDate=null){
   if(!currentUser) return {};
+  if(!supabaseClient){dataLoadError=true;alert("Supabase is not configured. Data could not be loaded.");return {};}
+  try{
   let query=supabaseClient.from("system_entries").select("entry_date,data").eq("user_id",currentUser.id).eq("system",systemName);
   if(startDate) query=query.gte("entry_date",startDate);
   if(endDate) query=query.lte("entry_date",endDate);
@@ -4160,7 +4173,7 @@ async function getEntriesExact(systemName, startDate=null, endDate=null){
       .gte("entry_date",shiftDateString(startDate,-1)).lte("entry_date",shiftDateString(endDate,1));
   }
   const {data,error}=await query.order("entry_date",{ascending:true});
-  if(error){console.error(error); alert("Could not load data: "+error.message); return {};}
+  if(error){dataLoadError=true;console.error("Supabase select failed",{systemName,startDate,endDate,error}); alert("Could not load data: "+error.message); return {};}
   const mapped={};
   (data||[]).forEach(row=>{
     const key=normalizeEntryDate(row.entry_date);
@@ -4169,6 +4182,11 @@ async function getEntriesExact(systemName, startDate=null, endDate=null){
     mapped[key]=row.data;
   });
   return mapped;
+  }catch(error){
+    dataLoadError=true;console.error("Supabase load threw",{systemName,startDate,endDate,error});
+    alert("Could not load data: "+(error?.message||"Unexpected database error"));
+    return {};
+  }
 }
 
 function engineForSystem(systemName){
@@ -4184,18 +4202,55 @@ function engineForSystem(systemName){
 
 async function saveSystemEntry(systemName, date, payload){
   if(!currentUser){alert("Please log in first.");return false;}
-  const {error}=await supabaseClient.from("system_entries").upsert({
-    user_id:currentUser.id,
-    engine:engineForSystem(systemName),
-    system:systemName,
-    entry_date:date,
-    data:payload
-  },{onConflict:"user_id,system,entry_date"});
-  if(error){console.error(error);alert("Could not save data: "+error.message);return false;}
-  return true;
+  if(!supabaseClient){alert("Supabase is not configured. Data was not saved.");return false;}
+  if(dataLoadError){alert("A data load failed earlier. Reload this workspace before saving to avoid overwriting data.");return false;}
+  if(!systemName || !/^\d{4}-\d{2}-\d{2}$/.test(String(date||"")) || !payload || typeof payload!=="object" || Array.isArray(payload)){
+    console.error("Rejected invalid save payload", {systemName,date,payload});
+    alert("Could not save data: invalid system, date, or payload.");
+    return false;
+  }
+  try{
+    const {error}=await supabaseClient.from("system_entries").upsert({
+      user_id:currentUser.id,
+      engine:engineForSystem(systemName),
+      system:systemName,
+      entry_date:date,
+      data:payload
+    },{onConflict:"user_id,system,entry_date"});
+    if(error){console.error("Supabase upsert failed", {systemName,date,error});alert("Could not save data: "+error.message);return false;}
+    return true;
+  }catch(error){
+    console.error("Supabase upsert threw", {systemName,date,error});
+    alert("Could not save data: "+(error?.message||"Unexpected database error"));
+    return false;
+  }
+}
+async function deleteSystemEntry(systemName,date){
+  if(!currentUser){alert("Please log in first.");return false;}
+  if(!supabaseClient){alert("Supabase is not configured. Data was not changed.");return false;}
+  if(dataLoadError){alert("A data load failed earlier. Reload this workspace before clearing data to avoid deleting records based on incomplete data.");return false;}
+  if(!systemName || !/^\d{4}-\d{2}-\d{2}$/.test(String(date||""))){
+    console.error("Rejected invalid delete request",{systemName,date});
+    alert("Could not clear data: invalid system or date.");
+    return false;
+  }
+  try{
+    const {error}=await supabaseClient.from("system_entries").delete()
+      .eq("user_id",currentUser.id).eq("system",systemName).eq("entry_date",date);
+    if(error){console.error("Supabase delete failed",{systemName,date,error});alert("Could not clear data: "+error.message);return false;}
+    return true;
+  }catch(error){
+    console.error("Supabase delete threw",{systemName,date,error});
+    alert("Could not clear data: "+(error?.message||"Unexpected database error"));
+    return false;
+  }
+}
+async function saveOrClearSystemEntry(systemName,date,payload,hasData){
+  return hasData ? saveSystemEntry(systemName,date,payload) : deleteSystemEntry(systemName,date);
 }
 
 function selectLayer(layer){
+  if(layer!==currentLayer && !protectUnsavedChanges("switch engines")) return;
   document.body.classList.remove("os-health-mode");
   osMode=false;
   const osPage=document.getElementById("osPage");
@@ -4281,6 +4336,7 @@ function ensureOSNotes(){
   return notes;
 }
 async function loadOSNotes(){
+  dataLoadError=false;
   const box=document.getElementById("osNotesText");
   if(!box || !currentUser) return;
   const rows=await getEntries("Notes",OS_NOTES_DATE,OS_NOTES_DATE);
@@ -4288,6 +4344,7 @@ async function loadOSNotes(){
   box.value=saved?.text||"";
 }
 function flashSaved(btn){
+  if(typeof setSaveStatus==="function") setSaveStatus("saved");
   if(!btn) return;
   btn.disabled=false;
   btn.classList.add("saved");
@@ -4296,10 +4353,30 @@ function flashSaved(btn){
   btn._savedTimer=setTimeout(()=>{btn.classList.remove("saved");btn.textContent="Save";},900);
 }
 
+/* Navigation guard: never silently discard an unsaved form. */
+function protectUnsavedChanges(actionLabel="navigate"){
+  if(manualSaveInProgress){
+    alert("A save is in progress. Please wait before you "+actionLabel+".");
+    return false;
+  }
+  if(saveStatus==="dirty" || saveStatus==="error"){
+    const promptText=saveStatus==="error"
+      ? "The previous save failed. Leave this workspace and discard the unsaved changes?"
+      : "You have unsaved changes. Leave this workspace and discard them?";
+    if(!confirm(promptText)) return false;
+    changesDuringSave=false;
+    setSaveStatus("saved");
+  }
+  return true;
+}
+
+
 /* ==============================
    MANUAL SAVE + STATUS CIRCLE (Ctrl+Enter)
    ============================== */
 let saveStatus = "saved"; // saved | dirty | saving | error
+let manualSaveInProgress = false;
+let changesDuringSave = false;
 function setSaveStatus(state){
   saveStatus = state;
   const el = document.getElementById("saveStatusCircle");
@@ -4311,24 +4388,32 @@ function setSaveStatus(state){
   el.setAttribute("aria-label", "Save status: " + (titles[state] || state));
 }
 function markDirty(){
-  // New change detected — go grey and wait for Ctrl+Enter
-  if(saveStatus !== "saving") setSaveStatus("dirty");
+  // Changes made while a save is in-flight are queued for a second write.
+  if(manualSaveInProgress){changesDuringSave=true;return;}
+  setSaveStatus("dirty");
 }
 async function triggerManualSave(){
-  if(saveStatus !== "dirty") return;
-  setSaveStatus("saving");
-  const start = Date.now();
-  const MIN_ANIM_MS = 700; // ensure the ring animation is always visible and consistent
+  if(saveStatus !== "dirty" || manualSaveInProgress) return;
+  manualSaveInProgress=true;
+  let finalOk=true;
+  const MIN_ANIM_MS = 700;
   try{
-    const ok = await performAutoSave();
-    const elapsed = Date.now() - start;
-    if(elapsed < MIN_ANIM_MS) await new Promise(r => setTimeout(r, MIN_ANIM_MS - elapsed));
-    setSaveStatus(ok ? "saved" : "error");
-  }catch(e){
-    console.error(e);
-    const elapsed = Date.now() - start;
-    if(elapsed < MIN_ANIM_MS) await new Promise(r => setTimeout(r, MIN_ANIM_MS - elapsed));
-    setSaveStatus("error");
+    do{
+      changesDuringSave=false;
+      setSaveStatus("saving");
+      const start=Date.now();
+      let ok=false;
+      try{ok=!!(await performAutoSave());}
+      catch(e){console.error("Manual save failed",e);ok=false;}
+      const elapsed=Date.now()-start;
+      if(elapsed<MIN_ANIM_MS) await new Promise(r=>setTimeout(r,MIN_ANIM_MS-elapsed));
+      finalOk=finalOk && ok;
+      // Repeat if any input changed while the prior write was in progress.
+    }while(changesDuringSave && finalOk);
+    setSaveStatus(finalOk ? "saved" : "error");
+  }finally{
+    manualSaveInProgress=false;
+    if(changesDuringSave){setSaveStatus("dirty");}
   }
 }
 // Ctrl+Enter (or Cmd+Enter) to save
@@ -4441,8 +4526,9 @@ async function performAutoSave(){
     console.warn("Auto-save: visible Notes/Definition editor detected but no save path matched. currentPage=", currentPage, "domainSection=", domainSection, "definitionSystem=", definitionSystem);
     return false;
   }
-  // Generic: if nothing matched, treat as success (no-op for other views)
-  return true;
+  // Never report success for a save request that did not match a persistence route.
+  console.warn("Manual save: no persistence route matched the active workspace.");
+  return false;
 }
 
 // Hook textareas and domain forms so changes mark dirty (grey circle)
@@ -4526,6 +4612,7 @@ async function showOSNotes(){
   await loadOSNotes();
 }
 function selectOS(){
+  if(!osMode && !protectUnsavedChanges("open OS Health")) return;
   document.body.classList.add("os-health-mode");
   osMode=true;
   osSection="timeline";
@@ -4672,6 +4759,7 @@ function renderSidebar(){
   });
 }
 function selectEntry(){
+  if(workspaceMode!=="entry" && !protectUnsavedChanges("open Entry")) return;
   if(currentLayer===3){ selectDomainSection("entry"); return; }
   workspaceMode="entry";
   currentPage="entry";
@@ -4681,6 +4769,7 @@ function selectEntry(){
   renderSidebar(); renderWorkspace();
 }
 function selectOutcome(){
+  if(workspaceMode!=="outcomes" && !protectUnsavedChanges("open Outcomes")) return;
   workspaceMode="outcomes";
   currentPage="dashboard";
   currentItem=0;
@@ -4689,6 +4778,7 @@ function selectOutcome(){
   renderSidebar(); renderWorkspace();
 }
 function selectItem(item){
+  if(item!==currentItem && !protectUnsavedChanges("switch workspaces")) return;
   currentItem=item;
   if(currentLayer===3 && item>0){
     domainSection="entry";
@@ -5270,7 +5360,9 @@ function updateExecutionDateLabel(){
   if(label) label.textContent=executionSelectedOffset===null?executionDateLabel(0):executionDateLabel(executionSelectedOffset);
 }
 async function openExecutionDay(offset){
+  if(executionSelectedOffset!==null && offset!==executionSelectedOffset && !protectUnsavedChanges("switch Execution days")) return;
   executionSelectedOffset=offset;
+  dataLoadError=false;
   updateExecutionDateLabel();
   const editor=document.getElementById("executionEditor");
   if(editor) editor.classList.add("active");
@@ -5282,18 +5374,24 @@ async function openExecutionDay(offset){
   const rows=await getEntriesExact("Execution",dayKey,dayKey);
   const payload=rows[dayKey]||{};
   const texts=Array.isArray(payload.texts)?payload.texts:[];
+  const checked=Array.isArray(payload.checked)?payload.checked:[];
   for(let i=1;i<=6;i++){
     const field=document.getElementById(`executionText${i}`);
+    const checkbox=document.getElementById(`executionCheck${i}`);
     if(field) field.value=texts[i-1]||"";
+    if(checkbox) checkbox.checked=!!checked[i-1];
   }
   setSaveStatus("saved");
 }
 async function saveExecutionDay(){
   if(executionSelectedOffset===null) return false;
   const date=executionDateKey(executionSelectedOffset);
-  const texts=[];
-  for(let i=1;i<=6;i++) texts.push(document.getElementById(`executionText${i}`)?.value||"");
-  const ok=await saveSystemEntry("Execution",date,{texts});
+  const texts=[], checked=[];
+  for(let i=1;i<=6;i++){
+    texts.push(document.getElementById(`executionText${i}`)?.value||"");
+    checked.push(!!document.getElementById(`executionCheck${i}`)?.checked);
+  }
+  const ok=await saveSystemEntry("Execution",date,{texts,checked});
   const status=document.getElementById("executionSaveStatus");
   if(status) status.textContent=ok?"Saved":"Save failed";
   return !!ok;
@@ -5303,10 +5401,18 @@ async function saveExecutionDay(){
 document.querySelectorAll("#executionEditor .execution-text").forEach(field=>{
   field.addEventListener("input",markDirty);
 });
+document.querySelectorAll("#executionEditor .execution-check").forEach(check=>{
+  check.addEventListener("change",()=>{
+    markDirty();
+    // Persist checkbox completion immediately; text edits still use Ctrl+Enter.
+    triggerManualSave();
+  });
+});
 
 
 async function renderWorkspace(){
   if(osMode || !currentUser) return;
+  dataLoadError=false;
   const systemPage=document.getElementById("systemPage");
   const domainShell=document.getElementById("domainWorkspaceShell");
   if(domainShell) domainShell.classList.add("is-domain-active");
@@ -5641,6 +5747,7 @@ const DEFINITION_DATE="1970-01-01";
 const NOTES_DATE="1970-01-03";
 let definitionSystem="";
 async function openSystemDefinition(name){
+  dataLoadError=false;
   definitionSystem=name||currentEntrySystem();
   if(!definitionSystem) return;
   workspaceMode="system";
@@ -5676,7 +5783,9 @@ async function saveSystemDefinition(){
   }
 }
 async function showPage(page){
-  if(osMode)return; currentPage=page;
+  if(osMode)return;
+  if(page!==currentPage && !protectUnsavedChanges("switch pages")) return;
+  currentPage=page;
   if(page!=="entry"){
     workspaceMode="system";
     if(currentItem===0) currentItem=1;
@@ -5817,6 +5926,7 @@ function chooseHubSleepQuality(value){entryHub.Sleep.quality=String(value);close
 function chooseHubSleepBand(band){entryHub.Sleep.durationBand=band;closeNotionSelects();setEntrySavedState(false);markDirty();renderEntryHub();}
 function chooseHubSleepWake(time){entryHub.Sleep.wakeTime=time;closeNotionSelects();setEntrySavedState(false);markDirty();renderEntryHub();}
 async function loadEntryHub(){
+  dataLoadError=false;
   if(currentLayer===2){
     entryOutcomes=blankOutcomes();
     const outcomeData=(await getEntries(currentOutcomeSystem(),selectedDate,selectedDate))[selectedDate];
@@ -5827,6 +5937,7 @@ async function loadEntryHub(){
     renderEntryHub();
     renderOutcomeHub();
     setEntrySavedState(false);
+    setSaveStatus("saved");
     syncSelectedDateTick();
     return;
   }
@@ -5905,80 +6016,83 @@ async function saveEntryHub(silent=false){
   const writes=[];
   if(currentLayer===2){
     const outcomeScores={};
-    let hasOutcomes=false;
     Object.keys(entryOutcomes).forEach(key=>{
-      if(entryOutcomes[key]!==""){outcomeScores[key]=Number(entryOutcomes[key]);hasOutcomes=true;}
+      if(entryOutcomes[key]!=="") outcomeScores[key]=Number(entryOutcomes[key]);
     });
-    if(!hasOutcomes){
-      if(!silent) alert("Select at least one outcome before saving.");
-      return silent ? true : false;
+    const hasOutcomes=Object.keys(outcomeScores).length>0;
+    const ok=await saveOrClearSystemEntry(currentOutcomeSystem(),selectedDate,{scores:outcomeScores,scope:productivityEntryView},hasOutcomes);
+    if(ok){
+      await renderDateStrip("entryHubDateStrip");
+      if(!silent) flashSaved(document.getElementById("saveEntryHubBtn"));
+      setEntrySavedState(true);
+      setSaveStatus("saved");
+    }else{
+      setEntrySavedState(false);setSaveStatus("error");
     }
-    writes.push(saveSystemEntry(currentOutcomeSystem(),selectedDate,{scores:outcomeScores,scope:productivityEntryView}));
-    const results = await Promise.all(writes);
-    await renderDateStrip("entryHubDateStrip");
-    if(!silent) flashSaved(document.getElementById("saveEntryHubBtn"));
-    setEntrySavedState(true);
-    return results.every(Boolean);
+    return !!ok;
   }
-  // Partial saves allowed
-  if(entryHub.Morning.value) writes.push(saveSystemEntry("Morning",selectedDate,{value:entryHub.Morning.value}));
-  if(entryHub.Night.value) writes.push(saveSystemEntry("Night",selectedDate,{value:entryHub.Night.value}));
-  if(entryHub.Sleep.durationBand || entryHub.Sleep.quality || entryHub.Sleep.wakeTime){
-    const band=sleepDurationBands[entryHub.Sleep.durationBand];
-    writes.push(saveSystemEntry("Sleep",selectedDate,{
-      hours: band ? band.hours : null,
-      durationBand: entryHub.Sleep.durationBand || "",
-      quality: entryHub.Sleep.quality ? parseInt(entryHub.Sleep.quality) : null,
-      wakeTime: entryHub.Sleep.wakeTime || ""
-    }));
-  }
-  if(entryHub.Workout.gym || entryHub.Workout.cardio || entryHub.Workout.calisthenics){
-    const existing=(await getEntries("Workout",selectedDate,selectedDate))[selectedDate]||{};
-    writes.push(saveSystemEntry("Workout",selectedDate,{
-      gym: entryHub.Workout.gym || "",
-      gymTime: entryHub.Workout.gym==="yes" ? (existing.gymTime||"") : "",
-      cardio: entryHub.Workout.cardio || "",
-      cardioTime: entryHub.Workout.cardio==="yes" ? (existing.cardioTime||null) : null,
-      calisthenics: entryHub.Workout.calisthenics || ""
-    }));
-  }
-  if(entryHub.Meditation.morning || entryHub.Meditation.night){
-    const existing=(await getEntries("Meditation",selectedDate,selectedDate))[selectedDate]||{};
-    writes.push(saveSystemEntry("Meditation",selectedDate,{
-      morning: entryHub.Meditation.morning || "",
-      morningTime: entryHub.Meditation.morning==="yes" ? (existing.morningTime||null) : null,
-      night: entryHub.Meditation.night || "",
-      nightTime: entryHub.Meditation.night==="yes" ? (existing.nightTime||null) : null
-    }));
-  }
+  // Save or clear each personal tracker explicitly. Previously, empty fields were
+  // omitted from the write payload, so users could clear a value in the UI but
+  // the old Supabase value silently remained.
+  writes.push(saveOrClearSystemEntry("Morning",selectedDate,{value:entryHub.Morning.value},!!entryHub.Morning.value));
+  writes.push(saveOrClearSystemEntry("Night",selectedDate,{value:entryHub.Night.value},!!entryHub.Night.value));
+  const sleepBand=sleepDurationBands[entryHub.Sleep.durationBand];
+  const sleepPayload={
+    hours:sleepBand?sleepBand.hours:null,
+    durationBand:entryHub.Sleep.durationBand||"",
+    quality:entryHub.Sleep.quality?parseInt(entryHub.Sleep.quality):null,
+    wakeTime:entryHub.Sleep.wakeTime||""
+  };
+  const hasSleep=!!(entryHub.Sleep.durationBand||entryHub.Sleep.quality||entryHub.Sleep.wakeTime);
+  writes.push(saveOrClearSystemEntry("Sleep",selectedDate,sleepPayload,hasSleep));
+  const existingWorkout=(await getEntries("Workout",selectedDate,selectedDate))[selectedDate]||{};
+  const workoutPayload={
+    gym:entryHub.Workout.gym||"",
+    gymTime:entryHub.Workout.gym==="yes"?(existingWorkout.gymTime||""):"",
+    cardio:entryHub.Workout.cardio||"",
+    cardioTime:entryHub.Workout.cardio==="yes"?(existingWorkout.cardioTime||null):null,
+    calisthenics:entryHub.Workout.calisthenics||""
+  };
+  const hasWorkout=!!(entryHub.Workout.gym||entryHub.Workout.cardio||entryHub.Workout.calisthenics);
+  writes.push(saveOrClearSystemEntry("Workout",selectedDate,workoutPayload,hasWorkout));
+  const existingMeditation=(await getEntries("Meditation",selectedDate,selectedDate))[selectedDate]||{};
+  const meditationPayload={
+    morning:entryHub.Meditation.morning||"",
+    morningTime:entryHub.Meditation.morning==="yes"?(existingMeditation.morningTime||null):null,
+    night:entryHub.Meditation.night||"",
+    nightTime:entryHub.Meditation.night==="yes"?(existingMeditation.nightTime||null):null
+  };
+  const hasMeditation=!!(entryHub.Meditation.morning||entryHub.Meditation.night);
+  writes.push(saveOrClearSystemEntry("Meditation",selectedDate,meditationPayload,hasMeditation));
   ["Diet","Scrolling","Journaling","Stillness"].forEach(name=>{
-    if(entryHub[name].value) writes.push(saveSystemEntry(name,selectedDate,{value:entryHub[name].value}));
+    const value=entryHub[name].value||"";
+    writes.push(saveOrClearSystemEntry(name,selectedDate,{value},!!value));
   });
-  if(entryHub.NoPMO.value){
-    if(entryHub.NoPMO.value==="no" && !entryHub.NoPMO.tier && !silent){
-      alert("Please select Beta or Alpha for NoPMO.");
-      return false;
-    }
-    writes.push(saveSystemEntry("NoPMO",selectedDate,{
-      value: entryHub.NoPMO.value,
-      tier: entryHub.NoPMO.value==="no" ? (entryHub.NoPMO.tier||"") : ""
-    }));
+  const noPMOPayload={value:entryHub.NoPMO.value||"",tier:entryHub.NoPMO.value==="no"?(entryHub.NoPMO.tier||""):""};
+  const hasNoPMO=!!entryHub.NoPMO.value;
+  if(hasNoPMO && noPMOPayload.value==="no" && !noPMOPayload.tier){
+    if(!silent) alert("Please select Beta or Alpha for NoPMO.");
+    return false;
   }
+  writes.push(saveOrClearSystemEntry("NoPMO",selectedDate,noPMOPayload,hasNoPMO));
   const outcomeScores={};
-  let hasOutcomes=false;
   Object.keys(entryOutcomes).forEach(key=>{
-    if(entryOutcomes[key]!==""){outcomeScores[key]=Number(entryOutcomes[key]);hasOutcomes=true;}
+    if(entryOutcomes[key]!=="") outcomeScores[key]=Number(entryOutcomes[key]);
   });
-  if(hasOutcomes) writes.push(saveSystemEntry("Outcomes",selectedDate,{scores:outcomeScores}));
-  if(!writes.length){
-    if(!silent) alert("Select at least one system or outcome before saving.");
-    return silent ? true : false;
+  const hasOutcomes=Object.keys(outcomeScores).length>0;
+  writes.push(saveOrClearSystemEntry("Outcomes",selectedDate,{scores:outcomeScores},hasOutcomes));
+  const results=await Promise.all(writes);
+  const ok=results.every(Boolean);
+  if(ok){
+    await renderDateStrip("entryHubDateStrip");
+    setEntrySavedState(true);
+    if(!silent) flashSaved(document.getElementById("saveEntryHubBtn"));
+    setSaveStatus("saved");
+  }else{
+    setEntrySavedState(false);
+    setSaveStatus("error");
   }
-  const results = await Promise.all(writes);
-  await renderDateStrip("entryHubDateStrip");
-  setEntrySavedState(true);
-  if(!silent) flashSaved(document.getElementById("saveEntryHubBtn"));
-  return results.every(Boolean);
+  return ok;
 }
 function startOfWeekMonday(date){
   const d=new Date(date.getFullYear(),date.getMonth(),date.getDate());
@@ -6005,6 +6119,8 @@ function currentDateStripId(){
 }
 async function onPickEntryDate(dateString, targetId){
   if(dateString>getDateString(new Date())) return;
+  if(dateString!==selectedDate && !protectUnsavedChanges("change dates")) return;
+  dataLoadError=false;
   selectedDate=dateString;
   await renderDateStrip(targetId);
   document.getElementById("currentDateLabel").innerHTML=formatDate(selectedDate);
@@ -6852,6 +6968,8 @@ function resetPlaceholderStyles(){
 // Patch selectDomainSection and renderWorkspace for Game
 const originalSelectDomainSection = selectDomainSection;
 selectDomainSection = async function(section){
+  if(section!==domainSection && !protectUnsavedChanges("switch domain sections")) return;
+  dataLoadError=false;
   domainSection = section;
   const isDomain = currentLayer === 3 && currentItem > 0;
   const name = (layerItems[3] || [])[currentItem - 1] || "";
@@ -6956,9 +7074,11 @@ async function loadWritingEntries(){
   if(entriesLoadedForUser===currentUser.id) return true;
   if(loadPromise) return loadPromise;
   loadPromise=(async()=>{
+    dataLoadError=false;
     // Read the canonical Writing records from the same Supabase table used by every
     // other Personal OS workspace.
     const dbEntries=await getEntries("Writing");
+    if(dataLoadError){console.warn("Writing data load failed; migration/cache update skipped.");return false;}
     const loaded={};
     Object.entries(dbEntries||{}).forEach(([date,payload])=>{
       const normalized=normalizeWritingRecord(date,payload);
@@ -7343,6 +7463,7 @@ async function saveFitnessNote(key){
 }
 
 async function showFitnessDomain(section){
+  dataLoadError=false;
   const shell=document.getElementById("domainWorkspaceShell");
   if(shell) shell.classList.add("is-domain-active");
   hideWorkspacePages();
