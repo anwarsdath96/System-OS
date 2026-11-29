@@ -2949,6 +2949,31 @@ body.light-mode #fitnessDomainPage .save-row button:hover{
   background:#dce9f8!important;
 }
 
+
+/* Productivity Engine — Execution workspace */
+#executionBlankPage{display:none;flex:1;min-height:0;width:100%;}
+#executionBlankPage.active{display:block;}
+.execution-shell{width:100%;min-height:100%;padding:16px 18px;border:1px solid var(--line-strong);border-radius:14px;background:var(--surface-2);display:flex;flex-direction:column;gap:12px;}
+.execution-date{font-size:14px;font-weight:650;color:var(--text);letter-spacing:-.01em;}
+.execution-day-nav{display:flex;gap:8px;align-items:center;}
+.execution-day-btn{border:1px solid var(--line-strong);background:var(--surface-3);color:var(--text-2);border-radius:8px;padding:8px 14px;font-size:12px;font-weight:600;cursor:pointer;transition:.15s;}
+.execution-day-btn:hover{background:var(--surface-2);border-color:rgba(101,169,255,.45);color:var(--text);}
+.execution-day-btn.active{border-color:rgba(101,169,255,.65);background:linear-gradient(135deg,#15345a,#173a63 52%,#10253d);color:#fff;box-shadow:0 0 0 1px rgba(92,151,240,.12);}
+.execution-editor{display:none;min-height:0;flex-direction:column;gap:32px;margin-top:2px;}
+.execution-editor.active{display:flex;}
+.execution-group{display:flex;flex-direction:column;align-items:flex-start;gap:10px;}
+.execution-text{display:block;width:250px;max-width:100%;height:38px;min-height:38px;resize:none;overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface-3);color:var(--text);padding:8px 10px;font:inherit;font-size:13px;line-height:1.4;outline:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.02);}
+.execution-text:focus{border-color:rgba(101,169,255,.65);box-shadow:0 0 0 3px rgba(72,134,204,.10);}
+.execution-save-status{min-height:14px;font-size:11px;color:var(--muted);}
+body.light-mode .execution-shell{background:var(--surface-2);border-color:var(--line-strong);}
+body.light-mode .execution-date{color:var(--text);}
+body.light-mode .execution-day-btn{background:#f5f8fb;color:#53657b;border-color:#d5dfe9;}
+body.light-mode .execution-day-btn:hover{background:#edf3fa;color:#243b58;border-color:#b9c9dc;}
+body.light-mode .execution-day-btn.active{background:#285b91;color:#fff;border-color:#285b91;}
+body.light-mode .execution-text{background:#fff;color:#243449;border-color:#d3dde8;}
+body.light-mode .execution-text::placeholder{color:#9aa7b7;}
+@media(max-width:600px){.execution-shell{padding:12px}.execution-text{width:100%;height:42px;min-height:42px}.execution-editor{gap:24px}.execution-day-btn{padding:8px 12px}}
+
 </style>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -3726,7 +3751,32 @@ body.light-mode #fitnessDomainPage .save-row button:hover{
             </div>
           </div>
         </section>
-        <section id="overviewPage" style="display:none"></section>
+        <div id="executionBlankPage" aria-label="Execution workspace">
+          <div class="execution-shell">
+            <div class="execution-date" id="executionDateLabel"></div>
+            <div class="execution-day-nav">
+              <button type="button" class="execution-day-btn" id="executionTodayBtn" onclick="openExecutionDay(0)">Today</button>
+              <button type="button" class="execution-day-btn" id="executionTomorrowBtn" onclick="openExecutionDay(1)">Tomorrow</button>
+            </div>
+            <div class="execution-editor" id="executionEditor">
+              <div class="execution-group">
+                <textarea class="execution-text" id="executionText1" placeholder=""></textarea>
+              </div>
+              <div class="execution-group">
+                <textarea class="execution-text" id="executionText2" placeholder=""></textarea>
+                <textarea class="execution-text" id="executionText3" placeholder=""></textarea>
+              </div>
+              <div class="execution-group">
+                <textarea class="execution-text" id="executionText4" placeholder=""></textarea>
+                <textarea class="execution-text" id="executionText5" placeholder=""></textarea>
+                <textarea class="execution-text" id="executionText6" placeholder=""></textarea>
+              </div>
+              <div class="execution-save-status" id="executionSaveStatus" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+
+<section id="overviewPage" style="display:none"></section>
       </div>
     </main>
   </div>
@@ -3786,10 +3836,7 @@ const personalGroups = [
   {title:"", blocks:[["Errands"]]}
 ];
 const productivityGroups = [
-  {blocks:[["Day","Week"]]},
-  {blocks:[["Bi-week","Month"]]},
-  {blocks:[["Quarter","Bi-quarter"]]},
-  {blocks:[["Year"]]}
+  {blocks:[["Execution"]]}
 ];
 const domainGroups = [
   {blocks:[["Writing","Fitness","Game"]]},
@@ -3798,7 +3845,7 @@ const domainGroups = [
 ];
 const layerItems = {
   1: [...personalGroups[0].blocks.flat(),"Errands"],
-  2: ["Day","Week","Bi-week","Month","Quarter","Bi-quarter","Year"],
+  2: ["Execution"],
   3: domainGroups.flatMap(group=>group.blocks.flat()),
   4: []
 };
@@ -4293,6 +4340,10 @@ document.addEventListener("keydown", function(e){
 });
 
 async function performAutoSave(){
+  // Execution entries use the app-wide Ctrl+Enter manual-save flow.
+  if(currentLayer===2 && workspaceMode==="system" && currentItem===1 && executionSelectedOffset!==null){
+    return await saveExecutionDay();
+  }
   const domainName = currentLayer===3 ? ((layerItems[3]||[])[currentItem-1]||"") : "";
   // Game entry — keyed by the Monday of the selected week
   if(domainName==="Game" && domainSection==="entry" && typeof gameFormData==="function"){
@@ -4585,20 +4636,10 @@ function renderSidebar(){
     return;
   }
   if(currentLayer===2){
-    let offset=1;
-    productivityGroups.forEach((group,groupIndex)=>{
-      if(groupIndex){
-        const line=document.createElement("div");
-        line.className="divider";
-        container.appendChild(line);
-      }
-      group.blocks.forEach(block=>{
-        block.forEach(name=>{
-          const index=offset++;
-          addSidebarItem(container,name,workspaceMode==="system"&&index===currentItem,()=>selectItem(index));
-        });
-      });
-    });
+    const line=document.createElement("div");
+    line.className="divider";
+    container.appendChild(line);
+    addSidebarItem(container,"Execution",workspaceMode==="system"&&currentItem===1,()=>selectItem(1));
     return;
   }
   if(currentLayer===3){
@@ -5091,7 +5132,7 @@ function resetDomainChrome(){
   if(generic) generic.style.display="none";
 }
 function hideWorkspacePages(){
-  ["todayPage","dashboardPage","analyticsPage","workoutPage","meditationPage","simpleTrackerPage","engineDashboardPage","placeholderPage","overviewPage","entryHubPage","systemDefinitionPage","mobileHomePage","gameDomainPage","writingDomainPage","fitnessDomainPage"].forEach(id=>{
+  ["todayPage","dashboardPage","analyticsPage","workoutPage","meditationPage","simpleTrackerPage","engineDashboardPage","placeholderPage","overviewPage","entryHubPage","systemDefinitionPage","mobileHomePage","executionBlankPage","gameDomainPage","writingDomainPage","fitnessDomainPage"].forEach(id=>{
     const el=document.getElementById(id); if(el) el.style.display="none";
   });
   resetDomainChrome();
@@ -5207,6 +5248,63 @@ async function selectPersonalSection(section){
   }
   await renderWorkspace();
 }
+let executionSelectedOffset=null;
+function executionDateForOffset(offset){
+  const d=new Date();
+  d.setHours(12,0,0,0);
+  d.setDate(d.getDate()+offset);
+  return d;
+}
+function executionDateKey(offset){
+  const d=executionDateForOffset(offset);
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+}
+function executionDateLabel(offset){
+  const d=executionDateForOffset(offset);
+  const monthDay=d.toLocaleDateString("en-US",{month:"long",day:"numeric"});
+  const weekday=d.toLocaleDateString("en-US",{weekday:"long"});
+  return `${monthDay} - ${weekday}`;
+}
+function updateExecutionDateLabel(){
+  const label=document.getElementById("executionDateLabel");
+  if(label) label.textContent=executionSelectedOffset===null?executionDateLabel(0):executionDateLabel(executionSelectedOffset);
+}
+async function openExecutionDay(offset){
+  executionSelectedOffset=offset;
+  updateExecutionDateLabel();
+  const editor=document.getElementById("executionEditor");
+  if(editor) editor.classList.add("active");
+  document.getElementById("executionTodayBtn")?.classList.toggle("active",offset===0);
+  document.getElementById("executionTomorrowBtn")?.classList.toggle("active",offset===1);
+  const status=document.getElementById("executionSaveStatus");
+  if(status) status.textContent="";
+  const dayKey=executionDateKey(offset);
+  const rows=await getEntriesExact("Execution",dayKey,dayKey);
+  const payload=rows[dayKey]||{};
+  const texts=Array.isArray(payload.texts)?payload.texts:[];
+  for(let i=1;i<=6;i++){
+    const field=document.getElementById(`executionText${i}`);
+    if(field) field.value=texts[i-1]||"";
+  }
+  setSaveStatus("saved");
+}
+async function saveExecutionDay(){
+  if(executionSelectedOffset===null) return false;
+  const date=executionDateKey(executionSelectedOffset);
+  const texts=[];
+  for(let i=1;i<=6;i++) texts.push(document.getElementById(`executionText${i}`)?.value||"");
+  const ok=await saveSystemEntry("Execution",date,{texts});
+  const status=document.getElementById("executionSaveStatus");
+  if(status) status.textContent=ok?"Saved":"Save failed";
+  return !!ok;
+}
+
+// Execution fields use the same global save indicator and Ctrl+Enter shortcut as the rest of the app.
+document.querySelectorAll("#executionEditor .execution-text").forEach(field=>{
+  field.addEventListener("input",markDirty);
+});
+
+
 async function renderWorkspace(){
   if(osMode || !currentUser) return;
   const systemPage=document.getElementById("systemPage");
@@ -5221,6 +5319,20 @@ async function renderWorkspace(){
   const isSleep=currentLayer===1 && systemName==="Sleep";
   hideWorkspacePages();
   hidePersonalNav();
+  const executionBlank=document.getElementById("executionBlankPage");
+  if(executionBlank) executionBlank.classList.remove("active");
+  if(currentLayer===2 && workspaceMode==="system" && currentItem===1){
+    // hideWorkspacePages() applies inline display:none; explicitly restore visibility here.
+    if(executionBlank){ executionBlank.style.display="block"; executionBlank.classList.add("active"); }
+    executionSelectedOffset=null;
+    updateExecutionDateLabel();
+    const editor=document.getElementById("executionEditor"); if(editor) editor.classList.remove("active");
+    document.getElementById("executionTodayBtn")?.classList.remove("active");
+    document.getElementById("executionTomorrowBtn")?.classList.remove("active");
+    document.getElementById("workspaceTitle").textContent="";
+    document.getElementById("workspaceSub").textContent="";
+    return;
+  }
   if(workspaceMode==="overview" || (workspaceMode!=="entry" && workspaceMode!=="outcomes" && currentItem===0 && workspaceMode!=="system")){
     document.getElementById("overviewPage").style.display="block";
     document.getElementById("workspaceTitle").textContent="";
@@ -5251,7 +5363,7 @@ async function renderWorkspace(){
   const isWorkout=currentLayer===1 && systemName==="Workout";
   const isMeditation=currentLayer===1 && systemName==="Meditation";
   const isSimpleTracker=currentLayer===1 && systemName && !configuredTrackers.includes(systemName);
-  ["todayPage","dashboardPage","analyticsPage","workoutPage","meditationPage","simpleTrackerPage","engineDashboardPage","placeholderPage","systemDefinitionPage","mobileHomePage","gameDomainPage","writingDomainPage","fitnessDomainPage"].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display="none";});
+  ["todayPage","dashboardPage","analyticsPage","workoutPage","meditationPage","simpleTrackerPage","engineDashboardPage","placeholderPage","systemDefinitionPage","mobileHomePage","executionBlankPage","gameDomainPage","writingDomainPage","fitnessDomainPage"].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display="none";});
   if(isSleep){
     document.getElementById("workspaceTitle").textContent="Sleep System";
     document.getElementById("workspaceSub").textContent="";
