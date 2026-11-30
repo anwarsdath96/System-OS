@@ -4445,7 +4445,7 @@ async function performAutoSave(){
   if(writingDefinition && defBox && (defBox.offsetParent !== null || document.getElementById("domainDefinitionEditor")?.style.display === "flex")){
     const text = defBox.value;
     const bullets = text.split(/\n/).map(line=>line.replace(/^\s*[•\-\*]\s*/,"").trim()).filter(Boolean);
-    return !!(await saveSystemEntry("Writing", DEFINITION_DATE, {text, bullets}));
+    return !!(await persistDefinitionText("Writing", text));
   }
   // Writing entry save is handled by a bridge exposed from its scoped workspace.
   const writingPage=document.getElementById("writingDomainPage");
@@ -4481,7 +4481,7 @@ async function performAutoSave(){
       const sys = definitionSystem || name;
       const text = domainTextBox.value;
       const bullets = text.split(/\n/).map(line=>line.replace(/^\s*[•\-\*]\s*/,"").trim()).filter(Boolean);
-      return !!(await saveSystemEntry(sys, DEFINITION_DATE, {text, bullets}));
+      return !!(await persistDefinitionText(sys, text));
     }
   }
   // System definition (Personal / Productivity engines)
@@ -4490,7 +4490,7 @@ async function performAutoSave(){
   if(sysDef && sysDefPage && (sysDefPage.style.display === "block" || sysDef.offsetParent !== null) && definitionSystem){
     const text = sysDef.value;
     const bullets = text.split(/\n/).map(line=>line.replace(/^\s*[•\-\*]\s*/,"").trim()).filter(Boolean);
-    const ok = await saveSystemEntry(definitionSystem, DEFINITION_DATE, {text, bullets});
+    const ok = await persistDefinitionText(definitionSystem, text);
     return !!ok;
   }
   // Fitness notes — only the active panel
@@ -5771,15 +5771,39 @@ async function saveDomainNotes(){
     flashSaved(document.getElementById("saveDomainDefinitionBtn"));
   }
 }
-async function saveSystemDefinition(){
-  if(!definitionSystem) return;
-  const domainEditor=document.getElementById("domainDefinitionEditor");
-  const useDomainEditor=domainEditor && domainEditor.style.display!=="none" && currentLayer===3;
-  const text=document.getElementById(useDomainEditor?"domainDefinitionText":"systemDefinitionText").value;
+// Definition text blocks use a single explicit save + read-back verification path.
+// This prevents the UI from showing "Saved" when the wrong editor/value was written,
+// and guards against stale definitionSystem references across workspace navigation.
+async function persistDefinitionText(systemName, text){
+  if(!systemName || typeof text!=="string") return false;
   const bullets=text.split(/\n/).map(line=>line.replace(/^\s*[•\-\*]\s*/,"").trim()).filter(Boolean);
-  if(await saveSystemEntry(definitionSystem,DEFINITION_DATE,{text,bullets})){
-    const btn=document.getElementById(useDomainEditor?"saveDomainDefinitionBtn":"saveDefinitionBtn");
-    flashSaved(btn);
+  const saved=await saveSystemEntry(systemName,DEFINITION_DATE,{text,bullets});
+  if(!saved) return false;
+  // Read back the canonical record and compare the exact text before reporting success.
+  const verify=await getEntries(systemName,DEFINITION_DATE,DEFINITION_DATE);
+  if(dataLoadError || !verify || !verify[DEFINITION_DATE] || verify[DEFINITION_DATE].text!==text){
+    console.error("Definition save verification failed",{systemName,expected:text,received:verify?.[DEFINITION_DATE]?.text});
+    return false;
+  }
+  return true;
+}
+async function saveSystemDefinition(){
+  const domainEditor=document.getElementById("domainDefinitionEditor");
+  const useDomainEditor=!!(domainEditor && domainEditor.style.display!=="none" && currentLayer===3);
+  const editorId=useDomainEditor?"domainDefinitionText":"systemDefinitionText";
+  const buttonId=useDomainEditor?"saveDomainDefinitionBtn":"saveDefinitionBtn";
+  const editor=document.getElementById(editorId);
+  const targetSystem=definitionSystem || (currentLayer===3 ? ((layerItems[3]||[])[currentItem-1]||"") : currentEntrySystem());
+  if(!editor || !targetSystem){console.warn("Definition save aborted: editor or system target missing",{editorId,targetSystem,currentLayer,currentItem});return;}
+  // Keep the canonical definition target in sync with the editor actually being saved.
+  definitionSystem=targetSystem;
+  if(await persistDefinitionText(targetSystem,editor.value)){
+    flashSaved(document.getElementById(buttonId));
+  }else{
+    const btn=document.getElementById(buttonId);
+    if(btn){btn.classList.remove("saved");btn.textContent="Save";}
+    setSaveStatus("error");
+    alert("Definition could not be verified as saved. Please try again.");
   }
 }
 async function showPage(page){
