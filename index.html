@@ -2982,6 +2982,8 @@ body.light-mode .execution-text{background:#fff;color:#243449;border-color:#d3dd
 body.light-mode .execution-text::placeholder{color:#9aa7b7;}
 @media(max-width:600px){.execution-shell{padding:12px}.execution-text{width:100%;height:42px;min-height:42px}.execution-editor{gap:24px}.execution-day-btn{padding:8px 12px}}
 
+.range-toggle .month-group-start{margin-left:8px}
+@media(max-width:560px){.range-toggle .month-group-start{margin-left:4px}}
 </style>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -5117,8 +5119,8 @@ function healthCardMarkup(barsId, labelsId, withViews=false){
         </div>
         <div class="range-toggle">
           <button class="range-btn${overviewRangeKey==="week"?" active":""}" onclick="setOverviewRange('week')">This Week</button>
-          <button class="range-btn${overviewRangeKey==="month"?" active":""}" onclick="setOverviewRange('month')">This Month</button>
           <button class="range-btn${overviewRangeKey==="last7"?" active":""}" onclick="setOverviewRange('last7')">Last 7 Days</button>
+          <button class="range-btn month-group-start${overviewRangeKey==="month"?" active":""}" onclick="setOverviewRange('month')">This Month</button>
           <button class="range-btn${overviewRangeKey==="last30"?" active":""}" onclick="setOverviewRange('last30')">Last 30 Days</button>
           <button class="range-btn${overviewRangeKey==="last90"?" active":""}" onclick="setOverviewRange('last90')">Last 90 Days</button>
         </div>
