@@ -4612,7 +4612,13 @@ document.addEventListener("input", e=>{
   if(e.target.closest("#gameDomainPage, #writingDomainPage, #fitnessDomainPage, #domainSectionPanel")) markDirty();
 });
 document.addEventListener("change", e=>{
-  if(e.target.closest("#gameDomainPage, #writingDomainPage, #fitnessDomainPage, #domainSectionPanel")) markDirty();
+  // Textareas and text inputs already mark dirty on `input`. Their `change`
+  // event fires on blur even when nothing changed after a verified save, which
+  // was incorrectly re-marking the workspace dirty and triggering the discard
+  // warning. Restrict this listener to controls whose changes may not emit input.
+  const target=e.target;
+  if(!target.matches('select, input[type="checkbox"], input[type="radio"]')) return;
+  if(target.closest("#gameDomainPage, #writingDomainPage, #fitnessDomainPage, #domainSectionPanel")) markDirty();
 });
 // Domain Engine controls use the same status-circle lifecycle as Personal Engine.
 // Only data-changing controls are covered; section navigation is intentionally excluded.
