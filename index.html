@@ -4422,6 +4422,41 @@ function markDirty(){
 }
 async function triggerManualSave(){
   if(saveStatus !== "dirty" || manualSaveInProgress) return;
+  // Domain Engine text workspaces use a direct, section-aware save on Ctrl+Enter.
+  // This avoids routing through generic autosave detection that can miss an active
+  // editor when workspace visibility/layout changes.
+  if(currentLayer===3 && domainSection!=="entry" && domainSection!=="dashboard" && domainSection!=="analytics"){
+    manualSaveInProgress=true;
+    changesDuringSave=false;
+    setSaveStatus("saving");
+    let ok=false;
+    try{
+      const domainName=(layerItems[3]||[])[currentItem-1]||"";
+      const box=document.getElementById("domainDefinitionText");
+      if(domainName && box && (domainSection==="definition" || domainSection==="notes")){
+        const text=box.value;
+        if(domainSection==="definition") ok=await persistDefinitionText(domainName,text);
+        else {
+          const target=domainName+" Notes";
+          ok=!!(await saveSystemEntry(target,NOTES_DATE,{text}));
+          if(ok){const verify=await getEntries(target,NOTES_DATE,NOTES_DATE);ok=!dataLoadError && verify?.[NOTES_DATE]?.text===text;}
+        }
+      } else if(domainName==="Fitness"){
+        const panel=document.querySelector("#fitnessDomainPage .fitness-panel.active");
+        const activeBox=panel?.querySelector("textarea");
+        if(activeBox){
+          const key=FITNESS_NOTE_KEYS.find(k=>(activeBox.id||"").includes(k))||FITNESS_NOTE_KEYS[0];
+          const target=fitnessNoteSystem(key),text=activeBox.value;
+          ok=!!(await saveSystemEntry(target,FITNESS_NOTE_DATE,{text}));
+          if(ok){const verify=await getEntries(target,FITNESS_NOTE_DATE,FITNESS_NOTE_DATE);ok=!dataLoadError && verify?.[FITNESS_NOTE_DATE]?.text===text;}
+        }
+      }
+    }catch(err){console.error("Domain Engine Ctrl+Enter save failed",err);ok=false;}
+    setSaveStatus(ok?"saved":"error");
+    manualSaveInProgress=false;
+    if(!ok) alert("Save could not be verified. Your changes remain unsaved; please retry Ctrl+Enter.");
+    return;
+  }
   manualSaveInProgress=true;
   let finalOk=true;
   const MIN_ANIM_MS = 700;
