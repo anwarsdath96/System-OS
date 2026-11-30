@@ -3934,6 +3934,7 @@ let workoutState = {gym:"",gymTime:"",cardio:"",cardioTime:null};
 let meditationState = {morning:"",morningTime:null,night:"",nightTime:null};
 let simpleTrackerState = {system:"",value:""};
 let overviewRangeDays = 7;
+let overviewRangeKey = "last7";
 let outcomeChartView = "bars";
 let overviewFocus = "system";
 let dashRangeDays = 7;
@@ -5061,7 +5062,7 @@ function overviewSystemBlocks(layer){
 }
 async function loadLayerHealthScores(layer, days=overviewRangeDays){
   const systems=overviewSystemBlocks(layer).flat();
-  const dates=dashDates(days);
+  const dates=overviewDates();
   return Promise.all(systems.map(async name=>{
     const data=await getEntries(name,dates[0],dates[dates.length-1]);
     let total=0, counted=0, logged=0;
@@ -5076,9 +5077,22 @@ async function loadLayerHealthScores(layer, days=overviewRangeDays){
     return {name, health:counted?Math.round(total/counted):0, logged};
   }));
 }
-async function setOverviewRange(days){
-  overviewRangeDays=days;
-  await renderEngineOverview();
+function overviewDates(){
+  const today=new Date();
+  if(overviewRangeKey==="week") return getCurrentWeekDates();
+  if(overviewRangeKey==="month"){
+    const start=new Date(today.getFullYear(),today.getMonth(),1);
+    const dates=[];
+    for(let d=new Date(start);d<=today;d.setDate(d.getDate()+1)){ dates.push(getDateString(d)); }
+    return dates;
+  }
+  const days=overviewRangeKey==="last7"?7:overviewRangeKey==="last30"?30:90;
+  return getDateRange(days);
+}
+function setOverviewRange(key){
+  overviewRangeKey=key;
+  overviewRangeDays=overviewDates().length;
+  renderEngineOverview();
 }
 function healthCardMarkup(barsId, labelsId, withViews=false){
   const views=withViews?`<div class="chart-view-toggle">
@@ -5102,8 +5116,11 @@ function healthCardMarkup(barsId, labelsId, withViews=false){
           ${views}
         </div>
         <div class="range-toggle">
-          <button class="range-btn${overviewRangeDays===7?" active":""}" onclick="setOverviewRange(7)">This week</button>
-          <button class="range-btn${overviewRangeDays===30?" active":""}" onclick="setOverviewRange(30)">Last 30 days</button>
+          <button class="range-btn${overviewRangeKey==="week"?" active":""}" onclick="setOverviewRange('week')">This Week</button>
+          <button class="range-btn${overviewRangeKey==="month"?" active":""}" onclick="setOverviewRange('month')">This Month</button>
+          <button class="range-btn${overviewRangeKey==="last7"?" active":""}" onclick="setOverviewRange('last7')">Last 7 Days</button>
+          <button class="range-btn${overviewRangeKey==="last30"?" active":""}" onclick="setOverviewRange('last30')">Last 30 Days</button>
+          <button class="range-btn${overviewRangeKey==="last90"?" active":""}" onclick="setOverviewRange('last90')">Last 90 Days</button>
         </div>
       </div>
       <div class="health-chart">
@@ -5167,7 +5184,7 @@ function lineSegments(values){
   return segs.map(seg=>`M ${seg.join(" L ")}`).join(" ");
 }
 async function renderOutcomeLineChart(){
-  const dates=dashDates(overviewRangeDays);
+  const dates=overviewDates();
   const data=await getEntries(currentOutcomeSystem(),dates[0],dates[dates.length-1]);
   const groups=currentOutcomeGroups();
   const good=groups[0].items, bad=groups[1].items, focus=(groups[2]&&groups[2].items)||[];
@@ -5232,13 +5249,13 @@ function paintHealthChart(barsId, labelsId, scores, blocks){
   labels.innerHTML=blocks.map((block,index)=>{
     const names=block.map(name=>{
       const s=byName[name]||{logged:0};
-      return `<span title="${s.logged} of ${overviewRangeDays} days logged">${name}</span>`;
+      return `<span title="${s.logged} of ${overviewDates().length} days logged">${name}</span>`;
     }).join("");
     return (index?`<span class="gap"></span>`:"")+names;
   }).join("");
 }
 async function loadOutcomeHealthScores(days=overviewRangeDays){
-  const dates=dashDates(days);
+  const dates=overviewDates();
   const data=await getEntries(currentOutcomeSystem(),dates[0],dates[dates.length-1]);
   const tone={};
   currentOutcomeGroups().forEach(group=>group.items.forEach(name=>tone[name]=group.tone));
