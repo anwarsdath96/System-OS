@@ -4210,14 +4210,42 @@ async function saveSystemEntry(systemName, date, payload){
     return false;
   }
   try{
-    const {error}=await supabaseClient.from("system_entries").upsert({
+    const record={
       user_id:currentUser.id,
       engine:engineForSystem(systemName),
       system:systemName,
       entry_date:date,
       data:payload
-    },{onConflict:"user_id,system,entry_date"});
+    };
+    const {error}=await supabaseClient.from("system_entries").upsert(record,{onConflict:"user_id,system,entry_date"});
     if(error){console.error("Supabase upsert failed", {systemName,date,error});alert("Could not save data: "+error.message);return false;}
+
+    // Verify every save by reading the exact canonical row back from Supabase.
+    // This protects all Domain Engine text blocks and trackers from false Saved states,
+    // stale values, or writes routed to the wrong system/date.
+    const {data:stored,error:verifyError}=await supabaseClient.from("system_entries")
+      .select("data,engine,system,entry_date")
+      .eq("user_id",currentUser.id)
+      .eq("system",systemName)
+      .eq("entry_date",date)
+      .maybeSingle();
+    if(verifyError){
+      console.error("Save read-back verification failed",{systemName,date,verifyError});
+      alert("Data was submitted, but verification failed. Please retry and confirm the saved entry.");
+      return false;
+    }
+    const normalize=(value)=>{
+      if(Array.isArray(value)) return value.map(normalize);
+      if(value && typeof value==="object") return Object.fromEntries(Object.keys(value).sort().map(k=>[k,normalize(value[k])]));
+      return value;
+    };
+    const expected=JSON.stringify(normalize(payload));
+    const actual=JSON.stringify(normalize(stored?.data));
+    if(!stored || stored.system!==systemName || stored.entry_date!==date || actual!==expected){
+      console.error("Save verification mismatch",{systemName,date,expected,actual,stored});
+      alert("Save verification failed: the stored data does not exactly match your latest changes. Please retry.");
+      return false;
+    }
     return true;
   }catch(error){
     console.error("Supabase upsert threw", {systemName,date,error});
@@ -5767,7 +5795,8 @@ async function openSystemDefinition(name){
 async function saveDomainNotes(){
   const name=(layerItems[3]||[])[currentItem-1]||"Game";
   const text=document.getElementById("domainDefinitionText").value;
-  if(await saveSystemEntry(name+" Notes",NOTES_DATE,{text})){
+  const target=name+" Notes";
+  if(await saveSystemEntry(target,NOTES_DATE,{text})){
     flashSaved(document.getElementById("saveDomainDefinitionBtn"));
   }
 }
