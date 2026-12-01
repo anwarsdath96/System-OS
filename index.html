@@ -2966,11 +2966,6 @@ body.light-mode #fitnessDomainPage .save-row button:hover{
 .execution-week-text:focus{border-color:rgba(101,169,255,.65);box-shadow:0 0 0 3px rgba(72,134,204,.10);}
 body.light-mode .execution-arrow-btn{background:#f5f8fb;color:#53657b;border-color:#d5dfe9;}
 body.light-mode .execution-week-text{background:#fff;color:#243449;border-color:#d3dde8;}
-.execution-notes-card{width:100%;min-height:230px;margin-top:4px;}
-.execution-notes-editor{display:flex;flex:1;min-height:0;flex-direction:column;}
-.execution-notes-text{display:block;width:100%;flex:1;min-height:170px;resize:vertical;border:1px solid var(--line);border-radius:8px;background:var(--surface-3);color:var(--text);padding:10px;font:inherit;font-size:13px;line-height:1.45;outline:none;}
-.execution-notes-text:focus{border-color:rgba(101,169,255,.65);box-shadow:0 0 0 3px rgba(72,134,204,.10);}
-body.light-mode .execution-notes-text{background:#fff;color:#243449;border-color:#d3dde8;}
 @media(max-width:850px){.execution-shell{align-items:stretch}.execution-card{width:min(100%,500px);min-height:auto}.execution-week-text{min-height:250px;}}
 .execution-date{font-size:14px;font-weight:650;color:var(--text);letter-spacing:-.01em;}
 .execution-day-nav{display:flex;gap:8px;align-items:center;}
@@ -3831,12 +3826,6 @@ body.light-mode .execution-text::placeholder{color:#9aa7b7;}
                 <textarea class="execution-week-text" id="monthlyExecutionText" placeholder=""></textarea>
               </div>
             </div>
-            <div class="execution-card execution-notes-card">
-              <div class="execution-date">Notes</div>
-              <div class="execution-notes-editor">
-                <textarea class="execution-notes-text" id="executionNotesText" placeholder=""></textarea>
-              </div>
-            </div>
           </div>
         </div>
 
@@ -4492,6 +4481,31 @@ function markDirty(){
 }
 async function triggerManualSave(){
   if(saveStatus !== "dirty" || manualSaveInProgress) return;
+
+  // Execution weekly/monthly editors use direct save + read-back verification.
+  if(currentLayer===2 && workspaceMode==="system" && currentItem===1 &&
+     (document.activeElement?.id==="weeklyExecutionText" || document.activeElement?.id==="monthlyExecutionText")){
+    const weekly=document.activeElement?.id==="weeklyExecutionText";
+    manualSaveInProgress=true; changesDuringSave=false; setSaveStatus("saving");
+    let ok=false;
+    try{
+      if(weekly){
+        const key=weeklyExecutionKey(weeklyExecutionSelectedOffset);
+        const text=document.getElementById("weeklyExecutionText")?.value||"";
+        ok=!!(await saveSystemEntry("Weekly Execution",key,{text}));
+        if(ok){const verify=await getEntriesExact("Weekly Execution",key,key);ok=!dataLoadError && verify?.[key]?.text===text;}
+      }else{
+        const key=monthlyExecutionKey(monthlyExecutionSelectedOffset);
+        const text=document.getElementById("monthlyExecutionText")?.value||"";
+        ok=!!(await saveSystemEntry("Monthly Execution",key,{text}));
+        if(ok){const verify=await getEntriesExact("Monthly Execution",key,key);ok=!dataLoadError && verify?.[key]?.text===text;}
+      }
+    }catch(err){console.error("Execution period save failed",err);ok=false;}
+    setSaveStatus(ok?"saved":"error"); manualSaveInProgress=false;
+    if(!ok) alert("Execution text could not be verified as saved. Please retry Ctrl+Enter.");
+    return;
+  }
+
   // Personal / Productivity Engine definitions — direct, reliable save on Ctrl+Enter.
   // Avoids brittle visibility checks that can miss the editor.
   if((currentLayer===1 || currentLayer===2) && currentPage==="definition"){
@@ -4607,9 +4621,6 @@ async function performAutoSave(){
   }
   if(currentLayer===2 && workspaceMode==="system" && currentItem===1 && document.activeElement?.id==="monthlyExecutionText"){
     return await saveExecutionMonth();
-  }
-  if(currentLayer===2 && workspaceMode==="system" && currentItem===1 && document.activeElement?.id==="executionNotesText"){
-    return await saveExecutionNotes();
   }
   if(currentLayer===2 && workspaceMode==="system" && currentItem===1 && executionSelectedOffset!==null){
     return await saveExecutionDay();
@@ -5636,7 +5647,7 @@ document.getElementById("weeklyExecutionText")?.addEventListener("input",markDir
 
 let monthlyExecutionSelectedOffset=0;
 function monthlyExecutionDate(offset){const d=new Date();d.setHours(12,0,0,0);d.setDate(1);d.setMonth(d.getMonth()+offset);return d;}
-function monthlyExecutionKey(offset){const d=monthlyExecutionDate(offset);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;}
+function monthlyExecutionKey(offset){const d=monthlyExecutionDate(offset);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-01`;}
 function monthlyExecutionLabel(offset){return monthlyExecutionDate(offset).toLocaleDateString("en-US",{month:"long",year:"numeric"});}
 async function openExecutionMonth(offset){
   if(monthlyExecutionSelectedOffset!==offset && (saveStatus==="dirty"||saveStatus==="error") && !protectUnsavedChanges("switch Execution months"))return;
@@ -5650,18 +5661,6 @@ async function saveExecutionMonth(){
   return !!(await saveSystemEntry("Monthly Execution",key,{text}));
 }
 document.getElementById("monthlyExecutionText")?.addEventListener("input",markDirty);
-document.getElementById("executionNotesText")?.addEventListener("input",markDirty);
-async function openExecutionNotes(){
-  const rows=await getEntriesExact("Execution Notes","notes","notes");
-  const payload=rows.notes||{};
-  const field=document.getElementById("executionNotesText");
-  if(field) field.value=payload.text||payload.texts?.[0]||"";
-}
-async function saveExecutionNotes(){
-  const text=document.getElementById("executionNotesText")?.value||"";
-  return !!(await saveSystemEntry("Execution Notes","notes",{text}));
-}
-
 // Execution fields use the same global save indicator and Ctrl+Enter shortcut as the rest of the app.
 document.querySelectorAll("#executionEditor .execution-text").forEach(field=>{
   field.addEventListener("input",markDirty);
@@ -5706,7 +5705,6 @@ async function renderWorkspace(){
     openExecutionDay(0);
     openExecutionWeek(0);
     openExecutionMonth(0);
-    openExecutionNotes();
     document.getElementById("workspaceTitle").textContent="";
     document.getElementById("workspaceSub").textContent="";
     return;
