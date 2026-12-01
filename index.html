@@ -2953,7 +2953,25 @@ body.light-mode #fitnessDomainPage .save-row button:hover{
 /* Productivity Engine — Execution workspace */
 #executionBlankPage{display:none;flex:1;min-height:0;width:100%;}
 #executionBlankPage.active{display:block;}
-.execution-shell{width:100%;min-height:100%;padding:16px 18px;border:1px solid var(--line-strong);border-radius:14px;background:var(--surface-2);display:flex;flex-direction:column;gap:12px;}
+.execution-shell{width:100%;min-height:100%;position:relative;padding:12px 14px 12px;border:1px solid var(--line-strong);border-radius:14px;background:var(--surface-2);display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;}
+.execution-card{width:350px;max-width:100%;min-height:475px;padding:18px;border:1px solid var(--line-strong);border-radius:14px;background:var(--surface-2);display:flex;flex-direction:column;gap:12px;}
+.execution-weekly-card{min-height:475px;}
+.execution-monthly-card{min-height:475px;}
+.execution-month-nav{flex-wrap:wrap;}
+.execution-week-nav{flex-wrap:wrap;}
+.execution-arrow-btn{width:32px;height:32px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface-3);color:var(--text);font-size:15px;cursor:pointer;}
+.execution-arrow-btn:hover{border-color:rgba(101,169,255,.45);background:var(--surface-2);}
+.execution-week-editor{display:flex;flex:1;min-height:0;flex-direction:column;}
+.execution-week-text{display:block;width:100%;flex:1;min-height:350px;resize:vertical;border:1px solid var(--line);border-radius:8px;background:var(--surface-3);color:var(--text);padding:10px;font:inherit;font-size:13px;line-height:1.45;outline:none;}
+.execution-week-text:focus{border-color:rgba(101,169,255,.65);box-shadow:0 0 0 3px rgba(72,134,204,.10);}
+body.light-mode .execution-arrow-btn{background:#f5f8fb;color:#53657b;border-color:#d5dfe9;}
+body.light-mode .execution-week-text{background:#fff;color:#243449;border-color:#d3dde8;}
+.execution-notes-card{width:100%;min-height:230px;margin-top:4px;}
+.execution-notes-editor{display:flex;flex:1;min-height:0;flex-direction:column;}
+.execution-notes-text{display:block;width:100%;flex:1;min-height:170px;resize:vertical;border:1px solid var(--line);border-radius:8px;background:var(--surface-3);color:var(--text);padding:10px;font:inherit;font-size:13px;line-height:1.45;outline:none;}
+.execution-notes-text:focus{border-color:rgba(101,169,255,.65);box-shadow:0 0 0 3px rgba(72,134,204,.10);}
+body.light-mode .execution-notes-text{background:#fff;color:#243449;border-color:#d3dde8;}
+@media(max-width:850px){.execution-shell{align-items:stretch}.execution-card{width:min(100%,500px);min-height:auto}.execution-week-text{min-height:250px;}}
 .execution-date{font-size:14px;font-weight:650;color:var(--text);letter-spacing:-.01em;}
 .execution-day-nav{display:flex;gap:8px;align-items:center;}
 .execution-day-btn{border:1px solid var(--line-strong);background:var(--surface-3);color:var(--text-2);border-radius:8px;padding:8px 14px;font-size:12px;font-weight:600;cursor:pointer;transition:.15s;}
@@ -2973,6 +2991,7 @@ body.light-mode .execution-check:checked{background:var(--accent);border-color:v
 .execution-text{display:block;width:250px;max-width:100%;height:38px;min-height:38px;resize:none;overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface-3);color:var(--text);padding:8px 10px;font:inherit;font-size:13px;line-height:1.4;outline:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.02);}
 .execution-text:focus{border-color:rgba(101,169,255,.65);box-shadow:0 0 0 3px rgba(72,134,204,.10);}
 .execution-save-status{min-height:14px;font-size:11px;color:var(--muted);}
+.execution-save-status{display:none !important;}
 body.light-mode .execution-shell{background:var(--surface-2);border-color:var(--line-strong);}
 body.light-mode .execution-date{color:var(--text);}
 body.light-mode .execution-day-btn{background:#f5f8fb;color:#53657b;border-color:#d5dfe9;}
@@ -3763,25 +3782,60 @@ body.light-mode .execution-text::placeholder{color:#9aa7b7;}
         </section>
         <div id="executionBlankPage" aria-label="Execution workspace">
           <div class="execution-shell">
-            <div class="execution-date" id="executionDateLabel"></div>
-            <div class="execution-day-nav">
-              <button type="button" class="execution-day-btn" id="executionTodayBtn" onclick="openExecutionDay(0)">Today</button>
-              <button type="button" class="execution-day-btn" id="executionTomorrowBtn" onclick="openExecutionDay(1)">Tomorrow</button>
+            <div class="execution-card execution-daily-card">
+              <div class="execution-date" id="executionDateLabel"></div>
+              <div class="execution-day-nav">
+                <button type="button" class="execution-day-btn" id="executionTodayBtn" onclick="openExecutionDay(0)">Today</button>
+                <button type="button" class="execution-day-btn" id="executionTomorrowBtn" onclick="openExecutionDay(1)">Tomorrow</button>
+                <button type="button" class="execution-arrow-btn" aria-label="Previous day" onclick="openExecutionDay((executionSelectedOffset ?? 0)-1)">←</button>
+                <button type="button" class="execution-arrow-btn" aria-label="Next day" onclick="openExecutionDay((executionSelectedOffset ?? 0)+1)">→</button>
+              </div>
+              <div class="execution-editor" id="executionEditor">
+                <div class="execution-group">
+                  <div class="execution-field-row"><input type="checkbox" class="execution-check" id="executionCheck1" aria-label="Mark text block 1 complete"><textarea class="execution-text" id="executionText1" placeholder=""></textarea></div>
+                </div>
+                <div class="execution-group">
+                  <div class="execution-field-row"><input type="checkbox" class="execution-check" id="executionCheck2" aria-label="Mark text block 2 complete"><textarea class="execution-text" id="executionText2" placeholder=""></textarea></div>
+                  <div class="execution-field-row"><input type="checkbox" class="execution-check" id="executionCheck3" aria-label="Mark text block 3 complete"><textarea class="execution-text" id="executionText3" placeholder=""></textarea></div>
+                </div>
+                <div class="execution-group">
+                  <div class="execution-field-row"><input type="checkbox" class="execution-check" id="executionCheck4" aria-label="Mark text block 4 complete"><textarea class="execution-text" id="executionText4" placeholder=""></textarea></div>
+                  <div class="execution-field-row"><input type="checkbox" class="execution-check" id="executionCheck5" aria-label="Mark text block 5 complete"><textarea class="execution-text" id="executionText5" placeholder=""></textarea></div>
+                  <div class="execution-field-row"><input type="checkbox" class="execution-check" id="executionCheck6" aria-label="Mark text block 6 complete"><textarea class="execution-text" id="executionText6" placeholder=""></textarea></div>
+                </div>
+                <div class="execution-save-status" id="executionSaveStatus" aria-live="polite"></div>
+              </div>
             </div>
-            <div class="execution-editor" id="executionEditor">
-              <div class="execution-group">
-                <div class="execution-field-row"><input type="checkbox" class="execution-check" id="executionCheck1" aria-label="Mark text block 1 complete"><textarea class="execution-text" id="executionText1" placeholder=""></textarea></div>
+            <div class="execution-card execution-weekly-card">
+              <div class="execution-date" id="weeklyExecutionDateLabel"></div>
+              <div class="execution-day-nav execution-week-nav">
+                <button type="button" class="execution-day-btn" id="executionThisWeekBtn" onclick="openExecutionWeek(0)">This Week</button>
+                <button type="button" class="execution-day-btn" id="executionNextWeekBtn" onclick="openExecutionWeek(1)">Next Week</button>
+                <button type="button" class="execution-arrow-btn" aria-label="Previous week" onclick="openExecutionWeek(weeklyExecutionSelectedOffset-1)">←</button>
+                <button type="button" class="execution-arrow-btn" aria-label="Next week" onclick="openExecutionWeek(weeklyExecutionSelectedOffset+1)">→</button>
               </div>
-              <div class="execution-group">
-                <div class="execution-field-row"><input type="checkbox" class="execution-check" id="executionCheck2" aria-label="Mark text block 2 complete"><textarea class="execution-text" id="executionText2" placeholder=""></textarea></div>
-                <div class="execution-field-row"><input type="checkbox" class="execution-check" id="executionCheck3" aria-label="Mark text block 3 complete"><textarea class="execution-text" id="executionText3" placeholder=""></textarea></div>
+              <div class="execution-week-editor" id="weeklyExecutionEditor">
+                <textarea class="execution-week-text" id="weeklyExecutionText" placeholder=""></textarea>
+                <div class="execution-save-status" id="weeklyExecutionSaveStatus" aria-live="polite"></div>
               </div>
-              <div class="execution-group">
-                <div class="execution-field-row"><input type="checkbox" class="execution-check" id="executionCheck4" aria-label="Mark text block 4 complete"><textarea class="execution-text" id="executionText4" placeholder=""></textarea></div>
-                <div class="execution-field-row"><input type="checkbox" class="execution-check" id="executionCheck5" aria-label="Mark text block 5 complete"><textarea class="execution-text" id="executionText5" placeholder=""></textarea></div>
-                <div class="execution-field-row"><input type="checkbox" class="execution-check" id="executionCheck6" aria-label="Mark text block 6 complete"><textarea class="execution-text" id="executionText6" placeholder=""></textarea></div>
+            </div>
+            <div class="execution-card execution-monthly-card">
+              <div class="execution-date" id="monthlyExecutionDateLabel"></div>
+              <div class="execution-day-nav execution-month-nav">
+                <button type="button" class="execution-day-btn" id="executionThisMonthBtn" onclick="openExecutionMonth(0)">This Month</button>
+                <button type="button" class="execution-day-btn" id="executionNextMonthBtn" onclick="openExecutionMonth(1)">Next Month</button>
+                <button type="button" class="execution-arrow-btn" aria-label="Previous month" onclick="openExecutionMonth(monthlyExecutionSelectedOffset-1)">←</button>
+                <button type="button" class="execution-arrow-btn" aria-label="Next month" onclick="openExecutionMonth(monthlyExecutionSelectedOffset+1)">→</button>
               </div>
-              <div class="execution-save-status" id="executionSaveStatus" aria-live="polite"></div>
+              <div class="execution-week-editor" id="monthlyExecutionEditor">
+                <textarea class="execution-week-text" id="monthlyExecutionText" placeholder=""></textarea>
+              </div>
+            </div>
+            <div class="execution-card execution-notes-card">
+              <div class="execution-date">Notes</div>
+              <div class="execution-notes-editor">
+                <textarea class="execution-notes-text" id="executionNotesText" placeholder=""></textarea>
+              </div>
             </div>
           </div>
         </div>
@@ -4325,6 +4379,19 @@ function mountOSHomeDashboard(){
     resizeFrame();
     requestAnimationFrame(resizeFrame);
     setTimeout(resizeFrame,250);
+    // Forward input/dirty and Ctrl+Enter from any future or dynamic text fields inside the Home Dashboard iframe
+    try{
+      const doc = frame.contentDocument;
+      if(doc){
+        doc.addEventListener("input", ()=> { if(typeof markDirty==="function") markDirty(); }, true);
+        doc.addEventListener("keydown", e=>{
+          if((e.ctrlKey || e.metaKey) && e.key === "Enter"){
+            e.preventDefault();
+            if(typeof triggerManualSave==="function" && saveStatus==="dirty") triggerManualSave();
+          }
+        }, true);
+      }
+    }catch(err){ console.warn("Could not attach Home Dashboard iframe save listeners", err); }
   });
   host.appendChild(frame);
   if(!osDashboardFrameResizeBound){
@@ -4425,6 +4492,49 @@ function markDirty(){
 }
 async function triggerManualSave(){
   if(saveStatus !== "dirty" || manualSaveInProgress) return;
+  // Personal / Productivity Engine definitions — direct, reliable save on Ctrl+Enter.
+  // Avoids brittle visibility checks that can miss the editor.
+  if((currentLayer===1 || currentLayer===2) && currentPage==="definition"){
+    manualSaveInProgress=true;
+    changesDuringSave=false;
+    setSaveStatus("saving");
+    let ok=false;
+    try{
+      const sysDef = document.getElementById("systemDefinitionText");
+      const target = definitionSystem || currentEntrySystem();
+      if(sysDef && target){
+        ok = await persistDefinitionText(target, sysDef.value);
+      } else {
+        console.warn("Personal definition save: missing editor or system", {sysDef:!!sysDef, target, definitionSystem, currentItem});
+      }
+    }catch(err){console.error("Personal definition Ctrl+Enter save failed",err);ok=false;}
+    setSaveStatus(ok?"saved":"error");
+    manualSaveInProgress=false;
+    if(!ok) alert("Definition could not be verified as saved. Please try again.");
+    return;
+  }
+  // OS Notes (Home / OS Health workspace)
+  if(osMode && osSection==="notes"){
+    manualSaveInProgress=true;
+    changesDuringSave=false;
+    setSaveStatus("saving");
+    let ok=false;
+    try{
+      const notesBox = document.getElementById("osNotesText");
+      if(notesBox){
+        const text = notesBox.value;
+        ok = !!(await saveSystemEntry("Notes", OS_NOTES_DATE, {text}));
+        if(ok){
+          const verify = await getEntries("Notes", OS_NOTES_DATE, OS_NOTES_DATE);
+          ok = !dataLoadError && verify?.[OS_NOTES_DATE]?.text === text;
+        }
+      }
+    }catch(err){console.error("OS Notes Ctrl+Enter save failed",err);ok=false;}
+    setSaveStatus(ok?"saved":"error");
+    manualSaveInProgress=false;
+    if(!ok) alert("Notes could not be verified as saved. Please try again.");
+    return;
+  }
   // Domain Engine text workspaces use a direct, section-aware save on Ctrl+Enter.
   // This avoids routing through generic autosave detection that can miss an active
   // editor when workspace visibility/layout changes.
@@ -4492,6 +4602,15 @@ document.addEventListener("keydown", function(e){
 
 async function performAutoSave(){
   // Execution entries use the app-wide Ctrl+Enter manual-save flow.
+  if(currentLayer===2 && workspaceMode==="system" && currentItem===1 && document.activeElement?.id==="weeklyExecutionText"){
+    return await saveExecutionWeek();
+  }
+  if(currentLayer===2 && workspaceMode==="system" && currentItem===1 && document.activeElement?.id==="monthlyExecutionText"){
+    return await saveExecutionMonth();
+  }
+  if(currentLayer===2 && workspaceMode==="system" && currentItem===1 && document.activeElement?.id==="executionNotesText"){
+    return await saveExecutionNotes();
+  }
   if(currentLayer===2 && workspaceMode==="system" && currentItem===1 && executionSelectedOffset!==null){
     return await saveExecutionDay();
   }
@@ -4524,10 +4643,10 @@ async function performAutoSave(){
   if(workspaceMode === "entry" && currentUser){
     return await saveEntryHub(true);
   }
-  // OS Notes
+  // OS Notes (Home / OS Health) — active class or active element
   const notesBox = document.getElementById("osNotesText");
   const osNotesEl = document.getElementById("osNotes");
-  if(notesBox && osNotesEl && osNotesEl.classList.contains("is-active")){
+  if(notesBox && osNotesEl && (osNotesEl.classList.contains("is-active") || document.activeElement === notesBox)){
     const ok = await saveSystemEntry("Notes", OS_NOTES_DATE, {text: notesBox.value});
     return !!ok;
   }
@@ -4550,14 +4669,16 @@ async function performAutoSave(){
       return !!(await persistDefinitionText(sys, text));
     }
   }
-  // System definition (Personal / Productivity engines)
+  // System definition (Personal / Productivity engines) — robust visibility + fallback system name
   const sysDefPage = document.getElementById("systemDefinitionPage");
   const sysDef = document.getElementById("systemDefinitionText");
-  if(sysDef && sysDefPage && (sysDefPage.style.display === "block" || sysDef.offsetParent !== null) && definitionSystem){
-    const text = sysDef.value;
-    const bullets = text.split(/\n/).map(line=>line.replace(/^\s*[•\-\*]\s*/,"").trim()).filter(Boolean);
-    const ok = await persistDefinitionText(definitionSystem, text);
-    return !!ok;
+  if(sysDef && sysDefPage && sysDefPage.style.display !== "none"){
+    const target = definitionSystem || currentEntrySystem();
+    if(target){
+      const text = sysDef.value;
+      const ok = await persistDefinitionText(target, text);
+      return !!ok;
+    }
   }
   // Fitness notes — only the active panel
   if(typeof FITNESS_NOTE_KEYS !== "undefined"){
@@ -5485,6 +5606,62 @@ async function saveExecutionDay(){
   return !!ok;
 }
 
+let weeklyExecutionSelectedOffset=0; // 0=this week, 1=next week; arrows can move beyond these presets
+function weeklyExecutionWeekStart(offset){
+  const d=new Date(); d.setHours(12,0,0,0);
+  const day=(d.getDay()+6)%7; d.setDate(d.getDate()-day+offset*7); return d;
+}
+function weeklyExecutionWeekEnd(offset){const d=weeklyExecutionWeekStart(offset);d.setDate(d.getDate()+6);return d;}
+function weeklyExecutionKey(offset){const d=weeklyExecutionWeekStart(offset);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;}
+function weeklyExecutionLabel(offset){
+  const start=weeklyExecutionWeekStart(offset),end=weeklyExecutionWeekEnd(offset);
+  const weekNo=(()=>{const x=new Date(start);x.setDate(x.getDate()+3-((x.getDay()+6)%7));const first=new Date(x.getFullYear(),0,4);return 1+Math.round(((x-first)/86400000-3+((first.getDay()+6)%7))/7);})();
+  const startFmt=start.toLocaleDateString("en-US",{month:"short",day:"numeric"});
+  const endFmt=end.toLocaleDateString("en-US",{month:start.getMonth()===end.getMonth()?undefined:"short",day:"numeric"});
+  return `#${weekNo}/52 (${startFmt} - ${endFmt})`;
+}
+async function openExecutionWeek(offset){
+  if(weeklyExecutionSelectedOffset!==offset && (saveStatus==="dirty"||saveStatus==="error") && !protectUnsavedChanges("switch Execution weeks"))return;
+  weeklyExecutionSelectedOffset=offset; const label=document.getElementById("weeklyExecutionDateLabel");if(label)label.textContent=weeklyExecutionLabel(offset);
+  document.getElementById("executionThisWeekBtn")?.classList.toggle("active",offset===0);document.getElementById("executionNextWeekBtn")?.classList.toggle("active",offset===1);
+  const status=document.getElementById("weeklyExecutionSaveStatus");if(status)status.textContent="";
+  const key=weeklyExecutionKey(offset);const rows=await getEntriesExact("Weekly Execution",key,key);const payload=rows[key]||{};
+  const field=document.getElementById("weeklyExecutionText");if(field)field.value=payload.text||payload.texts?.[0]||"";setSaveStatus("saved");
+}
+async function saveExecutionWeek(){
+  const key=weeklyExecutionKey(weeklyExecutionSelectedOffset);const text=document.getElementById("weeklyExecutionText")?.value||"";
+  const ok=await saveSystemEntry("Weekly Execution",key,{text});const status=document.getElementById("weeklyExecutionSaveStatus");if(status)status.textContent=ok?"Saved":"Save failed";return !!ok;
+}
+document.getElementById("weeklyExecutionText")?.addEventListener("input",markDirty);
+
+let monthlyExecutionSelectedOffset=0;
+function monthlyExecutionDate(offset){const d=new Date();d.setHours(12,0,0,0);d.setDate(1);d.setMonth(d.getMonth()+offset);return d;}
+function monthlyExecutionKey(offset){const d=monthlyExecutionDate(offset);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;}
+function monthlyExecutionLabel(offset){return monthlyExecutionDate(offset).toLocaleDateString("en-US",{month:"long",year:"numeric"});}
+async function openExecutionMonth(offset){
+  if(monthlyExecutionSelectedOffset!==offset && (saveStatus==="dirty"||saveStatus==="error") && !protectUnsavedChanges("switch Execution months"))return;
+  monthlyExecutionSelectedOffset=offset;const label=document.getElementById("monthlyExecutionDateLabel");if(label)label.textContent=monthlyExecutionLabel(offset);
+  document.getElementById("executionThisMonthBtn")?.classList.toggle("active",offset===0);document.getElementById("executionNextMonthBtn")?.classList.toggle("active",offset===1);
+  const key=monthlyExecutionKey(offset);const rows=await getEntriesExact("Monthly Execution",key,key);const payload=rows[key]||{};
+  const field=document.getElementById("monthlyExecutionText");if(field)field.value=payload.text||payload.texts?.[0]||"";setSaveStatus("saved");
+}
+async function saveExecutionMonth(){
+  const key=monthlyExecutionKey(monthlyExecutionSelectedOffset);const text=document.getElementById("monthlyExecutionText")?.value||"";
+  return !!(await saveSystemEntry("Monthly Execution",key,{text}));
+}
+document.getElementById("monthlyExecutionText")?.addEventListener("input",markDirty);
+document.getElementById("executionNotesText")?.addEventListener("input",markDirty);
+async function openExecutionNotes(){
+  const rows=await getEntriesExact("Execution Notes","notes","notes");
+  const payload=rows.notes||{};
+  const field=document.getElementById("executionNotesText");
+  if(field) field.value=payload.text||payload.texts?.[0]||"";
+}
+async function saveExecutionNotes(){
+  const text=document.getElementById("executionNotesText")?.value||"";
+  return !!(await saveSystemEntry("Execution Notes","notes",{text}));
+}
+
 // Execution fields use the same global save indicator and Ctrl+Enter shortcut as the rest of the app.
 document.querySelectorAll("#executionEditor .execution-text").forEach(field=>{
   field.addEventListener("input",markDirty);
@@ -5520,9 +5697,16 @@ async function renderWorkspace(){
     if(executionBlank){ executionBlank.style.display="block"; executionBlank.classList.add("active"); }
     executionSelectedOffset=null;
     updateExecutionDateLabel();
-    const editor=document.getElementById("executionEditor"); if(editor) editor.classList.remove("active");
-    document.getElementById("executionTodayBtn")?.classList.remove("active");
+    weeklyExecutionSelectedOffset=0; const weeklyLabel=document.getElementById("weeklyExecutionDateLabel"); if(weeklyLabel) weeklyLabel.textContent=weeklyExecutionLabel(0);
+    monthlyExecutionSelectedOffset=0; const monthlyLabel=document.getElementById("monthlyExecutionDateLabel"); if(monthlyLabel) monthlyLabel.textContent=monthlyExecutionLabel(0);
+    const editor=document.getElementById("executionEditor"); if(editor) editor.classList.add("active");
+    document.getElementById("executionTodayBtn")?.classList.add("active");
     document.getElementById("executionTomorrowBtn")?.classList.remove("active");
+    // Load both Daily and Weekly Execution immediately when the workspace opens.
+    openExecutionDay(0);
+    openExecutionWeek(0);
+    openExecutionMonth(0);
+    openExecutionNotes();
     document.getElementById("workspaceTitle").textContent="";
     document.getElementById("workspaceSub").textContent="";
     return;
