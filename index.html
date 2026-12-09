@@ -3021,8 +3021,33 @@ body.light-mode .execution-week-text{background:#fff;color:#243449;border-color:
 @media(max-width:850px){.execution-shell{align-items:stretch}.execution-card{width:min(100%,500px);min-height:auto}.execution-week-text{min-height:250px;}}
 .execution-date{font-size:14px;font-weight:650;color:var(--text);letter-spacing:-.01em;}
 .execution-day-nav{display:flex;gap:8px;align-items:center;}
-.execution-week-strip{display:flex;gap:6px;align-items:center;font-size:11px;color:var(--muted);margin:10px 0 4px;letter-spacing:.04em;font-weight:600;}
-.execution-week-strip .dot{opacity:.45;margin:0 1px;}
+.execution-week-strip{display:flex;gap:4px;align-items:center;margin:10px 0 6px;flex-wrap:nowrap;width:276px;max-width:100%;}
+.execution-week-day{
+  flex:1;
+  min-width:0;
+  border:1px solid var(--line-strong);
+  background:var(--surface-3);
+  color:var(--text-2);
+  border-radius:7px;
+  padding:6px 2px;
+  font-size:11px;
+  font-weight:650;
+  letter-spacing:.02em;
+  text-align:center;
+  cursor:pointer;
+  transition:.15s;
+  white-space:nowrap;
+}
+.execution-week-day:hover{background:var(--surface-2);border-color:rgba(101,169,255,.45);color:var(--text);}
+.execution-week-day.active{
+  border-color:rgba(101,169,255,.7);
+  background:linear-gradient(135deg,#15345a,#173a63 52%,#10253d);
+  color:#fff;
+  box-shadow:0 0 0 1px rgba(92,151,240,.14);
+}
+body.light-mode .execution-week-day{background:#f5f8fb;color:#53657b;border-color:#d5dfe9;}
+body.light-mode .execution-week-day:hover{background:#fff;border-color:#9bb6d4;color:#243449;}
+body.light-mode .execution-week-day.active{background:linear-gradient(135deg,#2d5a9e,#3a6bb5);color:#fff;border-color:#4a7bc4;}
 .execution-daily-card .execution-editor{margin-top:8px;}
 .execution-day-btn{border:1px solid var(--line-strong);background:var(--surface-3);color:var(--text-2);border-radius:8px;padding:8px 14px;font-size:12px;font-weight:600;cursor:pointer;transition:.15s;}
 .execution-day-btn:hover{background:var(--surface-2);border-color:rgba(101,169,255,.45);color:var(--text);}
@@ -3864,9 +3889,7 @@ body.light-mode .execution-text::placeholder{color:#9aa7b7;}
                 <button type="button" class="execution-arrow-btn" aria-label="Previous day" onclick="openExecutionDay((executionSelectedOffset ?? 0)-1)">←</button>
                 <button type="button" class="execution-arrow-btn" aria-label="Next day" onclick="openExecutionDay((executionSelectedOffset ?? 0)+1)">→</button>
               </div>
-              <div class="execution-week-strip" aria-label="This week">
-                <span>Mon</span><span class="dot">·</span><span>Tue</span><span class="dot">·</span><span>Wed</span><span class="dot">·</span><span>Thu</span><span class="dot">·</span><span>Fri</span><span class="dot">·</span><span>Sat</span><span class="dot">·</span><span>Sun</span>
-              </div>
+              <div class="execution-week-strip" id="executionWeekStrip" aria-label="This week"></div>
               <div class="execution-editor" id="executionEditor">
                 <div class="execution-group">
                   <div class="execution-field-row"><input type="checkbox" class="execution-check" id="executionCheck1" aria-label="Mark text block 1 complete"><textarea class="execution-text" id="executionText1" placeholder=""></textarea></div>
@@ -5679,11 +5702,45 @@ function updateExecutionDateLabel(){
   const label=document.getElementById("executionDateLabel");
   if(label) label.textContent=executionSelectedOffset===null?executionDateLabel(0):executionDateLabel(executionSelectedOffset);
 }
+
+function renderExecutionWeekStrip(){
+  const strip = document.getElementById("executionWeekStrip");
+  if(!strip) return;
+  const offset = executionSelectedOffset ?? 0;
+  const selected = executionDateForOffset(offset);
+  // Monday of the selected week's week (ISO-style, Monday start)
+  const dayOfWeek = selected.getDay(); // 0=Sun ... 6=Sat
+  const mondayOffset = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+  const monday = new Date(selected);
+  monday.setDate(selected.getDate() + mondayOffset);
+  monday.setHours(12,0,0,0);
+
+  const today = new Date();
+  today.setHours(12,0,0,0);
+  const msPerDay = 86400000;
+  const labels = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+
+  strip.innerHTML = "";
+  for(let i=0; i<7; i++){
+    const d = new Date(monday);
+    d.setDate(monday.getDate() + i);
+    const dayOffset = Math.round((d - today) / msPerDay);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "execution-week-day" + (dayOffset === offset ? " active" : "");
+    btn.textContent = labels[i];
+    btn.dataset.offset = String(dayOffset);
+    btn.onclick = () => openExecutionDay(dayOffset);
+    strip.appendChild(btn);
+  }
+}
+
 async function openExecutionDay(offset){
   if(executionSelectedOffset!==null && offset!==executionSelectedOffset && !protectUnsavedChanges("switch Execution days")) return;
   executionSelectedOffset=offset;
   dataLoadError=false;
   updateExecutionDateLabel();
+  renderExecutionWeekStrip();
   const editor=document.getElementById("executionEditor");
   if(editor) editor.classList.add("active");
   document.getElementById("executionTodayBtn")?.classList.toggle("active",offset===0);
@@ -7058,22 +7115,6 @@ function gameFormData(){
 }
 function gameFill(d = {}){
   document.getElementById("gameDaysOut").value = d.daysOut ?? 0;
-document.addEventListener("click", (e) => {
-  const btn = e.target.closest(".game-step-btn");
-  if(!btn) return;
-  const id = btn.dataset.target;
-  const step = parseInt(btn.dataset.step, 10) || 0;
-  const input = document.getElementById(id);
-  if(!input) return;
-  let val = parseInt(input.value, 10) || 0;
-  val = Math.max(0, val + step);
-  const max = parseInt(input.max, 10);
-  if(!isNaN(max)) val = Math.min(max, val);
-  input.value = val;
-  input.dispatchEvent(new Event("input", {bubbles:true}));
-  if(typeof markDirty === "function") markDirty();
-});
-
   document.getElementById("gameApproaches").value = d.approaches ?? 0;
   document.getElementById("gameRejections").value = d.rejections ?? 0;
   document.getElementById("gameCloses").value = d.closes ?? 0;
@@ -7103,6 +7144,24 @@ async function gameLoadWeek(weekKey){
 function gameInitEvents(){
   if(gameInitialized) return;
   gameInitialized = true;
+
+  // Stepper + / − buttons for Game numeric fields (attached once)
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest(".game-step-btn");
+    if(!btn) return;
+    const id = btn.dataset.target;
+    const step = parseInt(btn.dataset.step, 10) || 0;
+    const input = document.getElementById(id);
+    if(!input) return;
+    let val = parseInt(input.value, 10) || 0;
+    val = Math.max(0, val + step);
+    const max = parseInt(input.max, 10);
+    if(!isNaN(max)) val = Math.min(max, val);
+    input.value = val;
+    input.dispatchEvent(new Event("input", {bubbles:true}));
+    if(typeof markDirty === "function") markDirty();
+  });
+
 
   document.getElementById("gamePrevWeek").onclick = () => gameLoadWeek(gameAddWeek(gameSelectedWeek, -1));
   document.getElementById("gameNextWeek").onclick = () => gameLoadWeek(gameAddWeek(gameSelectedWeek, 1));
