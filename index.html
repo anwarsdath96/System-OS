@@ -1997,8 +1997,9 @@ input:focus,select:focus{border-color:rgba(96,164,239,.65);box-shadow:0 0 0 3px 
 #writingDomainPage .game-yn button{flex:1;border:1px solid #34465c;background:#0b1625;color:#cbd8e8;border-radius:7px;padding:7px 8px;cursor:pointer;font-weight:650}
 #writingDomainPage .game-yn button.yes.selected{background:#15513f;border-color:#2d9d79;color:#eafff7}
 #writingDomainPage .game-yn button.no.selected{background:#542632;border-color:#a74b61;color:#fff0f3}
-#writingDomainPage .game-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
-#writingDomainPage .game-kpi{background:linear-gradient(145deg,#122234,#0d1927);border:1px solid #20344a;border-radius:11px;padding:14px}
+#writingDomainPage .game-kpis{display:grid;grid-template-columns:1.35fr .9fr;gap:14px;margin-bottom:14px}
+#writingDomainPage .game-kpi-group{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#writingDomainPage .game-kpi{background:linear-gradient(145deg,#122234,#0d1927);border:1px solid #20344a;border-radius:11px;padding:14px;text-align:center}
 #writingDomainPage .game-kpi span{display:block;color:#a9bfd8;font-size:11px;margin-bottom:8px}
 #writingDomainPage .game-kpi strong{font-size:23px}
 #writingDomainPage .game-kpi small{display:block;color:var(--green);font-size:11px}
@@ -2051,7 +2052,7 @@ input:focus,select:focus{border-color:rgba(96,164,239,.65);box-shadow:0 0 0 3px 
 #writingDomainPage .wd-kpi-value{display:block;font-size:22px;font-weight:700;letter-spacing:-.03em;color:#f2f6fb;line-height:1}
 #writingDomainPage .wd-kpi-sub{display:block;color:#3dd68c;font-size:10px;margin-top:4px;font-weight:500}
 
-#writingDomainPage .wd-analytics{display:grid;grid-template-columns:1.35fr 1fr;gap:8px;margin-bottom:8px;align-items:stretch}
+#writingDomainPage .wd-analytics{display:grid;grid-template-columns:1.35fr .9fr;gap:14px;margin-bottom:8px;align-items:stretch}
 #writingDomainPage .wd-card{
   background:linear-gradient(160deg,#0f1c2b 0%,#0b1521 100%);
   border:1px solid #1c2e42;border-radius:12px;padding:10px 12px 10px;
@@ -3544,26 +3545,14 @@ body.light-mode .execution-text::placeholder{color:#9aa7b7;}
                   </div>
                 </div>
 
-                <div class="wd-kpis">
-                  <div class="wd-kpi">
-                    <span class="wd-kpi-label">DEVELOPMENTAL SESSIONS</span>
-                    <strong class="wd-kpi-value" id="developmentalSessions">0</strong>
-                    
+                <div class="game-kpis">
+                  <div class="game-kpi-group">
+                    <div class="game-kpi"><span>DEVELOPMENTAL SESSIONS</span><strong id="developmentalSessions">0</strong></div>
+                    <div class="game-kpi"><span>REFINEMENT SESSIONS</span><strong id="refinementSessions">0</strong></div>
                   </div>
-                  <div class="wd-kpi">
-                    <span class="wd-kpi-label">REFINEMENT SESSIONS</span>
-                    <strong class="wd-kpi-value" id="refinementSessions">0</strong>
-                    
-                  </div>
-                  <div class="wd-kpi">
-                    <span class="wd-kpi-label">THREADS EXPANDED</span>
-                    <strong class="wd-kpi-value" id="threadsExpandedTotal">0</strong>
-                    
-                  </div>
-                  <div class="wd-kpi">
-                    <span class="wd-kpi-label">ARTICLES COMPLETED</span>
-                    <strong class="wd-kpi-value" id="articlesCompleted">0</strong>
-                    
+                  <div class="game-kpi-group">
+                    <div class="game-kpi"><span>THREADS EXPANDED</span><strong id="threadsExpandedTotal">0</strong></div>
+                    <div class="game-kpi"><span>ARTICLES COMPLETED</span><strong id="articlesCompleted">0</strong></div>
                   </div>
                 </div>
 
