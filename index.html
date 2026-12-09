@@ -2208,7 +2208,7 @@ input:focus,select:focus{border-color:rgba(96,164,239,.65);box-shadow:0 0 0 3px 
 
 #writingDomainPage .writing-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
 #writingDomainPage .writing-day input{width:100%;box-sizing:border-box;background:#0a1421;border:1px solid #2b4058;border-radius:7px;padding:8px;color:var(--text);font:inherit;font-size:12px}
-#writingDomainPage .writing-day small{color:var(--muted);font-size:10px}
+#writingDomainPage .writing-day small.writing-day-date{color:#9eb0c5;font-size:10px;display:block;margin-top:1px;font-weight:500}
 
 #writingDomainPage .writing-day .day-session{display:flex;flex-direction:column;gap:4px;margin-top:7px}
 #writingDomainPage .writing-day .day-session label{font-size:9px;line-height:1.2;color:#9eb0c5}
@@ -3503,13 +3503,13 @@ body.light-mode .execution-text::placeholder{color:#9aa7b7;}
                   <div class="game-card" style="margin-bottom:14px">
                     <h3 class="game-h3">Daily Activity</h3>
                     <div class="writing-days" style="margin-top:12px">
-                      <div class="writing-day"><strong>Monday</strong><div class="day-session"><label>Developmental Writing</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-dev="Monday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div><div class="day-session"><label>Refinement Work</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-ref="Monday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div></div>
-                      <div class="writing-day"><strong>Tuesday</strong><div class="day-session"><label>Developmental Writing</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-dev="Tuesday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div><div class="day-session"><label>Refinement Work</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-ref="Tuesday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div></div>
-                      <div class="writing-day"><strong>Wednesday</strong><div class="day-session"><label>Developmental Writing</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-dev="Wednesday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div><div class="day-session"><label>Refinement Work</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-ref="Wednesday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div></div>
-                      <div class="writing-day"><strong>Thursday</strong><div class="day-session"><label>Developmental Writing</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-dev="Thursday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div><div class="day-session"><label>Refinement Work</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-ref="Thursday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div></div>
-                      <div class="writing-day"><strong>Friday</strong><div class="day-session"><label>Developmental Writing</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-dev="Friday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div><div class="day-session"><label>Refinement Work</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-ref="Friday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div></div>
-                      <div class="writing-day"><strong>Saturday</strong><div class="day-session"><label>Developmental Writing</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-dev="Saturday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div><div class="day-session"><label>Refinement Work</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-ref="Saturday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div></div>
-                      <div class="writing-day"><strong>Sunday</strong><div class="day-session"><label>Developmental Writing</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-dev="Sunday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div><div class="day-session"><label>Refinement Work</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-ref="Sunday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div></div>
+                      <div class="writing-day"><strong>Monday</strong><small class="writing-day-date" data-day="Monday"></small><div class="day-session"><label>Developmental Writing</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-dev="Monday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div><div class="day-session"><label>Refinement Work</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-ref="Monday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div></div>
+                      <div class="writing-day"><strong>Tuesday</strong><small class="writing-day-date" data-day="Tuesday"></small><div class="day-session"><label>Developmental Writing</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-dev="Tuesday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div><div class="day-session"><label>Refinement Work</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-ref="Tuesday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div></div>
+                      <div class="writing-day"><strong>Wednesday</strong><small class="writing-day-date" data-day="Wednesday"></small><div class="day-session"><label>Developmental Writing</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-dev="Wednesday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div><div class="day-session"><label>Refinement Work</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-ref="Wednesday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div></div>
+                      <div class="writing-day"><strong>Thursday</strong><small class="writing-day-date" data-day="Thursday"></small><div class="day-session"><label>Developmental Writing</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-dev="Thursday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div><div class="day-session"><label>Refinement Work</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-ref="Thursday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div></div>
+                      <div class="writing-day"><strong>Friday</strong><small class="writing-day-date" data-day="Friday"></small><div class="day-session"><label>Developmental Writing</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-dev="Friday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div><div class="day-session"><label>Refinement Work</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-ref="Friday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div></div>
+                      <div class="writing-day"><strong>Saturday</strong><small class="writing-day-date" data-day="Saturday"></small><div class="day-session"><label>Developmental Writing</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-dev="Saturday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div><div class="day-session"><label>Refinement Work</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-ref="Saturday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div></div>
+                      <div class="writing-day"><strong>Sunday</strong><small class="writing-day-date" data-day="Sunday"></small><div class="day-session"><label>Developmental Writing</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-dev="Sunday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div><div class="day-session"><label>Refinement Work</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-ref="Sunday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div></div>
                     </div>
                   </div>
                   <div class="session-summary-grid">
@@ -7615,6 +7615,17 @@ async function loadForm(key){
   // A newer week was selected, or the user started typing, while this load was in flight.
   if(selectedWeek!==key) return;
   $("writingWeekLabel").textContent=formatWeek(key);
+  // Show the actual calendar date next to each weekday so spanning weeks are unambiguous
+  const monday = weekStart(key);
+  document.querySelectorAll("#writingDomainPage .writing-day-date").forEach(el => {
+    const dayName = el.dataset.day;
+    const idx = DAYS.indexOf(dayName);
+    if(idx >= 0){
+      const d = new Date(monday);
+      d.setDate(monday.getDate() + idx);
+      el.textContent = d.toLocaleDateString("en-US", {month:"short", day:"numeric"});
+    }
+  });
   if(saveStatus==="dirty" || saveStatus==="saving"){
     updateEntryTotals();
     renderCalendar();
@@ -7692,10 +7703,40 @@ async function renderDashboard(){
   const {items,label}=getPeriodEntries(),arr=items.map(x=>x.data),keys=items.map(x=>x.key);
   $("writingPeriodLabel").textContent=label;
   
-  const dev=arr.reduce((s,e)=>s+DAYS.reduce((n,d)=>n+entryDayTotal(e,"developmental",d),0),0);
-  const ref=arr.reduce((s,e)=>s+DAYS.reduce((n,d)=>n+entryDayTotal(e,"refinement",d),0),0);
-  const threads=arr.reduce((s,e)=>s+(Number(e.threadsExpanded)||0),0);
-  const articles=arr.reduce((s,e)=>s+(Number(e.articlesCompleted)||0),0);
+  let dev, ref, threads, articles;
+  if(dashboardPeriod==="monthly"){
+    // Only count developmental/refinement values for days that actually fall inside the target month.
+    // Overlapping weeks contain days from the previous or next month; those must be excluded.
+    const [yy,mm]=currentMonthKey(periodOffset).split("-").map(Number);
+    const daysInMonth = new Date(yy, mm, 0).getDate();
+    dev = 0;
+    ref = 0;
+    const weeksInMonth = new Set();
+    for(let dayNum=1; dayNum<=daysInMonth; dayNum++){
+      const date = new Date(yy, mm-1, dayNum);
+      const wk = weekKey(date);
+      const dayName = DAYS[date.getDay()===0?6:date.getDay()-1];
+      const entry = entries[wk] || {};
+      dev += Number(entry.developmental?.[dayName]) || 0;
+      ref += Number(entry.refinement?.[dayName]) || 0;
+      weeksInMonth.add(wk);
+    }
+    // Threads and articles are week-level; include each overlapping week once.
+    threads = 0;
+    articles = 0;
+    weeksInMonth.forEach(wk => {
+      const e = entries[wk];
+      if(e){
+        threads += Number(e.threadsExpanded) || 0;
+        articles += Number(e.articlesCompleted) || 0;
+      }
+    });
+  } else {
+    dev=arr.reduce((s,e)=>s+DAYS.reduce((n,d)=>n+entryDayTotal(e,"developmental",d),0),0);
+    ref=arr.reduce((s,e)=>s+DAYS.reduce((n,d)=>n+entryDayTotal(e,"refinement",d),0),0);
+    threads=arr.reduce((s,e)=>s+(Number(e.threadsExpanded)||0),0);
+    articles=arr.reduce((s,e)=>s+(Number(e.articlesCompleted)||0),0);
+  }
   const sessions=dev+ref;
   const weekCount = dashboardPeriod==="monthly" ? 4 : 1;
   const targets = {dev: 8*weekCount, ref: 10*weekCount, threads: 4*weekCount, articles: 2*weekCount};
