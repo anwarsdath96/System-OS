@@ -1612,6 +1612,39 @@ input:focus,select:focus{border-color:rgba(96,164,239,.65);box-shadow:0 0 0 3px 
    GAME DOMAIN — Weekly tracker (integrated)
    ========================================================= */
 #gameDomainPage{display:none}
+#gameDomainPage .game-stepper{display:flex;align-items:center;gap:6px}
+#gameDomainPage .game-step-btn{width:32px;height:32px;border-radius:8px;border:1px solid #2b405a;background:#111e2d;color:#c5d4e6;font-size:16px;font-weight:650;cursor:pointer;display:grid;place-items:center}
+#gameDomainPage .game-step-btn:hover{background:#1a2d42;border-color:#528bd0}
+#gameDomainPage .game-step-input{flex:1;text-align:center;-moz-appearance:textfield;appearance:textfield}
+#gameDomainPage .game-step-input::-webkit-outer-spin-button,#gameDomainPage .game-step-input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+
+#gameDomainPage .game-act-legend{display:flex;justify-content:center;padding:8px 16px 0;color:#a8b9cc;font-size:11px}
+#gameDomainPage .game-act-legend-group{display:flex;gap:24px;flex:1;justify-content:center}
+#gameDomainPage .game-act-legend-group span{min-width:40px;text-align:center}
+#gameDomainPage .game-act-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+
+#gameDomainPage .game-activity-chart{display:flex;flex-direction:column;min-height:160px}
+#gameDomainPage .game-act-bars{display:flex;align-items:flex-end;justify-content:center;min-height:120px;height:120px;padding:6px 16px 0;border-bottom:1px solid #243547}
+#gameDomainPage .game-act-group{display:flex;align-items:flex-end;gap:24px;flex:1;justify-content:center}
+#gameDomainPage .game-act-col{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:40px}
+#gameDomainPage .game-act-val{font-size:12px;font-weight:650;color:#c5d4e6;min-height:14px}
+#gameDomainPage .game-act-bar{width:36px;min-height:0;border-radius:6px 6px 3px 3px;transition:height .25s ease}
+#gameDomainPage .game-act-bar.is-zero{height:0!important;background:transparent!important}
+#gameDomainPage .game-act-bar.days{background:linear-gradient(180deg,#f5d56a,#e0b83a)}
+#gameDomainPage .game-act-bar.app{background:linear-gradient(180deg,#5cadff,#3a7fd4)}
+#gameDomainPage .game-act-bar.rej{background:linear-gradient(180deg,#f16c82,#d45066)}
+#gameDomainPage .game-act-bar.close{background:linear-gradient(180deg,#35d6a0,#22b07e)}
+#gameDomainPage .game-act-divider{width:1px;align-self:stretch;margin:0 12px 6px;background:repeating-linear-gradient(to bottom,#4a5f78 0 4px,transparent 4px 8px);opacity:.7;flex:0 0 1px}
+#gameDomainPage .game-act-axis{display:flex;justify-content:space-around;padding:6px 16px 0;color:#7a8fa6;font-size:10px}
+#gameDomainPage .game-act-axis span{flex:1;text-align:center}
+#gameDomainPage .game-act-legend{display:flex;justify-content:center;gap:16px;margin-top:10px;color:#a8b9cc;font-size:11px;flex-wrap:wrap}
+#gameDomainPage .game-act-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+
+#gameDomainPage .game-status.yes{color:#35d6a0;font-weight:650}
+#gameDomainPage .game-status.no{color:#f16c82;font-weight:650}
+#gameDomainPage .game-legend{display:flex;justify-content:center;gap:28px;margin-top:8px}
+#gameDomainPage .game-legend-group{display:flex;gap:14px}
+
 #gameDomainPage .game-shell{max-width:100%}
 #gameDomainPage .game-window{
   border:1px solid var(--line);
@@ -1632,7 +1665,7 @@ input:focus,select:focus{border-color:rgba(96,164,239,.65);box-shadow:0 0 0 3px 
 #gameDomainPage .game-card{background:linear-gradient(145deg,#111d2c,#0e1825);border:1px solid #20334a;border-radius:12px;padding:16px}
 #gameDomainPage .game-entry-head,#gameDomainPage .game-toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
 #gameDomainPage h2.game-h2{font-size:17px;margin:0 0 3px;color:var(--text)}
-#gameDomainPage h3.game-h3{font-size:14px;margin:0 0 12px;color:var(--text)}
+#gameDomainPage h3.game-h3{font-size:14px;margin:0 0 12px;color:var(--text);text-align:center}
 #gameDomainPage .game-sub{color:var(--muted);font-size:12px}
 #gameDomainPage .game-date{position:relative;display:flex;align-items:center;gap:9px;border:1px solid #2b405a;border-radius:10px;padding:7px 10px;background:#101b2a}
 #gameDomainPage .game-date-trigger{display:flex;align-items:center;gap:8px;border:0;background:transparent;color:var(--text);font:inherit;cursor:pointer;padding:4px 8px;min-width:145px;justify-content:center}
@@ -1657,7 +1690,7 @@ input:focus,select:focus{border-color:rgba(96,164,239,.65);box-shadow:0 0 0 3px 
 #gameDomainPage .game-cal-footer{display:flex;justify-content:space-between;margin-top:11px}
 #gameDomainPage .game-cal-legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;color:#9eb0c5;font-size:10px}
 #gameDomainPage .game-cal-legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}
-#gameDomainPage .game-grid{display:grid;grid-template-columns:1.25fr .72fr 1.5fr;gap:14px;margin-bottom:14px}
+#gameDomainPage .game-grid{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:14px;margin-bottom:14px}
 #gameDomainPage .game-grid.bottom{grid-template-columns:1.25fr 1fr 1fr}
 #gameDomainPage .game-field{margin-top:12px}
 #gameDomainPage .game-field label{display:block;color:#b6c7dc;font-size:12px;margin-bottom:6px}
@@ -1671,20 +1704,21 @@ input:focus,select:focus{border-color:rgba(96,164,239,.65);box-shadow:0 0 0 3px 
 #gameDomainPage .game-ghost{background:transparent}
 #gameDomainPage .game-activity-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
 #gameDomainPage .game-activity-item{display:flex;flex-direction:column;gap:12px;justify-content:space-between;min-height:105px}
-#gameDomainPage .game-activity-item strong{font-size:13px}
+#gameDomainPage .game-activity-item strong{font-size:13px;text-align:center}
 #gameDomainPage .game-yn{display:flex;gap:7px}
 #gameDomainPage .game-yn button{flex:1;border:1px solid #34465c;background:#0b1625;color:#cbd8e8;border-radius:7px;padding:7px 8px;cursor:pointer;font-weight:650}
 #gameDomainPage .game-yn button.yes.selected{background:#15513f;border-color:#2d9d79;color:#eafff7}
 #gameDomainPage .game-yn button.no.selected{background:#542632;border-color:#a74b61;color:#fff0f3}
-#gameDomainPage .game-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
-#gameDomainPage .game-kpi{background:linear-gradient(145deg,#122234,#0d1927);border:1px solid #20344a;border-radius:11px;padding:14px}
+#gameDomainPage .game-kpis{display:grid;grid-template-columns:1.35fr .9fr;gap:14px;margin-bottom:14px}
+#gameDomainPage .game-kpi-group{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#gameDomainPage .game-kpi{background:linear-gradient(145deg,#122234,#0d1927);border:1px solid #20344a;border-radius:11px;padding:14px;text-align:center}
 #gameDomainPage .game-kpi span{display:block;color:#a9bfd8;font-size:11px;margin-bottom:8px}
 #gameDomainPage .game-kpi strong{font-size:23px}
 #gameDomainPage .game-kpi small{display:block;color:var(--green);font-size:11px}
 #gameDomainPage .game-analytics{display:grid;grid-template-columns:1.35fr .9fr;gap:14px}
 #gameDomainPage .game-chart{width:100%;height:210px}
 #gameDomainPage .game-chart text{fill:#91a4bd;font-size:10px}
-#gameDomainPage .game-legend{display:flex;gap:16px;color:#b9c9dc;font-size:11px;flex-wrap:wrap}
+#gameDomainPage .game-legend{display:flex;justify-content:center;gap:28px;color:#b9c9dc;font-size:11px;flex-wrap:wrap;margin-top:8px}
 #gameDomainPage .game-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}
 #gameDomainPage .game-rates{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
 #gameDomainPage .game-rate{border-radius:10px;padding:16px;text-align:center;background:#102b2a;border:1px solid #1c4b42}
@@ -1893,6 +1927,12 @@ input:focus,select:focus{border-color:rgba(96,164,239,.65);box-shadow:0 0 0 3px 
 
 /* Writing Domain Workspace — integrated from the standalone workspace */
 #writingDomainPage{display:none}
+#writingDomainPage .writing-stepper{display:flex;align-items:center;gap:3px}
+#writingDomainPage .writing-step-btn{width:22px;height:22px;border-radius:6px;border:1px solid #2b405a;background:#111e2d;color:#c5d4e6;font-size:13px;font-weight:650;cursor:pointer;display:grid;place-items:center;flex:0 0 22px}
+#writingDomainPage .writing-step-btn:hover{background:#1a2d42;border-color:#528bd0}
+#writingDomainPage .writing-step-input{flex:1;text-align:center;min-width:0;-moz-appearance:textfield;appearance:textfield}
+#writingDomainPage .writing-step-input::-webkit-outer-spin-button,#writingDomainPage .writing-step-input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+
 #writingDomainPage .game-shell{max-width:100%}
 #writingDomainPage .game-window{
   border:1px solid #1a2a3c;
@@ -2079,6 +2119,17 @@ input:focus,select:focus{border-color:rgba(96,164,239,.65);box-shadow:0 0 0 3px 
 #writingDomainPage .wd-total-card span{display:block;font-size:10px;color:#9aafc2;margin-top:3px}
 
 /* Daily Session Activity — values sit on top of each bar and move with height */
+#writingDomainPage .wd-daily-chart.is-monthly{
+  display:flex;flex-wrap:nowrap;gap:2px;overflow-x:auto;
+  align-items:flex-end;justify-content:space-between;
+}
+#writingDomainPage .wd-daily-col.wd-monthly{min-width:0;flex:1 1 0;max-width:36px}
+#writingDomainPage .wd-daily-col.wd-monthly .wd-daily-label{font-size:8px;letter-spacing:0}
+#writingDomainPage .wd-daily-col.wd-monthly .wd-daily-val{font-size:8px}
+#writingDomainPage .wd-daily-col.wd-monthly .wd-daily-bar{width:5px}
+#writingDomainPage .wd-daily-col.wd-monthly .wd-daily-stack{width:10px;flex:0 0 10px}
+#writingDomainPage .wd-daily-col.wd-monthly .wd-daily-bars{gap:2px;height:56px}
+
 #writingDomainPage .wd-daily-card{margin-top:0}
 #writingDomainPage .wd-daily-chart{
   display:grid;grid-template-columns:repeat(7,1fr);gap:8px;
@@ -2904,7 +2955,8 @@ body.light-mode *::-webkit-scrollbar-thumb:hover{background:rgba(70,90,115,.55);
 @media (min-width:769px){
   #fitnessDomainPage[style*="display: block"] .fitness-shell{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;}
   #fitnessDomainPage[style*="display: block"] .fitness-window{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;}
-  #fitnessDomainPage[style*="display: block"] #fitnessEntryView{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;}
+  #fitnessDomainPage[style*="display: block"] #fitnessEntryView.active{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;}
+  #fitnessDomainPage[style*="display: block"] #fitnessDashboardView.active{flex:1 1 auto;min-height:0;display:block;}
   #fitnessDomainPage .fitness-subtabs{flex:0 0 auto;gap:6px;margin-bottom:14px;}
   #fitnessDomainPage .fitness-subtab{padding:7px 12px;}
   #fitnessDomainPage .fitness-panel.active{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;}
@@ -2969,6 +3021,9 @@ body.light-mode .execution-week-text{background:#fff;color:#243449;border-color:
 @media(max-width:850px){.execution-shell{align-items:stretch}.execution-card{width:min(100%,500px);min-height:auto}.execution-week-text{min-height:250px;}}
 .execution-date{font-size:14px;font-weight:650;color:var(--text);letter-spacing:-.01em;}
 .execution-day-nav{display:flex;gap:8px;align-items:center;}
+.execution-week-strip{display:flex;gap:6px;align-items:center;font-size:11px;color:var(--muted);margin:10px 0 4px;letter-spacing:.04em;font-weight:600;}
+.execution-week-strip .dot{opacity:.45;margin:0 1px;}
+.execution-daily-card .execution-editor{margin-top:8px;}
 .execution-day-btn{border:1px solid var(--line-strong);background:var(--surface-3);color:var(--text-2);border-radius:8px;padding:8px 14px;font-size:12px;font-weight:600;cursor:pointer;transition:.15s;}
 .execution-day-btn:hover{background:var(--surface-2);border-color:rgba(101,169,255,.45);color:var(--text);}
 .execution-day-btn.active{border-color:rgba(101,169,255,.65);background:linear-gradient(135deg,#15345a,#173a63 52%,#10253d);color:#fff;box-shadow:0 0 0 1px rgba(92,151,240,.12);}
@@ -3423,13 +3478,13 @@ body.light-mode .execution-text::placeholder{color:#9aa7b7;}
                   <div class="game-card" style="margin-bottom:14px">
                     <h3 class="game-h3">Daily Activity</h3>
                     <div class="writing-days" style="margin-top:12px">
-                      <div class="writing-day"><strong>Monday</strong><div class="day-session"><label>Developmental Writing</label><input type="number" min="0" data-day-dev="Monday" placeholder="0"></div><div class="day-session"><label>Refinement Work</label><input type="number" min="0" data-day-ref="Monday" placeholder="0"></div></div>
-                      <div class="writing-day"><strong>Tuesday</strong><div class="day-session"><label>Developmental Writing</label><input type="number" min="0" data-day-dev="Tuesday" placeholder="0"></div><div class="day-session"><label>Refinement Work</label><input type="number" min="0" data-day-ref="Tuesday" placeholder="0"></div></div>
-                      <div class="writing-day"><strong>Wednesday</strong><div class="day-session"><label>Developmental Writing</label><input type="number" min="0" data-day-dev="Wednesday" placeholder="0"></div><div class="day-session"><label>Refinement Work</label><input type="number" min="0" data-day-ref="Wednesday" placeholder="0"></div></div>
-                      <div class="writing-day"><strong>Thursday</strong><div class="day-session"><label>Developmental Writing</label><input type="number" min="0" data-day-dev="Thursday" placeholder="0"></div><div class="day-session"><label>Refinement Work</label><input type="number" min="0" data-day-ref="Thursday" placeholder="0"></div></div>
-                      <div class="writing-day"><strong>Friday</strong><div class="day-session"><label>Developmental Writing</label><input type="number" min="0" data-day-dev="Friday" placeholder="0"></div><div class="day-session"><label>Refinement Work</label><input type="number" min="0" data-day-ref="Friday" placeholder="0"></div></div>
-                      <div class="writing-day"><strong>Saturday</strong><div class="day-session"><label>Developmental Writing</label><input type="number" min="0" data-day-dev="Saturday" placeholder="0"></div><div class="day-session"><label>Refinement Work</label><input type="number" min="0" data-day-ref="Saturday" placeholder="0"></div></div>
-                      <div class="writing-day"><strong>Sunday</strong><div class="day-session"><label>Developmental Writing</label><input type="number" min="0" data-day-dev="Sunday" placeholder="0"></div><div class="day-session"><label>Refinement Work</label><input type="number" min="0" data-day-ref="Sunday" placeholder="0"></div></div>
+                      <div class="writing-day"><strong>Monday</strong><div class="day-session"><label>Developmental Writing</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-dev="Monday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div><div class="day-session"><label>Refinement Work</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-ref="Monday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div></div>
+                      <div class="writing-day"><strong>Tuesday</strong><div class="day-session"><label>Developmental Writing</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-dev="Tuesday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div><div class="day-session"><label>Refinement Work</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-ref="Tuesday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div></div>
+                      <div class="writing-day"><strong>Wednesday</strong><div class="day-session"><label>Developmental Writing</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-dev="Wednesday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div><div class="day-session"><label>Refinement Work</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-ref="Wednesday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div></div>
+                      <div class="writing-day"><strong>Thursday</strong><div class="day-session"><label>Developmental Writing</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-dev="Thursday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div><div class="day-session"><label>Refinement Work</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-ref="Thursday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div></div>
+                      <div class="writing-day"><strong>Friday</strong><div class="day-session"><label>Developmental Writing</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-dev="Friday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div><div class="day-session"><label>Refinement Work</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-ref="Friday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div></div>
+                      <div class="writing-day"><strong>Saturday</strong><div class="day-session"><label>Developmental Writing</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-dev="Saturday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div><div class="day-session"><label>Refinement Work</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-ref="Saturday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div></div>
+                      <div class="writing-day"><strong>Sunday</strong><div class="day-session"><label>Developmental Writing</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-dev="Sunday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div><div class="day-session"><label>Refinement Work</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-ref="Sunday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div></div>
                     </div>
                   </div>
                   <div class="session-summary-grid">
@@ -3468,28 +3523,28 @@ body.light-mode .execution-text::placeholder{color:#9aa7b7;}
                   <div class="wd-kpi">
                     <span class="wd-kpi-label">DEVELOPMENTAL SESSIONS</span>
                     <strong class="wd-kpi-value" id="developmentalSessions">0</strong>
-                    <small class="wd-kpi-sub">Sessions this period</small>
+                    
                   </div>
                   <div class="wd-kpi">
                     <span class="wd-kpi-label">REFINEMENT SESSIONS</span>
                     <strong class="wd-kpi-value" id="refinementSessions">0</strong>
-                    <small class="wd-kpi-sub">Sessions this period</small>
+                    
                   </div>
                   <div class="wd-kpi">
                     <span class="wd-kpi-label">THREADS EXPANDED</span>
                     <strong class="wd-kpi-value" id="threadsExpandedTotal">0</strong>
-                    <small class="wd-kpi-sub">Total threads</small>
+                    
                   </div>
                   <div class="wd-kpi">
                     <span class="wd-kpi-label">ARTICLES COMPLETED</span>
                     <strong class="wd-kpi-value" id="articlesCompleted">0</strong>
-                    <small class="wd-kpi-sub">Total articles</small>
+                    
                   </div>
                 </div>
 
                 <div class="wd-analytics">
                   <div class="wd-card wd-activity-card">
-                    <h3 class="wd-card-title" id="writingTrendTitle">Weekly Writing Activity</h3>
+                    
                     <div class="wd-activity-chart" id="writingActivityChart">
                       <div class="wd-activity-bars">
                         <div class="wd-bar-group inputs">
@@ -3549,7 +3604,7 @@ body.light-mode .execution-text::placeholder{color:#9aa7b7;}
                 </div>
 
                 <div class="wd-card wd-daily-card">
-                  <h3 class="wd-card-title">Daily Session Activity</h3>
+                  
                   <div class="wd-daily-chart" id="writingActivitySummary">
                     <div class="wd-daily-col" data-day="Monday"><div class="wd-daily-bars"><div class="wd-daily-stack"><span class="wd-daily-val">0</span><div class="wd-daily-bar yellow is-zero" style="height:0"></div></div><div class="wd-daily-stack"><span class="wd-daily-val">0</span><div class="wd-daily-bar blue is-zero" style="height:0"></div></div></div><span class="wd-daily-label">Monday</span></div>
                     <div class="wd-daily-col" data-day="Tuesday"><div class="wd-daily-bars"><div class="wd-daily-stack"><span class="wd-daily-val">0</span><div class="wd-daily-bar yellow is-zero" style="height:0"></div></div><div class="wd-daily-stack"><span class="wd-daily-val">0</span><div class="wd-daily-bar blue is-zero" style="height:0"></div></div></div><span class="wd-daily-label">Tuesday</span></div>
@@ -3559,11 +3614,7 @@ body.light-mode .execution-text::placeholder{color:#9aa7b7;}
                     <div class="wd-daily-col" data-day="Saturday"><div class="wd-daily-bars"><div class="wd-daily-stack"><span class="wd-daily-val">0</span><div class="wd-daily-bar yellow is-zero" style="height:0"></div></div><div class="wd-daily-stack"><span class="wd-daily-val">0</span><div class="wd-daily-bar blue is-zero" style="height:0"></div></div></div><span class="wd-daily-label">Saturday</span></div>
                     <div class="wd-daily-col" data-day="Sunday"><div class="wd-daily-bars"><div class="wd-daily-stack"><span class="wd-daily-val">0</span><div class="wd-daily-bar yellow is-zero" style="height:0"></div></div><div class="wd-daily-stack"><span class="wd-daily-val">0</span><div class="wd-daily-bar blue is-zero" style="height:0"></div></div></div><span class="wd-daily-label">Sunday</span></div>
                   </div>
-                  <div class="wd-daily-legend">
-                    <span><i class="wd-dot" style="background:#f3c969"></i>Developmental Writing</span>
-                    <span><i class="wd-dot" style="background:#4d9fff"></i>Refinement Work</span>
                   </div>
-                </div>
               </section>
             </div>
           </div>
@@ -3577,7 +3628,7 @@ body.light-mode .execution-text::placeholder{color:#9aa7b7;}
                 <div class="game-card">
                   <div class="game-entry-head">
                     <div>
-                      <h2 class="game-h2">Weekly Entry</h2>
+                      
                     </div>
                     <div class="game-date">
                       <button class="game-btn game-ghost" id="gamePrevWeek" aria-label="Previous week">‹</button>
@@ -3606,30 +3657,30 @@ body.light-mode .execution-text::placeholder{color:#9aa7b7;}
                       </div>
                     </div>
                   </div>
-                  <div class="game-card" style="margin-bottom:14px">
-                    <h3 class="game-h3">Weekly Activities</h3>
-                    <div class="game-activity-grid" id="gameActivityGrid" style="margin-top:12px">
-                      <div class="game-card game-activity-item"><strong>Monday Office</strong><div class="game-yn" data-activity="mondayOffice"><button class="yes" data-value="Yes">Yes</button><button class="no" data-value="No">No</button></div></div>
-                      <div class="game-card game-activity-item"><strong>Wednesday Socials</strong><div class="game-yn" data-activity="wednesdaySocials"><button class="yes" data-value="Yes">Yes</button><button class="no" data-value="No">No</button></div></div>
-                      <div class="game-card game-activity-item"><strong>Friday Night</strong><div class="game-yn" data-activity="fridayNight"><button class="yes" data-value="Yes">Yes</button><button class="no" data-value="No">No</button></div></div>
-                      <div class="game-card game-activity-item"><strong>Saturday Explore</strong><div class="game-yn" data-activity="saturdayExplore"><button class="yes" data-value="Yes">Yes</button><button class="no" data-value="No">No</button></div></div>
-                      <div class="game-card game-activity-item"><strong>Sunday Zone Loop</strong><div class="game-yn" data-activity="sundayZoneLoop"><button class="yes" data-value="Yes">Yes</button><button class="no" data-value="No">No</button></div></div>
-                    </div>
-                  </div>
                   <div class="game-grid">
                     <div class="game-card">
                       <h3 class="game-h3">Going Out</h3>
-                      <div class="game-field"><input id="gameDaysOut" type="number" min="0" max="7" value="0"></div>
+                      <div class="game-field"><div class="game-stepper"><button type="button" class="game-step-btn" data-step="-1" data-target="gameDaysOut">−</button><input id="gameDaysOut" type="number" min="0" max="7" value="0" class="game-step-input"><button type="button" class="game-step-btn" data-step="1" data-target="gameDaysOut">+</button></div></div>
                     </div>
                     <div class="game-card">
                       <h3 class="game-h3">Approaches</h3>
-                      <div class="game-field"><input id="gameApproaches" type="number" min="0" value="0"></div>
+                      <div class="game-field"><div class="game-stepper"><button type="button" class="game-step-btn" data-step="-1" data-target="gameApproaches">−</button><input id="gameApproaches" type="number" min="0" value="0" class="game-step-input"><button type="button" class="game-step-btn" data-step="1" data-target="gameApproaches">+</button></div></div>
                     </div>
                     <div class="game-card game-stack-metrics">
                       <h3 class="game-h3">Rejections</h3>
-                      <div class="game-field"><input id="gameRejections" type="number" min="0" value="0"></div>
+                      <div class="game-field"><div class="game-stepper"><button type="button" class="game-step-btn" data-step="-1" data-target="gameRejections">−</button><input id="gameRejections" type="number" min="0" value="0" class="game-step-input"><button type="button" class="game-step-btn" data-step="1" data-target="gameRejections">+</button></div></div>
                       <h3 class="game-h3" style="margin-top:14px">Closes</h3>
-                      <div class="game-field"><input id="gameCloses" type="number" min="0" value="0"></div>
+                      <div class="game-field"><div class="game-stepper"><button type="button" class="game-step-btn" data-step="-1" data-target="gameCloses">−</button><input id="gameCloses" type="number" min="0" value="0" class="game-step-input"><button type="button" class="game-step-btn" data-step="1" data-target="gameCloses">+</button></div></div>
+                    </div>
+                  </div>
+                  <div class="game-card" style="margin-bottom:14px">
+                    
+                    <div class="game-activity-grid" id="gameActivityGrid" style="margin-top:12px">
+                      <div class="game-card game-activity-item"><strong>Office</strong><div class="game-yn" data-activity="mondayOffice"><button class="yes" data-value="Yes">Yes</button><button class="no" data-value="No">No</button></div></div>
+                      <div class="game-card game-activity-item"><strong>Socials</strong><div class="game-yn" data-activity="wednesdaySocials"><button class="yes" data-value="Yes">Yes</button><button class="no" data-value="No">No</button></div></div>
+                      <div class="game-card game-activity-item"><strong>Friday Night</strong><div class="game-yn" data-activity="fridayNight"><button class="yes" data-value="Yes">Yes</button><button class="no" data-value="No">No</button></div></div>
+                      <div class="game-card game-activity-item"><strong>Saturday Explore</strong><div class="game-yn" data-activity="saturdayExplore"><button class="yes" data-value="Yes">Yes</button><button class="no" data-value="No">No</button></div></div>
+                      <div class="game-card game-activity-item"><strong>Sunday Zone Loop</strong><div class="game-yn" data-activity="sundayZoneLoop"><button class="yes" data-value="Yes">Yes</button><button class="no" data-value="No">No</button></div></div>
                     </div>
                   </div>
                   <div class="game-actions">
@@ -3650,24 +3701,56 @@ body.light-mode .execution-text::placeholder{color:#9aa7b7;}
                   </div>
                 </div>
                 <div class="game-kpis">
-                  <div class="game-kpi"><span>DAYS OUT</span><strong id="gameKDays">0</strong><small>Days this period</small></div>
-                  <div class="game-kpi"><span>APPROACHES</span><strong id="gameKApproaches">0</strong><small>Total approaches</small></div>
-                  <div class="game-kpi"><span>REJECTIONS</span><strong id="gameKRejections">0</strong><small>Total rejections</small></div>
-                  <div class="game-kpi"><span>CLOSES</span><strong id="gameKCloses">0</strong><small>Total closes</small></div>
+                  <div class="game-kpi-group">
+                    <div class="game-kpi"><span>DAYS OUT</span><strong id="gameKDays">0</strong></div>
+                    <div class="game-kpi"><span>APPROACHES</span><strong id="gameKApproaches">0</strong></div>
+                  </div>
+                  <div class="game-kpi-group">
+                    <div class="game-kpi"><span>REJECTIONS</span><strong id="gameKRejections">0</strong></div>
+                    <div class="game-kpi"><span>CLOSES</span><strong id="gameKCloses">0</strong></div>
+                  </div>
                 </div>
                 <div class="game-analytics">
                   <div class="game-card">
-                    <h3 class="game-h3" id="gameTrendTitle">Weekly Activity</h3>
-                    <svg class="game-chart" id="gameActivityChart" viewBox="0 0 620 210" preserveAspectRatio="none"></svg>
-                    <div class="game-legend">
-                      <span><i class="game-dot" style="background:#f3c969"></i>Days Out</span>
-                      <span><i class="game-dot" style="background:#3986ff"></i>Approaches</span>
-                      <span><i class="game-dot" style="background:#f16c82"></i>Rejections</span>
-                      <span><i class="game-dot" style="background:#35d6a0"></i>Closes</span>
+                    
+                    <div class="game-activity-chart" id="gameActivityChart">
+                      <div class="game-act-bars">
+                        <div class="game-act-group">
+                          <div class="game-act-col">
+                            <span class="game-act-val" id="gameActDaysVal"></span>
+                            <div class="game-act-bar days" id="gameActDaysBar"></div>
+                          </div>
+                          <div class="game-act-col">
+                            <span class="game-act-val" id="gameActAppVal"></span>
+                            <div class="game-act-bar app" id="gameActAppBar"></div>
+                          </div>
+                        </div>
+                        <div class="game-act-divider"></div>
+                        <div class="game-act-group">
+                          <div class="game-act-col">
+                            <span class="game-act-val" id="gameActRejVal"></span>
+                            <div class="game-act-bar rej" id="gameActRejBar"></div>
+                          </div>
+                          <div class="game-act-col">
+                            <span class="game-act-val" id="gameActCloseVal"></span>
+                            <div class="game-act-bar close" id="gameActCloseBar"></div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="game-act-legend">
+                        <div class="game-act-legend-group">
+                          <span><i style="background:#f3c969"></i>Days Out</span>
+                          <span><i style="background:#3986ff"></i>Approaches</span>
+                        </div>
+                        <div class="game-act-legend-group">
+                          <span><i style="background:#f16c82"></i>Rejections</span>
+                          <span><i style="background:#35d6a0"></i>Closes</span>
+                        </div>
+                      </div>
                     </div>
                   </div>
                   <div class="game-card">
-                    <h3 class="game-h3">Outcome Overview</h3>
+                    
                     <div class="game-pie-wrap">
                       <svg class="game-pie" id="gameOutcomePie" viewBox="0 0 120 120"></svg>
                       <div class="game-pie-legend">
@@ -3678,7 +3761,7 @@ body.light-mode .execution-text::placeholder{color:#9aa7b7;}
                   </div>
                 </div>
                 <div class="game-card" style="margin-top:14px">
-                  <h3 class="game-h3">Planned Activities</h3>
+                  
                   <div class="game-activity-summary" id="gameActivitySummary"></div>
                 </div>
               </section>
@@ -3739,10 +3822,6 @@ body.light-mode .execution-text::placeholder{color:#9aa7b7;}
                 </div>
               </section>
               <section id="fitnessDashboardView" class="fitness-view">
-                <div class="fitness-card">
-                  <h3 class="fitness-h3">Fitness Dashboard</h3>
-                  <p class="fitness-placeholder">Dashboard views for Resistance, Cardio, Calisthenics, Swimming, and Sports will be built here.</p>
-                </div>
               </section>
             </div>
           </div>
@@ -3784,6 +3863,9 @@ body.light-mode .execution-text::placeholder{color:#9aa7b7;}
                 <button type="button" class="execution-day-btn" id="executionTomorrowBtn" onclick="openExecutionDay(1)">Tomorrow</button>
                 <button type="button" class="execution-arrow-btn" aria-label="Previous day" onclick="openExecutionDay((executionSelectedOffset ?? 0)-1)">←</button>
                 <button type="button" class="execution-arrow-btn" aria-label="Next day" onclick="openExecutionDay((executionSelectedOffset ?? 0)+1)">→</button>
+              </div>
+              <div class="execution-week-strip" aria-label="This week">
+                <span>Mon</span><span class="dot">·</span><span>Tue</span><span class="dot">·</span><span>Wed</span><span class="dot">·</span><span>Thu</span><span class="dot">·</span><span>Fri</span><span class="dot">·</span><span>Sat</span><span class="dot">·</span><span>Sun</span>
               </div>
               <div class="execution-editor" id="executionEditor">
                 <div class="execution-group">
@@ -3865,6 +3947,12 @@ function toggleTheme(){
   const next=document.body.classList.contains("light-mode")?"dark":"light";
   applyTheme(next);
 }
+document.addEventListener("keydown", (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === "L" || e.key === "l")) {
+    e.preventDefault();
+    toggleTheme();
+  }
+});
 /* ==============================
    PERSONAL OS — CLOUD V1
    Supabase-backed authentication + database
@@ -4329,7 +4417,16 @@ function selectLayer(layer){
   osMode=false;
   const osPage=document.getElementById("osPage");
   if(osPage) osPage.classList.remove("os-dashboard-host");
-  currentLayer=layer; currentItem=0; currentPage="entry"; workspaceMode="overview";
+  currentLayer=layer;
+  if(layer===2){
+    currentItem=1;
+    currentPage="entry";
+    workspaceMode="system";
+  }else{
+    currentItem=0;
+    currentPage="entry";
+    workspaceMode="overview";
+  }
   document.getElementById("layer1Tab").classList.toggle("active",layer===1);
   document.getElementById("layer2Tab").classList.toggle("active",layer===2);
   document.getElementById("layer3Tab").classList.toggle("active",layer===3);
@@ -4831,6 +4928,7 @@ function selectOS(){
 function sidebarIcon(name){
   const paths={
     Overview:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',
+    Execution:'<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
     Entry:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',
     Morning:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
     Night:'<path d="M15 3.5A9 9 0 1 0 20.5 14 7 7 0 0 1 15 3.5z"/>',
@@ -4985,13 +5083,15 @@ function selectItem(item){
   if(item!==currentItem && !protectUnsavedChanges("switch workspaces")) return;
   currentItem=item;
   if(currentLayer===3 && item>0){
-    domainSection="entry";
+    const domainName = (layerItems[3]||[])[item-1]||"";
+    const defaultSection = (domainName==="Writing" || domainName==="Game") ? "dashboard" : "entry";
+    domainSection=defaultSection;
     workspaceMode="system";
-    currentPage="entry";
-    tabEl("dashboardTab").classList.remove("active");
+    currentPage=defaultSection;
+    tabEl("dashboardTab").classList.toggle("active", defaultSection==="dashboard");
     tabEl("analyticsTab").classList.remove("active");
     renderSidebar();
-    selectDomainSection("entry");
+    selectDomainSection(defaultSection);
     return;
   }
   workspaceMode=item===0?"overview":"system";
@@ -6835,9 +6935,9 @@ async function renderEngineDashboard(systemName){
     ]);
     const ynBar=(value)=>{
       if(!value) return {height:"3px", barClass:"empty-bar"};
-      if(value==="yes") return {valueText:"Yes", height:"100%", barClass:"yes-bar"};
-      if(value==="off") return {valueText:"Off", height:"50%", barClass:"off-bar"};
-      return {valueText:"No", height:"28%", barClass:"no-bar"};
+      if(value==="yes") return {height:"100%", barClass:"yes-bar"};
+      if(value==="off") return {height:"50%", barClass:"off-bar"};
+      return {height:"28%", barClass:"no-bar"};
     };
     charts.appendChild(renderChartCard("Gym", renderBarChart("gymChart", dates, date=>ynBar(data[date]?.gym))));
     charts.appendChild(renderChartCard("Cardio", renderBarChart("cardioChart", dates, date=>ynBar(data[date]?.cardio))));
@@ -6856,8 +6956,8 @@ async function renderEngineDashboard(systemName){
     ]);
     const medBar=(value)=>{
       if(!value) return {height:"3px", barClass:"empty-bar"};
-      if(value==="yes") return {valueText:"Yes", height:"100%", barClass:"yes-bar"};
-      return {valueText:"No", height:"28%", barClass:"no-bar"};
+      if(value==="yes") return {height:"100%", barClass:"yes-bar"};
+      return {height:"28%", barClass:"no-bar"};
     };
     charts.appendChild(renderChartCard("Morning Meditation", renderBarChart("morningChart", dates, date=>medBar(data[date]?.morning))));
     charts.appendChild(renderChartCard("Night Meditation", renderBarChart("nightChart", dates, date=>medBar(data[date]?.night))));
@@ -6881,9 +6981,10 @@ async function renderEngineDashboard(systemName){
   charts.appendChild(renderChartCard(labels.chart, renderBarChart(systemName+"Chart", dates, date=>{
     const entry=data[date];
     if(!entry||!entry.value) return {height:"3px", barClass:"empty-bar"};
-    if(entry.value==="yes") return {valueText:labels.success, height:"100%", barClass:"yes-bar"};
-    if(entry.value==="off") return {valueText:"Off", height:"50%", barClass:"off-bar"};
-    return {valueText:entry.tier?entry.tier[0].toUpperCase()+entry.tier.slice(1):labels.fail, height:"28%", barClass:"no-bar"};
+    const showLabel = systemName === "NoPMO";
+    if(entry.value==="yes") return {valueText: showLabel ? labels.success : undefined, height:"100%", barClass:"yes-bar"};
+    if(entry.value==="off") return {valueText: showLabel ? "Off" : undefined, height:"50%", barClass:"off-bar"};
+    return {valueText: showLabel ? (entry.tier?entry.tier[0].toUpperCase()+entry.tier.slice(1):labels.fail) : undefined, height:"28%", barClass:"no-bar"};
   })));
 }
 
@@ -6957,6 +7058,22 @@ function gameFormData(){
 }
 function gameFill(d = {}){
   document.getElementById("gameDaysOut").value = d.daysOut ?? 0;
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest(".game-step-btn");
+  if(!btn) return;
+  const id = btn.dataset.target;
+  const step = parseInt(btn.dataset.step, 10) || 0;
+  const input = document.getElementById(id);
+  if(!input) return;
+  let val = parseInt(input.value, 10) || 0;
+  val = Math.max(0, val + step);
+  const max = parseInt(input.max, 10);
+  if(!isNaN(max)) val = Math.min(max, val);
+  input.value = val;
+  input.dispatchEvent(new Event("input", {bubbles:true}));
+  if(typeof markDirty === "function") markDirty();
+});
+
   document.getElementById("gameApproaches").value = d.approaches ?? 0;
   document.getElementById("gameRejections").value = d.rejections ?? 0;
   document.getElementById("gameCloses").value = d.closes ?? 0;
@@ -7139,13 +7256,14 @@ async function gameSelectedEntries(){
 async function gameRenderDashboard(){
   const { arr, keys, label } = await gameSelectedEntries();
   document.getElementById("gamePeriodLabel").textContent = label;
-  document.getElementById("gameTrendTitle").textContent = gamePeriod === "weekly" ? "Weekly Activity" : "Monthly Activity";
+  
   const days = gameSum(arr, "daysOut");
   const a = gameSum(arr, "approaches");
   const r = gameSum(arr, "rejections");
   const c = gameSum(arr, "closes");
-  document.getElementById("gameKDays").textContent = days;
-  document.getElementById("gameKApproaches").textContent = a;
+  const mult = gamePeriod === "monthly" ? 4 : 1;
+  document.getElementById("gameKDays").textContent = days + "/" + (2 * mult);
+  document.getElementById("gameKApproaches").textContent = a + "/" + (10 * mult);
   document.getElementById("gameKRejections").textContent = r;
   document.getElementById("gameKCloses").textContent = c;
   const closePct = a ? (c / a * 100) : 0;
@@ -7162,7 +7280,7 @@ function gameDrawPie(closes, rejections){
   if(!svg) return;
   const total = closes + rejections;
   if(!total){
-    svg.innerHTML = `<circle cx="60" cy="60" r="48" fill="#1a2636" stroke="#2a3b50" stroke-width="1"/><text x="60" y="64" text-anchor="middle" fill="#91a4bd" font-size="11">No data</text>`;
+    svg.innerHTML = `<circle cx="60" cy="60" r="48" fill="#1a2636" stroke="#2a3b50" stroke-width="1"/>`;
     return;
   }
   const cAng = (closes / total) * 360;
@@ -7182,29 +7300,28 @@ function gameDrawPie(closes, rejections){
 }
 
 function gameDrawChart(data, keys){
-  let s = "", base = 174, top = 15;
-  const series = [["daysOut","#f3c969"],["approaches","#3986ff"],["rejections","#f16c82"],["closes","#35d6a0"]];
-  const max = Math.max(5, ...data.flatMap(x => series.map(([k]) => +x[k] || 0)));
-  for(let i = 0; i < 5; i++){
-    const y = base - (base - top) * i / 4;
-    s += `<line x1="38" y1="${y}" x2="605" y2="${y}" stroke="#23364b"/><text x="28" y="${y + 4}" text-anchor="end">${Math.round(max * i / 4)}</text>`;
-  }
-  if(data.length){
-    const group = 550 / data.length;
-    data.forEach((d, i) => {
-      series.forEach(([k, col], j) => {
-        const v = +d[k] || 0;
-        const h = (base - top) * v / max;
-        const x = 48 + i * group + group * .12 + j * group * .18;
-        s += `<rect x="${x}" y="${base - h}" width="${Math.max(6, group * .14)}" height="${h}" rx="3" fill="${col}"/>`;
-      });
-      const k = keys[i] || "";
-      s += `<text x="${48 + i * group + group * .48}" y="197" text-anchor="middle">${gamePeriod === "weekly" ? "Week" : k.slice(-2)}</text>`;
-    });
-  } else {
-    s += '<text x="310" y="100" text-anchor="middle">Save a weekly entry to see your activity</text>';
-  }
-  document.getElementById("gameActivityChart").innerHTML = s;
+  const sums = {daysOut:0, approaches:0, rejections:0, closes:0};
+  data.forEach(d => {
+    sums.daysOut += +d.daysOut || 0;
+    sums.approaches += +d.approaches || 0;
+    sums.rejections += +d.rejections || 0;
+    sums.closes += +d.closes || 0;
+  });
+  const max = Math.max(1, sums.daysOut, sums.approaches, sums.rejections, sums.closes);
+  const set = (valId, barId, val) => {
+    const el = document.getElementById(valId);
+    const bar = document.getElementById(barId);
+    if(el) el.textContent = val > 0 ? String(val) : "";
+    if(bar){
+      const h = val > 0 ? Math.max(6, Math.round((val / max) * 96)) : 0;
+      bar.style.height = h + "px";
+      bar.classList.toggle("is-zero", !val);
+    }
+  };
+  set("gameActDaysVal", "gameActDaysBar", sums.daysOut);
+  set("gameActAppVal", "gameActAppBar", sums.approaches);
+  set("gameActRejVal", "gameActRejBar", sums.rejections);
+  set("gameActCloseVal", "gameActCloseBar", sums.closes);
 }
 
 function gameRenderActivitySummary(arr){
@@ -7212,9 +7329,17 @@ function gameRenderActivitySummary(arr){
     const vals = arr.map(x => x[key]).filter(Boolean);
     const yes = vals.filter(x => x === "Yes").length;
     const no = vals.filter(x => x === "No").length;
-    let content = gamePeriod === "weekly" ? (vals[0] || "Not recorded") : `${yes} Yes · ${no} No`;
-    let cls = content === "Yes" ? "yes" : content === "No" ? "no" : "";
-    return `<div class="game-summary-item"><span>${name}</span><span class="game-status ${cls}">${content}</span></div>`;
+    let content = "";
+    let cls = "";
+    if(gamePeriod === "weekly"){
+      const v = vals[0] || "";
+      if(v === "Yes"){ content = "Yes"; cls = "yes"; }
+      else if(v === "No"){ content = "No"; cls = "no"; }
+    } else {
+      if(yes || no) content = `${yes} Yes · ${no} No`;
+    }
+    const displayName = name === "Monday Office" ? "Office" : name === "Wednesday Socials" ? "Socials" : name;
+    return `<div class="game-summary-item"><span>${displayName}</span><span class="game-status ${cls}">${content}</span></div>`;
   }).join("");
 }
 
@@ -7507,16 +7632,18 @@ async function renderDashboard(){
   await loadWritingEntries();
   const {items,label}=getPeriodEntries(),arr=items.map(x=>x.data),keys=items.map(x=>x.key);
   $("writingPeriodLabel").textContent=label;
-  $("writingTrendTitle").textContent=dashboardPeriod==="weekly"?"Weekly Writing Activity":"Monthly Writing Activity";
+  
   const dev=arr.reduce((s,e)=>s+DAYS.reduce((n,d)=>n+entryDayTotal(e,"developmental",d),0),0);
   const ref=arr.reduce((s,e)=>s+DAYS.reduce((n,d)=>n+entryDayTotal(e,"refinement",d),0),0);
   const threads=arr.reduce((s,e)=>s+(Number(e.threadsExpanded)||0),0);
   const articles=arr.reduce((s,e)=>s+(Number(e.articlesCompleted)||0),0);
   const sessions=dev+ref;
-  $("developmentalSessions").textContent=dev.toLocaleString();
-  $("refinementSessions").textContent=ref.toLocaleString();
-  $("threadsExpandedTotal").textContent=threads.toLocaleString();
-  $("articlesCompleted").textContent=articles.toLocaleString();
+  const weekCount = dashboardPeriod==="monthly" ? 4 : 1;
+  const targets = {dev: 8*weekCount, ref: 10*weekCount, threads: 4*weekCount, articles: 2*weekCount};
+  $("developmentalSessions").textContent=dev+"/"+targets.dev;
+  $("refinementSessions").textContent=ref+"/"+targets.ref;
+  $("threadsExpandedTotal").textContent=threads+"/"+targets.threads;
+  $("articlesCompleted").textContent=articles+"/"+targets.articles;
   $("writingSessions").textContent=sessions.toLocaleString();
   $("publishedCount").textContent=articles.toLocaleString();
   $("typeBreakdown").innerHTML=[
@@ -7529,7 +7656,7 @@ async function renderDashboard(){
   // Inputs / Outputs activity bars
   const actMax = Math.max(1, dev, ref, threads, articles);
   const setAct = (valId, barId, val) => {
-    const el = $(valId); if(el) el.textContent = String(val);
+    const el = $(valId); if(el) el.textContent = (val && val > 0) ? String(val) : "";
     const bar = $(barId);
     if(bar){
       const h = barHeight(val, actMax, 6, 96);
@@ -7542,29 +7669,52 @@ async function renderDashboard(){
   setAct("actThreadsVal", "actThreadsBar", threads);
   setAct("actArticlesVal", "actArticlesBar", articles);
 
-  // Daily dual-bar chart (Monday–Sunday) — value sits on each bar and moves with height
-  const dayTotals = DAYS.map(day => ({
-    dev: arr.reduce((s,e)=>s+entryDayTotal(e,"developmental",day),0),
-    ref: arr.reduce((s,e)=>s+entryDayTotal(e,"refinement",day),0)
-  }));
-  const dayMax = Math.max(1, ...dayTotals.flatMap(x => [x.dev, x.ref]));
-  $("writingActivitySummary").innerHTML = dayTotals.map((t,i) => {
-    const dh = barHeight(t.dev, dayMax, 4, 48);
-    const rh = barHeight(t.ref, dayMax, 4, 48);
+  // Daily dual-bar chart — weekly: Mon–Sun; monthly: calendar days 1–N
+  let dayItems = [];
+  if(dashboardPeriod==="monthly"){
+    const [yy,mm]=currentMonthKey(periodOffset).split("-").map(Number);
+    const daysInMonth = new Date(yy, mm, 0).getDate();
+    for(let d=1; d<=daysInMonth; d++){
+      const date = new Date(yy, mm-1, d);
+      const wk = weekKey(date);
+      const dayName = DAYS[date.getDay()===0?6:date.getDay()-1];
+      const entry = entries[wk] || {};
+      dayItems.push({
+        label: String(d),
+        dev: Number(entry.developmental?.[dayName])||0,
+        ref: Number(entry.refinement?.[dayName])||0
+      });
+    }
+  }else{
+    dayItems = DAYS.map(day => ({
+      label: day.slice(0,3),
+      dev: arr.reduce((s,e)=>s+entryDayTotal(e,"developmental",day),0),
+      ref: arr.reduce((s,e)=>s+entryDayTotal(e,"refinement",day),0)
+    }));
+  }
+  const dayMax = Math.max(1, ...dayItems.flatMap(x => [x.dev, x.ref]));
+  const isMonthly = dashboardPeriod==="monthly";
+  const summaryEl = $("writingActivitySummary");
+  summaryEl.classList.toggle("is-monthly", isMonthly);
+  summaryEl.innerHTML = dayItems.map(t => {
+    const dh = barHeight(t.dev, dayMax, 4, isMonthly ? 36 : 48);
+    const rh = barHeight(t.ref, dayMax, 4, isMonthly ? 36 : 48);
     const dZero = !t.dev ? " is-zero" : "";
     const rZero = !t.ref ? " is-zero" : "";
-    return `<div class="wd-daily-col" data-day="${DAYS[i]}">
+    const dVal = t.dev ? t.dev : "";
+    const rVal = t.ref ? t.ref : "";
+    return `<div class="wd-daily-col${isMonthly?' wd-monthly':''}" data-day="${t.label}">
       <div class="wd-daily-bars">
         <div class="wd-daily-stack">
-          <span class="wd-daily-val">${t.dev}</span>
+          <span class="wd-daily-val">${dVal}</span>
           <div class="wd-daily-bar yellow${dZero}" style="height:${dh}px"></div>
         </div>
         <div class="wd-daily-stack">
-          <span class="wd-daily-val">${t.ref}</span>
+          <span class="wd-daily-val">${rVal}</span>
           <div class="wd-daily-bar blue${rZero}" style="height:${rh}px"></div>
         </div>
       </div>
-      <span class="wd-daily-label">${DAYS[i]}</span>
+      <span class="wd-daily-label">${t.label}</span>
     </div>`;
   }).join("");
 }
@@ -7577,6 +7727,19 @@ async function showSection(section){
   if(section==="dashboard")await renderDashboard();
 }
 window.showWritingWorkspaceSection = showSection;
+
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest(".writing-step-btn");
+  if(!btn) return;
+  const input = btn.parentElement.querySelector(".writing-step-input");
+  if(!input) return;
+  const step = parseInt(btn.dataset.step, 10) || 0;
+  let val = parseInt(input.value, 10) || 0;
+  val = Math.max(0, val + step);
+  input.value = val;
+  input.dispatchEvent(new Event("input", {bubbles:true}));
+  if(typeof markDirty === "function") markDirty();
+});
 document.querySelectorAll("#writingDomainPage [data-day-dev],#writingDomainPage [data-day-ref]").forEach(i=>i.addEventListener("input",()=>{updateEntryTotals();markDirty();}));
 ["threadsExpanded","articlesCompletedInput"].forEach(id=>{
   const el=document.getElementById(id);
