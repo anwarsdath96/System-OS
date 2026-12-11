@@ -1455,6 +1455,7 @@ input:focus,select:focus{border-color:rgba(96,164,239,.65);box-shadow:0 0 0 3px 
 .metric-value{font-size:21px;font-weight:680;letter-spacing:-.03em}
 .metric-small{color:#718093;font-size:10px;margin-top:3px}
 .chart-card{padding:13px 15px 11px;margin-bottom:10px}
+.chart-card.no-title{padding-top:52px}
 .chart-card-head{margin-bottom:9px}
 .chart-title{font-size:14px;font-weight:630;margin-bottom:9px}
 .chart{height:148px;gap:7px;padding:6px 4px 0;border-bottom:1px solid var(--line)}
@@ -3375,13 +3376,7 @@ body.light-mode .execution-text::placeholder{color:#9aa7b7;}
           </div>
 
           <div class="chart-card">
-            <div class="chart-card-head">
-              <div class="chart-title">Wake Up Time</div>
-              <div class="range-toggle">
-                <button class="range-btn sleep-range-7 active" onclick="setSleepDashRange(7)">This week</button>
-                <button class="range-btn sleep-range-30" onclick="setSleepDashRange(30)">Last 30 days</button>
-              </div>
-            </div>
+            <div class="chart-title">Wake Up Time</div>
             <div class="chart" id="wakeChart"></div>
           </div>
 
@@ -6258,7 +6253,7 @@ function isOutcomesComplete(row){
 }
 function isLoadedEntryDayComplete(){
   if(currentLayer===2) return isOutcomesComplete({scores:entryOutcomes});
-  const names=personalGroups[0].blocks.flat();
+  const names=personalGroups[0].blocks.flat().filter(name=>name!=="NoPMO");
   return names.every(name=>isHubSystemComplete(name, entryHub[name])) && isOutcomesComplete({scores:entryOutcomes});
 }
 function isCurrentHubComplete(name){
@@ -6319,7 +6314,6 @@ function renderEntryHub(){
     </div>
     <div class="divider"></div>
     <div class="hub-block">
-      <div class="hub-row">${hubLabel("NoPMO")}<div class="hub-controls">${yn("NoPMO","",false)}<span class="hub-extra">${hubChoice("Beta",entryHub.NoPMO.tier==="beta","tiny nopmo-beta",`setHubNoPMOTier('beta')`,entryHub.NoPMO.value!=="no")}${hubChoice("Alpha",entryHub.NoPMO.tier==="alpha","tiny nopmo-alpha",`setHubNoPMOTier('alpha')`,entryHub.NoPMO.value!=="no")}</span></div></div>
       <div class="hub-row">
         ${hubLabel("Sleep")}
         <div class="hub-controls hub-sleep-controls">
@@ -6509,13 +6503,7 @@ async function saveEntryHub(silent=false){
     const value=entryHub[name].value||"";
     writes.push(saveOrClearSystemEntry(name,selectedDate,{value},!!value));
   });
-  const noPMOPayload={value:entryHub.NoPMO.value||"",tier:entryHub.NoPMO.value==="no"?(entryHub.NoPMO.tier||""):""};
-  const hasNoPMO=!!entryHub.NoPMO.value;
-  if(hasNoPMO && noPMOPayload.value==="no" && !noPMOPayload.tier){
-    if(!silent) alert("Please select Beta or Alpha for NoPMO.");
-    return false;
-  }
-  writes.push(saveOrClearSystemEntry("NoPMO",selectedDate,noPMOPayload,hasNoPMO));
+  // NoPMO is managed outside the Entry hub (auto-Yes + standalone app for No).
   const outcomeScores={};
   Object.keys(entryOutcomes).forEach(key=>{
     if(entryOutcomes[key]!=="") outcomeScores[key]=Number(entryOutcomes[key]);
@@ -6630,7 +6618,7 @@ async function renderDateStrip(targetId="dateStrip"){
           logged[key]=isOutcomesComplete(rows[key]);
         });
       }else{
-        const names=personalGroups[0].blocks.flat();
+        const names=personalGroups[0].blocks.flat().filter(name=>name!=="NoPMO");
         const packs=await Promise.all(names.map(name=>getEntries(name,start,end)));
         const outcomeRows=await getEntries(currentOutcomeSystem(),start,end);
         const outcomeNames=currentOutcomeGroups().flatMap(group=>group.items);
@@ -6942,11 +6930,13 @@ async function renderOutcomeDashboard(){
 
 function renderChartCard(title, chartEl){
   const card=document.createElement("div");
-  card.className="chart-card";
-  const heading=document.createElement("div");
-  heading.className="chart-title";
-  heading.textContent=title;
-  card.appendChild(heading);
+  card.className="chart-card"+(title?"":" no-title");
+  if(title){
+    const heading=document.createElement("div");
+    heading.className="chart-title";
+    heading.textContent=title;
+    card.appendChild(heading);
+  }
   card.appendChild(chartEl);
   return card;
 }
@@ -7005,17 +6995,17 @@ async function renderEngineDashboard(systemName){
       if(value==="yes") return {height:"100%", barClass:"yes-bar"};
       return {height:"28%", barClass:"no-bar"};
     };
-    charts.appendChild(renderChartCard("Morning Meditation", renderBarChart("morningChart", dates, date=>medBar(data[date]?.morning))));
-    charts.appendChild(renderChartCard("Night Meditation", renderBarChart("nightChart", dates, date=>medBar(data[date]?.night))));
+    charts.appendChild(renderChartCard("Morning", renderBarChart("morningChart", dates, date=>medBar(data[date]?.morning))));
+    charts.appendChild(renderChartCard("Night", renderBarChart("nightChart", dates, date=>medBar(data[date]?.night))));
     return;
   }
 
   const yesDays=logged.filter(d=>data[d].value==="yes");
   const labels={
-    Diet:{yes:"DIET FOLLOWED", chart:"Diet Follow-through", success:"Yes", fail:"Missed"},
-    Journaling:{yes:"DAYS JOURNALED", chart:"Journaling Streak View", success:"Yes", fail:"No"},
-    NoPMO:{yes:"DAYS KEPT", chart:"Daily Commitment", success:"Yes", fail:"No"}
-  }[systemName]||{yes:"YES DAYS", chart:"Daily Result", success:"Yes", fail:"No"};
+    Diet:{yes:"DIET FOLLOWED", chart:"", success:"Yes", fail:"Missed"},
+    Journaling:{yes:"DAYS JOURNALED", chart:"", success:"Yes", fail:"No"},
+    NoPMO:{yes:"DAYS KEPT", chart:"", success:"Yes", fail:"No"}
+  }[systemName]||{yes:"YES DAYS", chart:"", success:"Yes", fail:"No"};
   const followThrough=logged.length?Math.round(yesDays.length/logged.length*100)+"%":"—";
   const streak=currentStreak(dates, d=>data[d]&&data[d].value==="yes");
   renderEngineMetrics([
@@ -7027,10 +7017,11 @@ async function renderEngineDashboard(systemName){
   charts.appendChild(renderChartCard(labels.chart, renderBarChart(systemName+"Chart", dates, date=>{
     const entry=data[date];
     if(!entry||!entry.value) return {height:"3px", barClass:"empty-bar"};
-    const showLabel = systemName === "NoPMO";
-    if(entry.value==="yes") return {valueText: showLabel ? labels.success : undefined, height:"100%", barClass:"yes-bar"};
-    if(entry.value==="off") return {valueText: showLabel ? "Off" : undefined, height:"50%", barClass:"off-bar"};
-    return {valueText: showLabel ? (entry.tier?entry.tier[0].toUpperCase()+entry.tier.slice(1):labels.fail) : undefined, height:"28%", barClass:"no-bar"};
+    if(entry.value==="yes") return {height:"100%", barClass:"yes-bar"};
+    if(entry.value==="off") return {height:"50%", barClass:"off-bar"};
+    // Only show Alpha/Beta label for NoPMO "no" entries
+    const label = (systemName === "NoPMO" && entry.tier) ? (entry.tier[0].toUpperCase()+entry.tier.slice(1)) : undefined;
+    return {valueText: label, height:"28%", barClass:"no-bar"};
   })));
 }
 
