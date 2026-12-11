@@ -5470,6 +5470,11 @@ async function renderOutcomeLineChart(){
     }).join("");
   }
 }
+function roundToNearest10Display(n){
+  n = Math.max(0, Math.min(100, Number(n) || 0));
+  const r = n % 10;
+  return r <= 5 ? n - r : n - r + 10;
+}
 function paintHealthChart(barsId, labelsId, scores, blocks){
   const byName=Object.fromEntries(scores.map(s=>[s.name,s]));
   const bars=document.getElementById(barsId);
@@ -5481,7 +5486,7 @@ function paintHealthChart(barsId, labelsId, scores, blocks){
       const band=healthBand(s.health);
       return `<div class="health-bar-col">
         <div class="health-bar ${band}" style="height:${Math.max(s.health,2)}%">
-          <span class="health-bar-value">${s.health}%</span>
+          <span class="health-bar-value">${roundToNearest10Display(s.health)}%</span>
         </div>
       </div>`;
     }).join("");
