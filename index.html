@@ -3282,6 +3282,9 @@ body.light-mode .execution-text::placeholder{color:#9aa7b7;}
         <section id="simpleTrackerPage" style="display:none">
           <div class="entry-dates" id="simpleDateStrip"></div>
           <div class="card">
+            <div id="errandsBackRow" style="display:none;margin-bottom:12px">
+              <button type="button" class="range-btn" onclick="errandsSelectedChild=null;renderWorkspace()">← Back to Errands</button>
+            </div>
             <div class="simple-tracker">
               <div class="system-card">
                 <div class="system-card-title" id="simpleTrackerQuestion"></div>
@@ -3863,6 +3866,13 @@ body.light-mode .execution-text::placeholder{color:#9aa7b7;}
             </div>
           </div>
         </section>
+        <section id="errandsMenuPage" style="display:none">
+          <div class="card">
+            <div class="card-title">Errands</div>
+            <div class="card-description">Select an item to track</div>
+            <div class="system-grid" id="errandsMenuGrid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px"></div>
+          </div>
+        </section>
         <div id="executionBlankPage" aria-label="Execution workspace">
           <div class="execution-shell">
             <div class="execution-card execution-daily-card">
@@ -3980,11 +3990,10 @@ const supabaseClient = (window.supabase && SUPABASE_URL.startsWith("https://") &
 const qualityNames = {1:"Worst",2:"Bad",3:"Okay",4:"Good",5:"Best"};
 const qualityPills = {1:"pill-worst",2:"pill-bad",3:"pill-okay",4:"pill-good",5:"pill-best"};
 const personalGroups = [
-  {title:"Systems", blocks:[["Morning","Night"],["NoPMO","Sleep","Workout","Meditation","Diet"],["Scrolling","Journaling","Stillness"]]},
-  {title:"", blocks:[["Errands"]]}
+  {title:"Systems", blocks:[["Morning","Night"],["NoPMO","Sleep","Workout","Meditation","Diet"],["Scrolling","Journaling","Stillness"]]}
 ];
 const productivityGroups = [
-  {blocks:[["Execution"]]}
+  {blocks:[["Execution","Errands"]]}
 ];
 const domainGroups = [
   {blocks:[["Writing","Fitness","Game"]]},
@@ -3992,14 +4001,15 @@ const domainGroups = [
   {blocks:[["Upskilling","Speaking","Reading"]]}
 ];
 const layerItems = {
-  1: [...personalGroups[0].blocks.flat(),"Errands"],
-  2: ["Execution"],
+  1: personalGroups[0].blocks.flat(),
+  2: ["Execution","Errands"],
   3: domainGroups.flatMap(group=>group.blocks.flat()),
   4: []
 };
 const errandsChildren = ["Wardrobe","Laundry","Groceries","Room Cleaning"];
-const personalSidebarItems = [...personalGroups.flatMap(group=>group.blocks.flat()).filter(name=>name!=="Errands"&&!errandsChildren.includes(name)),"Errands",...errandsChildren];
+const personalSidebarItems = personalGroups.flatMap(group=>group.blocks.flat());
 let errandsExpanded = false;
+let errandsSelectedChild = null;
 function personalSystemName(item){
   if(currentLayer===1 && item>=1) return personalSidebarItems[item-1]||null;
   return (layerItems[currentLayer]||[])[item-1]||null;
@@ -4268,6 +4278,8 @@ async function onSignedIn(user){
   document.getElementById("userEmail").textContent=user.email||"Signed in";
   renderSidebar();
   await renderWorkspace();
+  // Ensure recent days (last 30) are auto-Yes for NoPMO unless a No already exists
+  await ensureNoPMOYesRange(30);
   syncMobileUI();
   if(isMobileUI()) await setMobileTab(mobileTab);
 }
@@ -5008,24 +5020,7 @@ function renderSidebar(){
         }
         block.forEach(name=>{
           const index=offset++;
-          if(name==="Errands"){
-            const parent=addSidebarItem(container,"Errands",workspaceMode==="system"&&index===currentItem,()=>{
-              errandsExpanded=!errandsExpanded;
-              selectItem(index);
-            });
-            parent.setAttribute("aria-expanded",String(errandsExpanded));
-            parent.title=errandsExpanded?"Hide Errands items":"Show Errands items";
-            if(errandsExpanded){
-              errandsChildren.forEach(childName=>{
-                const childIndex=personalSidebarItems.indexOf(childName)+1;
-                const child=addSidebarItem(container,childName,workspaceMode==="system"&&childIndex===currentItem,()=>selectItem(childIndex));
-                child.style.marginLeft="14px";
-                child.style.width="calc(100% - 14px)";
-              });
-            }
-          }else{
-            addSidebarItem(container,name,workspaceMode==="system"&&index===currentItem,()=>selectItem(index));
-          }
+          addSidebarItem(container,name,workspaceMode==="system"&&index===currentItem,()=>selectItem(index));
         });
       });
     });
@@ -5036,6 +5031,7 @@ function renderSidebar(){
     line.className="divider";
     container.appendChild(line);
     addSidebarItem(container,"Execution",workspaceMode==="system"&&currentItem===1,()=>selectItem(1));
+    addSidebarItem(container,"Errands",workspaceMode==="system"&&currentItem===2,()=>{errandsSelectedChild=null;selectItem(2);});
     return;
   }
   if(currentLayer===3){
@@ -5554,7 +5550,7 @@ function resetDomainChrome(){
   if(generic) generic.style.display="none";
 }
 function hideWorkspacePages(){
-  ["todayPage","dashboardPage","analyticsPage","workoutPage","meditationPage","simpleTrackerPage","engineDashboardPage","placeholderPage","overviewPage","entryHubPage","systemDefinitionPage","mobileHomePage","executionBlankPage","gameDomainPage","writingDomainPage","fitnessDomainPage"].forEach(id=>{
+  ["todayPage","dashboardPage","analyticsPage","workoutPage","meditationPage","simpleTrackerPage","engineDashboardPage","placeholderPage","overviewPage","entryHubPage","systemDefinitionPage","mobileHomePage","executionBlankPage","gameDomainPage","writingDomainPage","fitnessDomainPage","errandsMenuPage"].forEach(id=>{
     const el=document.getElementById(id); if(el) el.style.display="none";
   });
   resetDomainChrome();
@@ -5820,6 +5816,20 @@ document.querySelectorAll("#executionEditor .execution-check").forEach(check=>{
 });
 
 
+function renderErrandsMenu(){
+  const grid=document.getElementById("errandsMenuGrid");
+  if(!grid) return;
+  grid.innerHTML=errandsChildren.map(name=>`
+    <button type="button" class="system-card" style="cursor:pointer;text-align:left;border:1px solid var(--line);background:var(--surface-2)" onclick="selectErrandsChild('${name}')">
+      <div class="system-card-title" style="display:flex;align-items:center;gap:8px">${sidebarIcon(name)} ${name}</div>
+      <div class="system-card-question" style="margin-top:6px">${simpleTrackerQuestion(name)}</div>
+    </button>
+  `).join("");
+}
+function selectErrandsChild(name){
+  errandsSelectedChild=name;
+  renderWorkspace();
+}
 async function renderWorkspace(){
   if(osMode || !currentUser) return;
   dataLoadError=false;
@@ -5855,6 +5865,27 @@ async function renderWorkspace(){
     document.getElementById("workspaceSub").textContent="";
     return;
   }
+  if(currentLayer===2 && workspaceMode==="system" && currentItem===2){
+    // Errands: show menu of children in the workspace
+    if(!errandsSelectedChild){
+      document.getElementById("errandsMenuPage").style.display="block";
+      document.getElementById("workspaceTitle").textContent="Errands";
+      document.getElementById("workspaceSub").textContent="";
+      renderErrandsMenu();
+      return;
+    }
+    // Child selected: show its simple tracker
+    const childName = errandsSelectedChild;
+    document.getElementById("workspaceTitle").textContent=childName;
+    document.getElementById("workspaceSub").textContent="";
+    document.getElementById("simpleTrackerQuestion").textContent=simpleTrackerQuestion(childName);
+    const backRow=document.getElementById("errandsBackRow");
+    if(backRow) backRow.style.display="block";
+    document.getElementById("simpleTrackerPage").style.display="block";
+    await renderDateStrip("simpleDateStrip");
+    await loadSimpleTrackerDate(childName);
+    return;
+  }
   if(workspaceMode==="overview" || (workspaceMode!=="entry" && workspaceMode!=="outcomes" && currentItem===0 && workspaceMode!=="system")){
     document.getElementById("overviewPage").style.display="block";
     document.getElementById("workspaceTitle").textContent="";
@@ -5885,7 +5916,7 @@ async function renderWorkspace(){
   const isWorkout=currentLayer===1 && systemName==="Workout";
   const isMeditation=currentLayer===1 && systemName==="Meditation";
   const isSimpleTracker=currentLayer===1 && systemName && !configuredTrackers.includes(systemName);
-  ["todayPage","dashboardPage","analyticsPage","workoutPage","meditationPage","simpleTrackerPage","engineDashboardPage","placeholderPage","systemDefinitionPage","mobileHomePage","executionBlankPage","gameDomainPage","writingDomainPage","fitnessDomainPage"].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display="none";});
+  ["todayPage","dashboardPage","analyticsPage","workoutPage","meditationPage","simpleTrackerPage","engineDashboardPage","placeholderPage","systemDefinitionPage","mobileHomePage","executionBlankPage","gameDomainPage","writingDomainPage","fitnessDomainPage","errandsMenuPage"].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display="none";});
   if(isSleep){
     document.getElementById("workspaceTitle").textContent="Sleep System";
     document.getElementById("workspaceSub").textContent="";
@@ -5906,6 +5937,8 @@ async function renderWorkspace(){
   }else if(isSimpleTracker){
     document.getElementById("workspaceTitle").textContent=systemName;
     document.getElementById("workspaceSub").textContent="";
+    const backRow=document.getElementById("errandsBackRow");
+    if(backRow) backRow.style.display="none";
     if(currentPage==="entry"){
       document.getElementById("simpleTrackerQuestion").textContent=simpleTrackerQuestion(systemName);
       document.getElementById("simpleTrackerPage").style.display="block";
@@ -6365,6 +6398,24 @@ function setHubNoPMOTier(tier){entryHub.NoPMO.tier=tier;setEntrySavedState(false
 function chooseHubSleepQuality(value){entryHub.Sleep.quality=String(value);closeNotionSelects();setEntrySavedState(false);markDirty();renderEntryHub();}
 function chooseHubSleepBand(band){entryHub.Sleep.durationBand=band;closeNotionSelects();setEntrySavedState(false);markDirty();renderEntryHub();}
 function chooseHubSleepWake(time){entryHub.Sleep.wakeTime=time;closeNotionSelects();setEntrySavedState(false);markDirty();renderEntryHub();}
+async function ensureNoPMOYes(date){
+  if(!currentUser || !date) return;
+  const rows = await getEntries("NoPMO", date, date);
+  const existing = rows[date];
+  // Only auto-Yes if there is no entry at all. A "No" from the standalone app is left untouched.
+  if(!existing || existing.value == null || existing.value === ""){
+    await saveSystemEntry("NoPMO", date, {value:"yes", tier:""});
+  }
+}
+async function ensureNoPMOYesRange(days=30){
+  if(!currentUser) return;
+  const today = new Date();
+  for(let i = 0; i < days; i++){
+    const d = new Date(today);
+    d.setDate(today.getDate() - i);
+    await ensureNoPMOYes(getDateString(d));
+  }
+}
 async function loadEntryHub(){
   dataLoadError=false;
   if(currentLayer===2){
@@ -6418,6 +6469,8 @@ async function loadEntryHub(){
     entryHub.NoPMO.value=coerceHubValue(nofap[selectedDate].value);
     entryHub.NoPMO.tier=nofap[selectedDate].tier||"";
   }
+  // Auto-Yes for NoPMO unless a No already exists from the standalone app
+  await ensureNoPMOYes(selectedDate);
   const outcomeData=(await getEntries(currentOutcomeSystem(),selectedDate,selectedDate))[selectedDate];
   entryOutcomes=blankOutcomes();
   const loadedScores=outcomeScoresFromRow(outcomeData);
