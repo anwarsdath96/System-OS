@@ -3853,7 +3853,7 @@ body.light-mode .execution-text::placeholder{color:#9aa7b7;}
           <div class="card entry-shell">
             <div class="entry-split">
               <div class="entry-pane">
-                <div class="card-title" id="systemEntryTitle">System Entry</div>
+                <div class="card-title" id="systemEntryTitle"></div>
                 <div id="entryHubBody"></div>
               </div>
               <div class="entry-pane">
@@ -3990,7 +3990,7 @@ const supabaseClient = (window.supabase && SUPABASE_URL.startsWith("https://") &
 const qualityNames = {1:"Worst",2:"Bad",3:"Okay",4:"Good",5:"Best"};
 const qualityPills = {1:"pill-worst",2:"pill-bad",3:"pill-okay",4:"pill-good",5:"pill-best"};
 const personalGroups = [
-  {title:"Systems", blocks:[["Morning","Night"],["NoPMO","Sleep","Workout","Meditation","Diet"],["Scrolling","Journaling","Stillness"]]}
+  {title:"Systems", blocks:[["Morning","Night"],["Sleep","Workout","Meditation","Diet"],["Scrolling","Journaling","Stillness"],["NoPMO"]]}
 ];
 const productivityGroups = [
   {blocks:[["Execution","Errands"]]}
@@ -4430,6 +4430,8 @@ async function saveOrClearSystemEntry(systemName,date,payload,hasData){
   return hasData ? saveSystemEntry(systemName,date,payload) : deleteSystemEntry(systemName,date);
 }
 
+let lastDomainItem = 1;
+try { lastDomainItem = parseInt(localStorage.getItem("personalOS_lastDomainItem") || "1", 10) || 1; } catch(e){}
 function selectLayer(layer){
   if(layer!==currentLayer && !protectUnsavedChanges("switch engines")) return;
   document.body.classList.remove("os-health-mode");
@@ -4441,6 +4443,14 @@ function selectLayer(layer){
     currentItem=1;
     currentPage="entry";
     workspaceMode="system";
+  }else if(layer===3){
+    currentItem = lastDomainItem || 1;
+    if(currentItem < 1 || currentItem > (layerItems[3]||[]).length) currentItem = 1;
+    const domainName = (layerItems[3]||[])[currentItem-1] || "Writing";
+    const defaultSection = (domainName==="Writing" || domainName==="Game") ? "dashboard" : "entry";
+    domainSection = defaultSection;
+    workspaceMode = "system";
+    currentPage = defaultSection;
   }else{
     currentItem=0;
     currentPage="entry";
@@ -4451,7 +4461,7 @@ function selectLayer(layer){
   document.getElementById("layer3Tab").classList.toggle("active",layer===3);
   document.getElementById("layer4Tab").classList.toggle("active",layer===4);
   document.querySelector(".os-tab").classList.remove("active");
-  tabEl("dashboardTab").classList.remove("active");
+  tabEl("dashboardTab").classList.toggle("active", layer===3 && currentPage==="dashboard");
   tabEl("analyticsTab").classList.remove("active");
   renderSidebar(); renderWorkspace();
 }
@@ -4997,7 +5007,7 @@ function renderSidebar(){
   /* sidebar title removed */
   container.innerHTML="";
   if(osMode) return;
-  addSidebarItem(container,"Overview",workspaceMode==="overview",()=>selectItem(0));
+  if(currentLayer!==3) addSidebarItem(container,"Overview",workspaceMode==="overview",()=>selectItem(0));
   if(currentLayer!==4 && currentLayer!==3){
     const entry=addSidebarItem(container,"Entry",workspaceMode==="entry",()=>selectEntry());
     entry.classList.add("entry-item");
@@ -5036,9 +5046,6 @@ function renderSidebar(){
   }
   if(currentLayer===3){
     let offset=1;
-    const overviewDivider=document.createElement("div");
-    overviewDivider.className="divider";
-    container.appendChild(overviewDivider);
     const label=document.createElement("div");
     label.className="sidebar-group";
     label.textContent="Key Domains";
@@ -5086,6 +5093,8 @@ function selectItem(item){
   if(item!==currentItem && !protectUnsavedChanges("switch workspaces")) return;
   currentItem=item;
   if(currentLayer===3 && item>0){
+    lastDomainItem = item;
+    try { localStorage.setItem("personalOS_lastDomainItem", String(item)); } catch(e){}
     const domainName = (layerItems[3]||[])[item-1]||"";
     const defaultSection = (domainName==="Writing" || domainName==="Game") ? "dashboard" : "entry";
     domainSection=defaultSection;
@@ -5895,7 +5904,7 @@ async function renderWorkspace(){
   }
   if(workspaceMode==="entry"){
     document.getElementById("entryHubPage").style.display="block";
-    document.getElementById("workspaceTitle").textContent="Entry";
+    document.getElementById("workspaceTitle").textContent="";
     document.getElementById("workspaceSub").textContent="";
     await renderDateStrip("entryHubDateStrip");
     await loadEntryHub();
@@ -6331,7 +6340,7 @@ function renderEntryHub(){
     body.innerHTML=`<div class="prod-entry-empty">${label} system fields will go here.</div>`;
     return;
   }
-  if(title) title.textContent="System Entry";
+  if(title) title.textContent="";
   const yn=(sys,field,includeOff)=>{
     const val=field?entryHub[sys][field]:entryHub[sys].value;
     const set=field?`setHubField('${sys}','${field}'`:`setHubValue('${sys}'`;
@@ -6348,10 +6357,6 @@ function renderEntryHub(){
   body.innerHTML=`
     <div class="hub-block">
       <div class="hub-row">${hubLabel("Morning")}<div class="hub-controls">${yn("Morning","",true)}</div></div>
-      <div class="hub-row">${hubLabel("Night")}<div class="hub-controls">${yn("Night","",true)}</div></div>
-    </div>
-    <div class="divider"></div>
-    <div class="hub-block">
       <div class="hub-row">
         ${hubLabel("Sleep")}
         <div class="hub-controls hub-sleep-controls">
@@ -6369,13 +6374,17 @@ function renderEntryHub(){
           </div>
         </div>
       </div>
-      <div class="hub-row">${hubLabel("Workout")}<div class="hub-controls"><span class="hub-label">Gym</span>${yn("Workout","gym",true)}<span class="hub-label">Cardio</span>${yn("Workout","cardio",true)}<span class="hub-label">Calisthenics</span>${yn("Workout","calisthenics",true)}</div></div>
       <div class="hub-row">${hubLabel("Meditation")}<div class="hub-controls"><span class="hub-label">Morning</span>${yn("Meditation","morning",false)}<span class="hub-label">Night</span>${yn("Meditation","night",false)}</div></div>
-      <div class="hub-row">${hubLabel("Diet")}<div class="hub-controls">${yn("Diet","",true)}</div></div>
     </div>
     <div class="divider"></div>
     <div class="hub-block">
+      <div class="hub-row">${hubLabel("Workout")}<div class="hub-controls"><span class="hub-label">Gym</span>${yn("Workout","gym",true)}<span class="hub-label">Cardio</span>${yn("Workout","cardio",true)}<span class="hub-label">Calisthenics</span>${yn("Workout","calisthenics",true)}</div></div>
+      <div class="hub-row">${hubLabel("Diet")}<div class="hub-controls">${yn("Diet","",true)}</div></div>
       <div class="hub-row">${hubLabel("Scrolling")}<div class="hub-controls">${yn("Scrolling","",true)}</div></div>
+    </div>
+    <div class="divider"></div>
+    <div class="hub-block">
+      <div class="hub-row">${hubLabel("Night")}<div class="hub-controls">${yn("Night","",true)}</div></div>
       <div class="hub-row">${hubLabel("Journaling")}<div class="hub-controls">${yn("Journaling","",true)}</div></div>
       <div class="hub-row">${hubLabel("Stillness")}<div class="hub-controls">${yn("Stillness","",true)}</div></div>
     </div>`;
