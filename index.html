@@ -3180,7 +3180,7 @@ body.light-mode .execution-text::placeholder{color:#9aa7b7;}
 
         <div class="workspace-head">
           <div>
-            <div class="workspace-title" id="workspaceTitle">Sleep System</div>
+            <div class="workspace-title" id="workspaceTitle">Sleep</div>
             <div class="workspace-sub" id="workspaceSub"></div>
           </div>
           <div class="workspace-head-right">
@@ -3355,7 +3355,7 @@ body.light-mode .execution-text::placeholder{color:#9aa7b7;}
         </section>
 
         <section id="dashboardPage" style="display:none">
-          <div class="metrics">
+          <div class="metrics" style="display:none">
             <div class="metric">
               <div class="metric-label" id="avgHoursLabel">AVG SLEEP · 7 DAYS</div>
               <div class="metric-value" id="avgHours">—</div>
@@ -3379,24 +3379,24 @@ body.light-mode .execution-text::placeholder{color:#9aa7b7;}
           </div>
 
           <div class="chart-card">
-            <div class="chart-title">Wake Up Time</div>
+            <div class="chart-title">Time</div>
             <div class="chart" id="wakeChart"></div>
           </div>
 
           <div class="chart-card">
-            <div class="chart-title">Sleep Quality</div>
+            <div class="chart-title">Quality</div>
             <div class="chart" id="qualityChart"></div>
           </div>
 
           <div class="chart-card">
-            <div class="chart-title">Sleep Duration</div>
+            <div class="chart-title">Duration</div>
             <div class="chart" id="hoursChart"></div>
           </div>
         </section>
 
 
         <section id="analyticsPage" style="display:none">
-          <div class="metrics">
+          <div class="metrics" style="display:none">
             <div class="metric">
               <div class="metric-label" id="analyticsAvgHoursLabel">AVG SLEEP · 7 DAYS</div>
               <div class="metric-value" id="analyticsAvgHours">—</div>
@@ -5927,7 +5927,7 @@ async function renderWorkspace(){
   const isSimpleTracker=currentLayer===1 && systemName && !configuredTrackers.includes(systemName);
   ["todayPage","dashboardPage","analyticsPage","workoutPage","meditationPage","simpleTrackerPage","engineDashboardPage","placeholderPage","systemDefinitionPage","mobileHomePage","executionBlankPage","gameDomainPage","writingDomainPage","fitnessDomainPage","errandsMenuPage"].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display="none";});
   if(isSleep){
-    document.getElementById("workspaceTitle").textContent="Sleep System";
+    document.getElementById("workspaceTitle").textContent="Sleep";
     document.getElementById("workspaceSub").textContent="";
     if(currentPage==="entry") document.getElementById("todayPage").style.display="block";
     else if(currentPage==="dashboard") document.getElementById("dashboardPage").style.display="block";
@@ -6864,7 +6864,10 @@ function currentStreak(dates, isSuccess){
   return streak;
 }
 function renderEngineMetrics(metrics){
-  document.getElementById("engineDashMetrics").innerHTML=metrics.map(m=>`
+  const el = document.getElementById("engineDashMetrics");
+  if(!el) return;
+  el.style.display = "";
+  el.innerHTML=metrics.map(m=>`
     <div class="metric">
       <div class="metric-label">${m.label}</div>
       <div class="metric-value">${m.value}</div>
@@ -7029,13 +7032,9 @@ async function renderEngineDashboard(systemName){
     const gymYes=logged.filter(d=>data[d].gym==="yes");
     const cardioYes=logged.filter(d=>data[d].cardio==="yes");
     const calisYes=logged.filter(d=>data[d].calisthenics==="yes");
-    renderEngineMetrics([
-      {label:`GYM DAYS · ${dayCount} DAYS`, value:String(gymYes.length), small:`of ${logged.length} logged`},
-      {label:`CARDIO DAYS · ${dayCount} DAYS`, value:String(cardioYes.length), small:`of ${logged.length} logged`},
-      {label:`CALISTHENICS DAYS · ${dayCount} DAYS`, value:String(calisYes.length), small:`of ${logged.length} logged`},
-      {label:"DAYS LOGGED", value:String(logged.length), small:`of ${dayCount}`},
-      {label:"LOGGING CONSISTENCY", value:consistency, small:rangeLabel.toLowerCase()}
-    ]);
+    // Metrics row removed
+    const mEl = document.getElementById("engineDashMetrics");
+    if(mEl){ mEl.innerHTML=""; mEl.style.display="none"; }
     const ynBar=(value)=>{
       if(!value) return {height:"3px", barClass:"empty-bar"};
       if(value==="yes") return {height:"100%", barClass:"yes-bar"};
