@@ -2714,6 +2714,85 @@ body.light-mode .focus-btn,
 body.light-mode .range-btn {
   color: #34465b !important;
 }
+
+/* Entry hub light-mode contrast: dates, choices, ticks, outcome groups */
+body.light-mode .date{
+  background:#eef2f6!important;
+  border-color:#c5d0dc!important;
+  color:#2a3a4d!important;
+}
+body.light-mode .date .day{color:#5d7086!important}
+body.light-mode .date.past{
+  background:#f8e4e7!important;
+  border-color:#e3b3ba!important;
+  color:#8c3a46!important;
+}
+body.light-mode .date.past .day{color:#a35a64!important}
+body.light-mode .date.future{
+  background:#dce9f8!important;
+  border-color:#b4cce6!important;
+  color:#2a5278!important;
+}
+body.light-mode .date.future .day{color:#4a6d92!important}
+body.light-mode .date.today-date{
+  background:#c8eed8!important;
+  border-color:#5dbf8a!important;
+  color:#0e5a36!important;
+}
+body.light-mode .date.selected{
+  background:#c9dff8!important;
+  border-color:#7aa7d6!important;
+  color:#16365c!important;
+}
+body.light-mode .choice,
+body.light-mode .choice.mini{
+  background:#e3e8ee!important;
+  color:#2c3e52!important;
+  border-color:#b8c4d2!important;
+}
+body.light-mode .choice:hover{
+  background:#d5dce6!important;
+  color:#1c3046!important;
+}
+body.light-mode .choice.active{
+  background:#1f6b4a!important;
+  border-color:#1f6b4a!important;
+  color:#fff!important;
+}
+body.light-mode .choice.active.no-choice{
+  background:#9d3a45!important;
+  border-color:#9d3a45!important;
+  color:#fff!important;
+}
+body.light-mode .choice.active.off-choice{
+  background:#5c6775!important;
+  border-color:#5c6775!important;
+  color:#fff!important;
+}
+body.light-mode .row-tick{
+  border-color:#8a97a8!important;
+}
+body.light-mode .outcome-group.good{background:#dff3e6!important}
+body.light-mode .outcome-group.bad{background:#f8e6e8!important}
+body.light-mode .outcome-group.focus{background:#ebe6f8!important}
+
+/* Outcome score swatches — lighter in light mode */
+body.light-mode .score-swatch.lvl-red{background:#f0b8b8!important;border-color:#e09090!important}
+body.light-mode .score-swatch.lvl-orange{background:#f5d0a8!important;border-color:#e8b87a!important}
+body.light-mode .score-swatch.lvl-blue{background:#b8ccef!important;border-color:#90b0e0!important}
+body.light-mode .score-swatch.lvl-green{background:#b8e0c4!important;border-color:#8ecaa0!important}
+body.light-mode .score-swatch.lvl-lime{background:#c8e8b8!important;border-color:#a0d090!important}
+body.light-mode .score-swatch.active.lvl-red{background:#e04545!important;border-color:#c03030!important}
+body.light-mode .score-swatch.active.lvl-orange{background:#f08a1a!important;border-color:#d07010!important}
+body.light-mode .score-swatch.active.lvl-blue{background:#4d8dff!important;border-color:#3070d0!important}
+body.light-mode .score-swatch.active.lvl-green{background:#2db866!important;border-color:#1a9050!important}
+body.light-mode .score-swatch.active.lvl-lime{background:#6ed68a!important;border-color:#4ab86a!important}
+
+body.light-mode .card.entry-shell{
+  background:#f4f6f9!important;
+  border-color:#d0d8e2!important;
+}
+
 body.light-mode .focus-btn.active,
 body.light-mode .range-btn.active {
   background: #cbd4df !important;
@@ -3110,13 +3189,6 @@ body.light-mode .execution-text::placeholder{color:#9aa7b7;}
 <div class="mobile-header">
   <div class="mobile-brand">Personal OS</div>
   <div class="mobile-header-actions">
-    <button class="theme-toggle mobile-theme-toggle" type="button" onclick="toggleTheme()"
-      aria-label="Switch to light mode" title="Switch to light mode">
-      <svg class="theme-bulb" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M9 18h6M10 21h4M8.2 14.5a7 7 0 1 1 7.6 0c-.9.6-1.4 1.5-1.5 2.5h-4.6c-.1-1-.6-1.9-1.5-2.5Z"/>
-        <path d="M12 2v1.5M4.9 4.9 6 6M2 12h1.5M20.5 12H22M18 6l1.1-1.1"/>
-      </svg>
-    </button>
     <button class="mobile-menu-btn" onclick="toggleMobileDrawer(true)">☰</button>
   </div>
 </div>
@@ -3125,13 +3197,6 @@ body.light-mode .execution-text::placeholder{color:#9aa7b7;}
   <div class="topbar">
     <button class="top-tab os-tab" onclick="selectOS()" aria-label="OS Health">
       <div class="top-title">OS Health</div>
-    </button>
-    <button class="theme-toggle" id="themeToggle" type="button" onclick="toggleTheme()"
-      aria-label="Switch to light mode" title="Switch to light mode">
-      <svg class="theme-bulb" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M9 18h6M10 21h4M8.2 14.5a7 7 0 1 1 7.6 0c-.9.6-1.4 1.5-1.5 2.5h-4.6c-.1-1-.6-1.9-1.5-2.5Z"/>
-        <path d="M12 2v1.5M4.9 4.9 6 6M2 12h1.5M20.5 12H22M18 6l1.1-1.1"/>
-      </svg>
     </button>
 
     <button class="top-tab active" id="layer1Tab" onclick="selectLayer(1)">
