@@ -1153,6 +1153,19 @@ input:focus,select:focus{border-color:#687382}
   grid-template-columns:repeat(auto-fit,minmax(0,1fr));
 }
 #engineDashMetrics .metric{min-width:0}
+/* Chart card extends up into the removed metrics space.
+   Bars stay at original size and original bottom position. */
+#engineDashboardPage #engineDashCharts > .chart-card{
+  display:flex;
+  flex-direction:column;
+  min-height:248px;
+  padding-top:100px;
+}
+#engineDashboardPage #engineDashCharts > .chart-card > .chart{
+  height:148px;
+  flex:0 0 148px;
+  margin-top:auto;
+}
 
 /* Auto-save status circle — ring style */
 .save-status-wrap{
@@ -1931,7 +1944,7 @@ input:focus,select:focus{border-color:rgba(96,164,239,.65);box-shadow:0 0 0 3px 
 
 /* Writing Domain Workspace — integrated from the standalone workspace */
 #writingDomainPage{display:none}
-#writingDomainPage .writing-stepper{display:flex;align-items:center;gap:3px}
+#writingDomainPage .writing-stepper{display:flex;align-items:center;gap:6px}
 #writingDomainPage .writing-step-btn{width:22px;height:22px;border-radius:6px;border:1px solid #2b405a;background:#111e2d;color:#c5d4e6;font-size:13px;font-weight:650;cursor:pointer;display:grid;place-items:center;flex:0 0 22px}
 #writingDomainPage .writing-step-btn:hover{background:#1a2d42;border-color:#528bd0}
 #writingDomainPage .writing-step-input{flex:1;text-align:center;min-width:0;-moz-appearance:textfield;appearance:textfield}
@@ -2211,7 +2224,7 @@ input:focus,select:focus{border-color:rgba(96,164,239,.65);box-shadow:0 0 0 3px 
 
 
 
-#writingDomainPage .writing-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+#writingDomainPage .writing-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:16px}
 #writingDomainPage .writing-day input{width:100%;box-sizing:border-box;background:#0a1421;border:1px solid #2b4058;border-radius:7px;padding:8px;color:var(--text);font:inherit;font-size:12px}
 #writingDomainPage .writing-day small.writing-day-date{color:#9eb0c5;font-size:10px;display:block;margin-top:1px;font-weight:500}
 
@@ -3539,7 +3552,7 @@ body.light-mode .execution-text::placeholder{color:#9aa7b7;}
               <section class="game-view active" id="writingEntryView">
                 <div class="game-card">
                   <div class="game-entry-head">
-                    <div><h2 class="game-h2">Weekly Writing Entry</h2></div>
+                    <div></div>
                     <div class="game-date">
                       <button aria-label="Previous week" class="game-btn game-ghost" id="writingPrevWeek">‹</button>
                       <button aria-expanded="false" class="game-date-trigger" id="writingCalendarTrigger">
@@ -3568,28 +3581,28 @@ body.light-mode .execution-text::placeholder{color:#9aa7b7;}
                     </div>
                   </div>
                   <div class="game-card" style="margin-bottom:14px">
-                    <h3 class="game-h3">Daily Activity</h3>
+                    
                     <div class="writing-days" style="margin-top:12px">
-                      <div class="writing-day"><strong>Monday</strong><small class="writing-day-date" data-day="Monday"></small><div class="day-session"><label>Developmental Writing</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-dev="Monday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div><div class="day-session"><label>Refinement Work</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-ref="Monday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div></div>
-                      <div class="writing-day"><strong>Tuesday</strong><small class="writing-day-date" data-day="Tuesday"></small><div class="day-session"><label>Developmental Writing</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-dev="Tuesday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div><div class="day-session"><label>Refinement Work</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-ref="Tuesday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div></div>
-                      <div class="writing-day"><strong>Wednesday</strong><small class="writing-day-date" data-day="Wednesday"></small><div class="day-session"><label>Developmental Writing</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-dev="Wednesday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div><div class="day-session"><label>Refinement Work</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-ref="Wednesday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div></div>
-                      <div class="writing-day"><strong>Thursday</strong><small class="writing-day-date" data-day="Thursday"></small><div class="day-session"><label>Developmental Writing</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-dev="Thursday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div><div class="day-session"><label>Refinement Work</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-ref="Thursday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div></div>
-                      <div class="writing-day"><strong>Friday</strong><small class="writing-day-date" data-day="Friday"></small><div class="day-session"><label>Developmental Writing</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-dev="Friday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div><div class="day-session"><label>Refinement Work</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-ref="Friday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div></div>
-                      <div class="writing-day"><strong>Saturday</strong><small class="writing-day-date" data-day="Saturday"></small><div class="day-session"><label>Developmental Writing</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-dev="Saturday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div><div class="day-session"><label>Refinement Work</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-ref="Saturday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div></div>
-                      <div class="writing-day"><strong>Sunday</strong><small class="writing-day-date" data-day="Sunday"></small><div class="day-session"><label>Developmental Writing</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-dev="Sunday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div><div class="day-session"><label>Refinement Work</label><div class="writing-stepper"><button type="button" class="writing-step-btn" data-step="-1">−</button><input type="number" min="0" data-day-ref="Sunday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div></div>
+                      <div class="writing-day"><strong>Monday</strong><small class="writing-day-date" data-day="Monday"></small><div class="day-session"><label>Developmental Writing</label><div class="writing-stepper"><input type="number" min="0" data-day-dev="Monday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div><div class="day-session"><label>Refinement Work</label><div class="writing-stepper"><input type="number" min="0" data-day-ref="Monday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div></div>
+                      <div class="writing-day"><strong>Tuesday</strong><small class="writing-day-date" data-day="Tuesday"></small><div class="day-session"><label>Developmental Writing</label><div class="writing-stepper"><input type="number" min="0" data-day-dev="Tuesday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div><div class="day-session"><label>Refinement Work</label><div class="writing-stepper"><input type="number" min="0" data-day-ref="Tuesday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div></div>
+                      <div class="writing-day"><strong>Wednesday</strong><small class="writing-day-date" data-day="Wednesday"></small><div class="day-session"><label>Developmental Writing</label><div class="writing-stepper"><input type="number" min="0" data-day-dev="Wednesday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div><div class="day-session"><label>Refinement Work</label><div class="writing-stepper"><input type="number" min="0" data-day-ref="Wednesday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div></div>
+                      <div class="writing-day"><strong>Thursday</strong><small class="writing-day-date" data-day="Thursday"></small><div class="day-session"><label>Developmental Writing</label><div class="writing-stepper"><input type="number" min="0" data-day-dev="Thursday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div><div class="day-session"><label>Refinement Work</label><div class="writing-stepper"><input type="number" min="0" data-day-ref="Thursday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div></div>
+                      <div class="writing-day"><strong>Friday</strong><small class="writing-day-date" data-day="Friday"></small><div class="day-session"><label>Developmental Writing</label><div class="writing-stepper"><input type="number" min="0" data-day-dev="Friday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div><div class="day-session"><label>Refinement Work</label><div class="writing-stepper"><input type="number" min="0" data-day-ref="Friday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div></div>
+                      <div class="writing-day"><strong>Saturday</strong><small class="writing-day-date" data-day="Saturday"></small><div class="day-session"><label>Developmental Writing</label><div class="writing-stepper"><input type="number" min="0" data-day-dev="Saturday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div><div class="day-session"><label>Refinement Work</label><div class="writing-stepper"><input type="number" min="0" data-day-ref="Saturday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div></div>
+                      <div class="writing-day"><strong>Sunday</strong><small class="writing-day-date" data-day="Sunday"></small><div class="day-session"><label>Developmental Writing</label><div class="writing-stepper"><input type="number" min="0" data-day-dev="Sunday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div><div class="day-session"><label>Refinement Work</label><div class="writing-stepper"><input type="number" min="0" data-day-ref="Sunday" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div></div>
                     </div>
                   </div>
                   <div class="session-summary-grid">
                     <div class="session-summary-card">
                       <h3>Developmental Writing</h3>
                       <div class="session-total">(Total Sessions) <strong id="developmentalTotal">0</strong></div>
+                      <h3 style="margin-top:14px">Refinement Work</h3>
+                      <div class="session-total">(Total Sessions) <strong id="refinementTotal">0</strong></div>
                     </div>
                     <div class="session-summary-card">
-                      <h3>Refinement Work</h3>
-                      <div class="session-total">(Total Sessions) <strong id="refinementTotal">0</strong></div>
                       <div class="session-summary-fields">
-                        <div class="writing-field"><label for="threadsExpanded">Threads Expanded</label><input id="threadsExpanded" type="number" min="0" placeholder="0"></div>
-                        <div class="writing-field"><label for="articlesCompletedInput">Articles Completed</label><input id="articlesCompletedInput" type="number" min="0" placeholder="0"></div>
+                        <div class="writing-field"><label for="threadsExpanded">Threads Expanded</label><div class="writing-stepper"><input id="threadsExpanded" type="number" min="0" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div>
+                        <div class="writing-field"><label for="articlesCompletedInput">Articles Completed</label><div class="writing-stepper"><input id="articlesCompletedInput" type="number" min="0" placeholder="0" class="writing-step-input"><button type="button" class="writing-step-btn" data-step="1">+</button></div></div>
                       </div>
                     </div>
                   </div>
