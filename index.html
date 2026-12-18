@@ -125,7 +125,7 @@ body{
 .hub-block{padding:0}
 .hub-row{
   display:grid;
-  grid-template-columns:124px 1fr;
+  grid-template-columns:168px 1fr;
   gap:8px;
   align-items:center;
   padding:4px 0;
@@ -151,10 +151,13 @@ body{
 .hub-name{display:flex;align-items:center;gap:6px;font-weight:650;font-size:12px;white-space:nowrap}
 .hub-controls,.hub-group{display:flex;flex-wrap:nowrap;gap:5px;align-items:center;min-width:0}
 .hub-label{font-size:10px;color:#858c96;margin-right:1px;white-space:nowrap}
-.hub-select{width:118px;flex:0 0 118px}
-.hub-select .notion-trigger{min-height:30px;padding:3px 8px}
-.hub-sleep-controls{margin-left:14px}
-.hub-select.wake-select{width:124px;flex:0 0 124px}
+.notion-select.hub-select{width:auto;flex:0 0 auto;min-width:0}
+.notion-select.hub-select .notion-trigger{width:auto;min-height:28px;padding:2px 4px;white-space:nowrap;justify-content:center;gap:0}
+.notion-select.hub-select .notion-pill{white-space:nowrap;padding:3px 7px}
+.hub-sleep-controls{margin-left:0;gap:6px;flex-wrap:nowrap}
+.notion-select.hub-select .notion-menu{min-width:140px;width:max-content;padding:6px}
+.notion-select.hub-select .notion-option{display:flex;width:100%;padding:4px 4px}
+.notion-select.hub-select .notion-option .notion-pill{flex:1;text-align:center;padding:5px 10px;white-space:nowrap}
 .hub-extra{display:flex;flex-wrap:nowrap;gap:4px;margin-left:8px}
 .choice.mini{padding:5px 8px;font-size:11px;min-width:38px}
 .choice.tiny{padding:4px 7px;font-size:10px;min-width:34px}
@@ -3857,7 +3860,7 @@ body.light-mode .execution-text::placeholder{color:#9aa7b7;}
                 <div id="entryHubBody"></div>
               </div>
               <div class="entry-pane">
-                <div class="card-title">Outcome Entry</div>
+                
                 <div id="outcomeHubBody"></div>
               </div>
             </div>
@@ -6354,6 +6357,15 @@ function renderEntryHub(){
   const qualityOpts=[5,4,3,2,1].map(id=>`<button type="button" class="notion-option" data-label="${qualityNames[id]}" onclick="chooseHubSleepQuality('${id}')">${notionPill(qualityNames[id],qualityPills[id])}</button>`).join("");
   const hourOpts=Object.entries(sleepDurationBands).map(([id,opt])=>`<button type="button" class="notion-option" data-label="${opt.label}" onclick="chooseHubSleepBand('${id}')">${notionPill(opt.label,opt.pill)}</button>`).join("");
   const sleepWake=entryHub.Sleep.wakeTime;
+  const fieldTick = (sys, field) => {
+    const val = entryHub[sys] && entryHub[sys][field];
+    return !!(val && val !== "");
+  };
+  const fieldLabel = (displayName, iconName, sys, field) => {
+    const tick = rowTick(fieldTick(sys, field));
+    const icon = sidebarIcon(iconName);
+    return `<div class="hub-name">${tick}${icon} ${displayName}</div>`;
+  };
   body.innerHTML=`
     <div class="hub-block">
       <div class="hub-row">${hubLabel("Morning")}<div class="hub-controls">${yn("Morning","",true)}</div></div>
@@ -6361,32 +6373,35 @@ function renderEntryHub(){
         ${hubLabel("Sleep")}
         <div class="hub-controls hub-sleep-controls">
           <div class="notion-select hub-select wake-select" id="hubWakeSelect">
-            <button type="button" class="notion-trigger" onclick="toggleNotionSelect('hubWakeSelect')">${sleepWake?notionPill(sleepWake,"pill-okay"):'<span class="notion-trigger-label">Wake up time</span>'}<span class="notion-chevron">▾</span></button>
+            <button type="button" class="notion-trigger" onclick="toggleNotionSelect('hubWakeSelect')">${sleepWake?notionPill(sleepWake,"pill-okay"):'<span class="notion-trigger-label">Wake</span>'}</button>
             <div class="notion-menu">${wakeOpts}</div>
           </div>
           <div class="notion-select hub-select" id="hubQualitySelect">
-            <button type="button" class="notion-trigger" onclick="toggleNotionSelect('hubQualitySelect')">${sleepQuality?notionPill(qualityNames[sleepQuality],qualityPills[sleepQuality]):'<span class="notion-trigger-label">Quality</span>'}<span class="notion-chevron">▾</span></button>
+            <button type="button" class="notion-trigger" onclick="toggleNotionSelect('hubQualitySelect')">${sleepQuality?notionPill(qualityNames[sleepQuality],qualityPills[sleepQuality]):'<span class="notion-trigger-label">Quality</span>'}</button>
             <div class="notion-menu">${qualityOpts}</div>
           </div>
-          <div class="notion-select hub-select" id="hubHoursSelect">
-            <button type="button" class="notion-trigger" onclick="toggleNotionSelect('hubHoursSelect')">${sleepBand?notionPill(sleepDurationBands[sleepBand].label,sleepDurationBands[sleepBand].pill):'<span class="notion-trigger-label">Hours</span>'}<span class="notion-chevron">▾</span></button>
+          <div class="notion-select hub-select hours-select" id="hubHoursSelect">
+            <button type="button" class="notion-trigger" onclick="toggleNotionSelect('hubHoursSelect')">${sleepBand?notionPill(sleepDurationBands[sleepBand].label,sleepDurationBands[sleepBand].pill):'<span class="notion-trigger-label">Hours</span>'}</button>
             <div class="notion-menu">${hourOpts}</div>
           </div>
         </div>
       </div>
-      <div class="hub-row">${hubLabel("Meditation")}<div class="hub-controls"><span class="hub-label">Morning</span>${yn("Meditation","morning",false)}<span class="hub-label">Night</span>${yn("Meditation","night",false)}</div></div>
+      <div class="hub-row">${fieldLabel("Morning Meditation","Meditation","Meditation","morning")}<div class="hub-controls">${yn("Meditation","morning",true)}</div></div>
+      <div class="hub-row">${fieldLabel("Gym","Workout","Workout","gym")}<div class="hub-controls">${yn("Workout","gym",true)}</div></div>
     </div>
     <div class="divider"></div>
     <div class="hub-block">
-      <div class="hub-row">${hubLabel("Workout")}<div class="hub-controls"><span class="hub-label">Gym</span>${yn("Workout","gym",true)}<span class="hub-label">Cardio</span>${yn("Workout","cardio",true)}<span class="hub-label">Calisthenics</span>${yn("Workout","calisthenics",true)}</div></div>
       <div class="hub-row">${hubLabel("Diet")}<div class="hub-controls">${yn("Diet","",true)}</div></div>
       <div class="hub-row">${hubLabel("Scrolling")}<div class="hub-controls">${yn("Scrolling","",true)}</div></div>
+      <div class="hub-row">${fieldLabel("Cardio","Workout","Workout","cardio")}<div class="hub-controls">${yn("Workout","cardio",true)}</div></div>
+      <div class="hub-row">${fieldLabel("Calisthenics","Calisthenics","Workout","calisthenics")}<div class="hub-controls">${yn("Workout","calisthenics",true)}</div></div>
     </div>
     <div class="divider"></div>
     <div class="hub-block">
       <div class="hub-row">${hubLabel("Night")}<div class="hub-controls">${yn("Night","",true)}</div></div>
       <div class="hub-row">${hubLabel("Journaling")}<div class="hub-controls">${yn("Journaling","",true)}</div></div>
       <div class="hub-row">${hubLabel("Stillness")}<div class="hub-controls">${yn("Stillness","",true)}</div></div>
+      <div class="hub-row">${fieldLabel("Night Meditation","Meditation","Meditation","night")}<div class="hub-controls">${yn("Meditation","night",true)}</div></div>
     </div>`;
 }
 function setEntrySavedState(saved){
@@ -7059,6 +7074,7 @@ async function renderEngineDashboard(systemName){
     const medBar=(value)=>{
       if(!value) return {height:"3px", barClass:"empty-bar"};
       if(value==="yes") return {height:"100%", barClass:"yes-bar"};
+      if(value==="off") return {height:"50%", barClass:"off-bar"};
       return {height:"28%", barClass:"no-bar"};
     };
     charts.appendChild(renderChartCard("Morning", renderBarChart("morningChart", dates, date=>medBar(data[date]?.morning))));
