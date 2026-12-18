@@ -1943,7 +1943,51 @@ input:focus,select:focus{border-color:rgba(96,164,239,.65);box-shadow:0 0 0 3px 
 
 
 /* Writing Domain Workspace — integrated from the standalone workspace */
+
+.writing-day.is-today{background:rgba(54,227,139,.10);border:1px solid rgba(54,227,139,.45);border-radius:10px;padding:8px 6px}
+.writing-day.is-today strong{color:#b9ffd8}
+
 #writingDomainPage{display:none}
+#readingDomainPage{display:none}
+
+#readingDomainPage .game-cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+#readingDomainPage .game-cal-month{font-weight:700}
+#readingDomainPage .game-cal-nav{display:flex;gap:6px}
+#readingDomainPage .game-cal-nav button,#readingDomainPage .game-cal-footer button{background:#111e2d;border:1px solid #30445d;color:var(--text);border-radius:7px;padding:5px 10px;cursor:pointer}
+#readingDomainPage .game-cal-grid{display:grid;grid-template-columns:34px repeat(7,1fr);gap:3px;text-align:center}
+#readingDomainPage .game-cal-label{font-size:11px;color:#9db0c7;padding:5px 0}
+#readingDomainPage .game-week-no{font-size:11px;color:#b9c8dc;display:grid;place-items:center}
+#readingDomainPage .game-cal-day{height:31px;border:1px solid transparent;border-radius:5px;background:#111d2b;color:#e6effc;cursor:pointer;font:12px inherit}
+#readingDomainPage .game-cal-day.outside{opacity:.42}
+#readingDomainPage .game-cal-day.past{background:#47232d;border-color:#743848}
+#readingDomainPage .game-cal-day.current{background:#164b3e;border-color:#2c9b7a}
+#readingDomainPage .game-cal-day.future{background:#193d6c;border-color:#326bb4}
+#readingDomainPage .game-cal-day.selected{outline:2px solid #f1f6ff;outline-offset:-2px;font-weight:800}
+#readingDomainPage .game-cal-footer{display:flex;justify-content:space-between;margin-top:10px}
+
+#readingDomainPage .writing-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:16px}
+#readingDomainPage .writing-day input{width:100%;box-sizing:border-box;background:#0a1421;border:1px solid #2b4058;border-radius:7px;padding:8px;color:var(--text);font:inherit;font-size:12px}
+#readingDomainPage .writing-day small{color:#9eb0c5;font-size:10px;display:block;margin-top:1px;font-weight:500}
+#readingDomainPage .writing-stepper{display:flex;align-items:center;gap:6px}
+#readingDomainPage .writing-step-btn{width:22px;height:22px;border-radius:6px;border:1px solid #2b405a;background:#111e2d;color:#c5d4e6;font-size:13px;font-weight:650;cursor:pointer;display:grid;place-items:center;flex:0 0 22px}
+#readingDomainPage .writing-step-input{flex:1;text-align:center;min-width:0;-moz-appearance:textfield;appearance:textfield}
+#readingDomainPage .writing-step-input::-webkit-outer-spin-button,#readingDomainPage .writing-step-input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+#readingDomainPage .game-shell{max-width:100%}
+#readingDomainPage .game-window{border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,rgba(13,20,28,.94),rgba(9,15,21,.94));padding:20px 22px 18px}
+#readingDomainPage .game-view{display:none}
+#readingDomainPage .game-view.active{display:block}
+#readingDomainPage .game-card{background:linear-gradient(145deg,#111d2c,#0e1825);border:1px solid #20334a;border-radius:12px;padding:16px}
+#readingDomainPage .game-entry-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+#readingDomainPage .game-btn{border:1px solid #2b405a;background:#111e2d;color:#c5d4e6;border-radius:7px;padding:6px 10px;cursor:pointer}
+#readingDomainPage .game-date{position:relative;display:flex;align-items:center;gap:9px;border:1px solid #2b405a;border-radius:10px;padding:7px 10px;background:#101b2a}
+#readingDomainPage .game-date-trigger{display:flex;align-items:center;gap:8px;border:0;background:transparent;color:var(--text);font:inherit;cursor:pointer;padding:4px 8px;min-width:145px;justify-content:center}
+#readingDomainPage .game-calendar-pop{display:none;position:absolute;z-index:40;right:0;top:calc(100% + 8px);width:330px;padding:13px;background:#0c1420;border:1px solid #30445d;border-radius:12px;box-shadow:0 18px 45px #0009}
+#readingDomainPage .game-calendar-pop.open{display:block}
+#readingDomainPage .session-summary-card{background:linear-gradient(145deg,#111d2c,#0e1825);border:1px solid #20334a;border-radius:12px;padding:14px}
+#readingDomainPage .session-summary-card h3{font-size:14px;margin:0;color:var(--text)}
+@media(max-width:850px){#readingDomainPage .writing-days{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:480px){#readingDomainPage .writing-days{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 #writingDomainPage .writing-stepper{display:flex;align-items:center;gap:6px}
 #writingDomainPage .writing-step-btn{width:22px;height:22px;border-radius:6px;border:1px solid #2b405a;background:#111e2d;color:#c5d4e6;font-size:13px;font-weight:650;cursor:pointer;display:grid;place-items:center;flex:0 0 22px}
 #writingDomainPage .writing-step-btn:hover{background:#1a2d42;border-color:#528bd0}
@@ -3713,6 +3757,49 @@ body.light-mode .execution-text::placeholder{color:#9aa7b7;}
           </div>
         </section>
 
+
+        <section id="readingDomainPage" style="display:none">
+          <div class="game-shell">
+            <div class="game-window">
+              <section class="game-view active" id="readingEntryView">
+                <div class="game-card">
+                  <div class="game-entry-head">
+                    <div></div>
+                    <div class="game-date">
+                      <button aria-label="Previous week" class="game-btn game-ghost" id="readingPrevWeek">‹</button>
+                      <button aria-expanded="false" class="game-date-trigger" id="readingCalendarTrigger">
+                        <span id="readingWeekLabel">Week</span><span class="caret">▼</span>
+                      </button>
+                      <button aria-label="Next week" class="game-btn game-ghost" id="readingNextWeek">›</button>
+                      <div class="game-calendar-pop" id="readingCalendarPop">
+                        <div class="game-cal-head">
+                          <span class="game-cal-month" id="readingCalMonth">Month 2026</span>
+                          <div class="game-cal-nav">
+                            <button aria-label="Previous month" id="readingPrevMonth">‹</button>
+                            <button aria-label="Next month" id="readingNextMonth">›</button>
+                          </div>
+                        </div>
+                        <div class="game-cal-grid" id="readingCalendarGrid"></div>
+                        <div class="game-cal-footer">
+                          <button id="readingCalToday">This week</button>
+                          <button id="readingCalClose">Close</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="game-card" style="margin-bottom:14px">
+                    <div class="writing-days" id="readingDays" style="margin-top:8px"></div>
+                  </div>
+                  <div class="session-summary-card">
+                    <h3>Total Sessions - <strong id="readingTotal">0</strong></h3>
+                  </div>
+                </div>
+              </section>
+              <section class="game-view" id="readingDashboardView"></section>
+            </div>
+          </div>
+        </section>
+
         <!-- GAME DOMAIN PAGE (integrated weekly tracker) -->
         <section id="gameDomainPage" style="display:none">
           <div class="game-shell">
@@ -4850,6 +4937,13 @@ async function performAutoSave(){
     const bullets = text.split(/\n/).map(line=>line.replace(/^\s*[•\-\*]\s*/,"").trim()).filter(Boolean);
     return !!(await persistDefinitionText("Writing", text));
   }
+  // Reading entry save
+  const readingPage=document.getElementById("readingDomainPage");
+  const readingEntry=document.getElementById("readingEntryView");
+  const readingOpen=!!(readingPage && readingEntry && readingEntry.classList.contains("active") && getComputedStyle(readingPage).display!=="none");
+  if((domainName==="Reading" && domainSection==="entry") || readingOpen){
+    if(typeof window.autoSaveReadingEntry==="function") return await window.autoSaveReadingEntry();
+  }
   // Writing entry save is handled by a bridge exposed from its scoped workspace.
   const writingPage=document.getElementById("writingDomainPage");
   const writingEntry=document.getElementById("writingEntryView");
@@ -4951,7 +5045,7 @@ document.addEventListener("click", e=>{
   if(e.target.closest("#gameDomainPage .game-yn button, #writingDomainPage .game-yn button")) markDirty();
 });
 document.addEventListener("input", e=>{
-  if(e.target.closest("#gameDomainPage, #writingDomainPage, #fitnessDomainPage, #domainSectionPanel")) markDirty();
+  if(e.target.closest("#gameDomainPage, #writingDomainPage, #readingDomainPage, #fitnessDomainPage, #domainSectionPanel")) markDirty();
 });
 document.addEventListener("change", e=>{
   // Textareas and text inputs already mark dirty on `input`. Their `change`
@@ -4960,7 +5054,7 @@ document.addEventListener("change", e=>{
   // warning. Restrict this listener to controls whose changes may not emit input.
   const target=e.target;
   if(!target.matches('select, input[type="checkbox"], input[type="radio"]')) return;
-  if(target.closest("#gameDomainPage, #writingDomainPage, #fitnessDomainPage, #domainSectionPanel")) markDirty();
+  if(target.closest("#gameDomainPage, #writingDomainPage, #readingDomainPage, #fitnessDomainPage, #domainSectionPanel")) markDirty();
 });
 // Domain Engine controls use the same status-circle lifecycle as Personal Engine.
 // Only data-changing controls are covered; section navigation is intentionally excluded.
@@ -5640,7 +5734,7 @@ function resetDomainChrome(){
   if(generic) generic.style.display="none";
 }
 function hideWorkspacePages(){
-  ["todayPage","dashboardPage","analyticsPage","workoutPage","meditationPage","simpleTrackerPage","engineDashboardPage","placeholderPage","overviewPage","entryHubPage","systemDefinitionPage","mobileHomePage","executionBlankPage","gameDomainPage","writingDomainPage","fitnessDomainPage","errandsMenuPage"].forEach(id=>{
+  ["todayPage","dashboardPage","analyticsPage","workoutPage","meditationPage","simpleTrackerPage","engineDashboardPage","placeholderPage","overviewPage","entryHubPage","systemDefinitionPage","mobileHomePage","executionBlankPage","gameDomainPage","writingDomainPage","readingDomainPage","fitnessDomainPage","errandsMenuPage"].forEach(id=>{
     const el=document.getElementById(id); if(el) el.style.display="none";
   });
   resetDomainChrome();
@@ -6006,7 +6100,7 @@ async function renderWorkspace(){
   const isWorkout=currentLayer===1 && systemName==="Workout";
   const isMeditation=currentLayer===1 && systemName==="Meditation";
   const isSimpleTracker=currentLayer===1 && systemName && !configuredTrackers.includes(systemName);
-  ["todayPage","dashboardPage","analyticsPage","workoutPage","meditationPage","simpleTrackerPage","engineDashboardPage","placeholderPage","systemDefinitionPage","mobileHomePage","executionBlankPage","gameDomainPage","writingDomainPage","fitnessDomainPage","errandsMenuPage"].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display="none";});
+  ["todayPage","dashboardPage","analyticsPage","workoutPage","meditationPage","simpleTrackerPage","engineDashboardPage","placeholderPage","systemDefinitionPage","mobileHomePage","executionBlankPage","gameDomainPage","writingDomainPage","readingDomainPage","fitnessDomainPage","errandsMenuPage"].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display="none";});
   if(isSleep){
     document.getElementById("workspaceTitle").textContent="Sleep";
     document.getElementById("workspaceSub").textContent="";
@@ -7745,13 +7839,16 @@ async function loadForm(key){
   $("writingWeekLabel").textContent=formatWeek(key);
   // Show the actual calendar date next to each weekday so spanning weeks are unambiguous
   const monday = weekStart(key);
+  const todayStr = getDateString(new Date());
   document.querySelectorAll("#writingDomainPage .writing-day-date").forEach(el => {
     const dayName = el.dataset.day;
     const idx = DAYS.indexOf(dayName);
+    const dayEl = el.closest(".writing-day");
     if(idx >= 0){
       const d = new Date(monday);
       d.setDate(monday.getDate() + idx);
       el.textContent = d.toLocaleDateString("en-US", {month:"short", day:"numeric"});
+      if(dayEl) dayEl.classList.toggle("is-today", getDateString(d)===todayStr);
     }
   });
   if(saveStatus==="dirty" || saveStatus==="saving"){
@@ -7958,7 +8055,7 @@ window.showWritingWorkspaceSection = showSection;
 
 document.addEventListener("click", (e) => {
   const btn = e.target.closest(".writing-step-btn");
-  if(!btn) return;
+  if(!btn || btn.closest("#readingDomainPage")) return;
   const input = btn.parentElement.querySelector(".writing-step-input");
   if(!input) return;
   const step = parseInt(btn.dataset.step, 10) || 0;
@@ -8019,6 +8116,7 @@ async function showWritingDomain(section){
   document.getElementById("domainSectionPanel").style.display="none";
   document.getElementById("genericPlaceholderContent").style.display="none";
   document.getElementById("gameDomainPage").style.display="none";
+  const readingPage=document.getElementById("readingDomainPage"); if(readingPage) readingPage.style.display="none";
   document.getElementById("writingDomainPage").style.display=section==="definition"?"none":"block";
   document.getElementById("workspaceTitle").textContent="Writing";
   document.getElementById("workspaceSub").textContent="";
@@ -8078,6 +8176,267 @@ renderWorkspace = async function(){
   return renderWorkspaceWithWriting();
 };
 
+
+
+// Reading Domain Workspace — Entry only, Supabase-backed
+(function(){
+  const DAYS = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+  let entries = {};
+  let entriesLoadedForUser = null;
+  let loadPromise = null;
+  let selectedWeek = null;
+  let calMonth = new Date();
+  const $ = id => document.getElementById(id);
+
+  function getDateString(d){
+    const y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,"0"), day=String(d.getDate()).padStart(2,"0");
+    return `${y}-${m}-${day}`;
+  }
+  function weekKey(d){
+    let x = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    x.setUTCDate(x.getUTCDate() + 4 - (x.getUTCDay() || 7));
+    let y = new Date(Date.UTC(x.getUTCFullYear(), 0, 1));
+    return `${x.getUTCFullYear()}-W${String(Math.ceil((((x - y) / 86400000) + 1) / 7)).padStart(2, "0")}`;
+  }
+  function weekStart(k){
+    let [y, w] = k.split("-W").map(Number);
+    let d = new Date(y, 0, 4);
+    let day = d.getDay() || 7;
+    d.setDate(d.getDate() - day + 1 + (w - 1) * 7);
+    d.setHours(0,0,0,0);
+    return d;
+  }
+  function weekDate(k){ return getDateString(weekStart(k)); }
+  function addWeek(k,n){ let d=weekStart(k); d.setDate(d.getDate()+7*n); return weekKey(d); }
+  function formatWeek(k){ return `Week ${k.slice(-2)}, ${k.slice(0,4)}`; }
+  function currentWeek(){ return weekKey(new Date()); }
+
+  function buildDays(){
+    const wrap = $("readingDays");
+    if(!wrap || wrap.dataset.built) return;
+    wrap.dataset.built = "1";
+    wrap.innerHTML = DAYS.map(day => `
+      <div class="writing-day">
+        <strong>${day}</strong>
+        <small class="reading-day-date" data-day="${day}"></small>
+        <div class="writing-stepper" style="margin-top:8px">
+          <input type="number" min="0" data-reading-day="${day}" placeholder="0" class="writing-step-input">
+          <button type="button" class="writing-step-btn" data-step="1">+</button>
+        </div>
+      </div>`).join("");
+  }
+
+  function readForm(){
+    const sessions = {};
+    document.querySelectorAll("#readingDomainPage [data-reading-day]").forEach(i=>{
+      sessions[i.dataset.readingDay] = Math.max(0, Number(i.value)||0);
+    });
+    return { weekKey: selectedWeek, sessions };
+  }
+
+  function updateTotal(){
+    const total = [...document.querySelectorAll("#readingDomainPage [data-reading-day]")].reduce((s,i)=>s+(Number(i.value)||0),0);
+    const el = $("readingTotal");
+    if(el) el.textContent = total.toLocaleString();
+  }
+
+  async function loadEntries(){
+    if(!currentUser) return false;
+    if(entriesLoadedForUser===currentUser.id) return true;
+    if(loadPromise) return loadPromise;
+    loadPromise = (async()=>{
+      dataLoadError = false;
+      const dbEntries = await getEntries("Reading");
+      if(dataLoadError){ return false; }
+      const loaded = {};
+      Object.entries(dbEntries||{}).forEach(([date,payload])=>{
+        const key = payload?.weekKey || weekKey(new Date(date+"T12:00:00"));
+        loaded[key] = { ...(payload||{}), weekKey: key };
+      });
+      entries = loaded;
+      entriesLoadedForUser = currentUser.id;
+      return true;
+    })().finally(()=>{ loadPromise = null; });
+    return loadPromise;
+  }
+
+  async function loadForm(key){
+    selectedWeek = key;
+    if(currentUser) await loadEntries();
+    if(selectedWeek !== key) return;
+    $("readingWeekLabel").textContent = formatWeek(key);
+    const monday = weekStart(key);
+    const todayStr = getDateString(new Date());
+    document.querySelectorAll("#readingDomainPage .reading-day-date").forEach(el=>{
+      const idx = DAYS.indexOf(el.dataset.day);
+      const dayEl = el.closest(".writing-day");
+      if(idx >= 0){
+        const d = new Date(monday);
+        d.setDate(monday.getDate() + idx);
+        el.textContent = d.toLocaleDateString("en-US", {month:"short", day:"numeric"});
+        if(dayEl) dayEl.classList.toggle("is-today", getDateString(d)===todayStr);
+      }
+    });
+    const e = entries[key] || { sessions: {} };
+    document.querySelectorAll("#readingDomainPage [data-reading-day]").forEach(i=>{
+      i.value = e.sessions?.[i.dataset.readingDay] ?? "";
+    });
+    updateTotal();
+    renderCalendar();
+  }
+
+  window.autoSaveReadingEntry = async function(){
+    if(!currentUser) return false;
+    const key = selectedWeek || currentWeek();
+    selectedWeek = key;
+    const payload = readForm();
+    payload.weekKey = key;
+    const ok = await saveSystemEntry("Reading", weekDate(key), payload);
+    if(ok) entries[key] = payload;
+    return !!ok;
+  };
+
+  function renderCalendar(){
+    const y = calMonth.getFullYear(), m = calMonth.getMonth();
+    $("readingCalMonth").textContent = calMonth.toLocaleDateString("en-US",{month:"long",year:"numeric"});
+    const first = new Date(y,m,1), offsetMon = (first.getDay()+6)%7, start = new Date(y,m,1-offsetMon);
+    let html = '<div class="game-cal-label">Wk</div>' + ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(x=>`<div class="game-cal-label">${x}</div>`).join("");
+    const todayKey = currentWeek();
+    for(let row=0; row<6; row++){
+      const rowStart = new Date(start); rowStart.setDate(start.getDate()+row*7);
+      const rowKey = weekKey(rowStart);
+      const cls = rowKey<todayKey?"past":rowKey>todayKey?"future":"current";
+      html += `<div class="game-week-no">${Number(rowKey.slice(-2))}</div>`;
+      for(let col=0; col<7; col++){
+        const d = new Date(rowStart); d.setDate(rowStart.getDate()+col);
+        const outside = d.getMonth()!==m, selected = weekKey(d)===selectedWeek;
+        html += `<button class="game-cal-day ${cls}${outside?" outside":""}${selected?" selected":""}" data-date="${getDateString(d)}">${d.getDate()}</button>`;
+      }
+    }
+    $("readingCalendarGrid").innerHTML = html;
+    $("readingCalendarGrid").querySelectorAll("[data-date]").forEach(b=>b.onclick=async()=>{
+      const d = new Date(b.dataset.date+"T12:00:00");
+      await loadForm(weekKey(d));
+      $("readingCalendarPop").classList.remove("open");
+      $("readingCalendarTrigger").setAttribute("aria-expanded","false");
+    });
+  }
+
+  function bindEvents(){
+    if($("readingPrevWeek")?.dataset.bound) return;
+    if(!$("readingPrevWeek")) return;
+    $("readingPrevWeek").dataset.bound = "1";
+    $("readingPrevWeek").onclick = ()=> loadForm(addWeek(selectedWeek||currentWeek(), -1));
+    $("readingNextWeek").onclick = ()=> loadForm(addWeek(selectedWeek||currentWeek(), 1));
+    $("readingCalendarTrigger").onclick = ()=>{
+      const p = $("readingCalendarPop");
+      p.classList.toggle("open");
+      $("readingCalendarTrigger").setAttribute("aria-expanded", p.classList.contains("open"));
+      if(p.classList.contains("open")){
+        const d = weekStart(selectedWeek||currentWeek());
+        calMonth = new Date(d.getFullYear(), d.getMonth(), 1);
+        renderCalendar();
+      }
+    };
+    $("readingPrevMonth").onclick = ()=>{ calMonth.setMonth(calMonth.getMonth()-1); renderCalendar(); };
+    $("readingNextMonth").onclick = ()=>{ calMonth.setMonth(calMonth.getMonth()+1); renderCalendar(); };
+    $("readingCalClose").onclick = ()=>{ $("readingCalendarPop").classList.remove("open"); $("readingCalendarTrigger").setAttribute("aria-expanded","false"); };
+    $("readingCalToday").onclick = ()=>{ loadForm(currentWeek()); calMonth = new Date(); $("readingCalendarPop").classList.remove("open"); $("readingCalendarTrigger").setAttribute("aria-expanded","false"); };
+    document.addEventListener("click", (e)=>{
+      const btn = e.target.closest("#readingDomainPage .writing-step-btn");
+      if(!btn) return;
+      const input = btn.parentElement.querySelector(".writing-step-input");
+      if(!input) return;
+      const step = parseInt(btn.dataset.step, 10) || 0;
+      let val = parseInt(input.value, 10) || 0;
+      val = Math.max(0, val + step);
+      input.value = val;
+      input.dispatchEvent(new Event("input", {bubbles:true}));
+      updateTotal();
+      if(typeof markDirty === "function") markDirty();
+    });
+    document.addEventListener("input", (e)=>{
+      if(e.target.closest("#readingDomainPage [data-reading-day]")) updateTotal();
+    });
+  }
+
+  window.showReadingWorkspaceSection = async function(section){
+    buildDays();
+    bindEvents();
+    $("readingEntryView").classList.toggle("active", section==="entry");
+    $("readingDashboardView").classList.toggle("active", section==="dashboard");
+    if(section==="entry") await loadForm(selectedWeek || currentWeek());
+  };
+})();
+
+async function showReadingDomain(section){
+  const shell = document.getElementById("domainWorkspaceShell");
+  if(shell) shell.classList.add("is-domain-active");
+  hideWorkspacePages();
+  const ph = document.getElementById("placeholderPage");
+  if(ph) ph.style.display = "none";
+  const nav = document.getElementById("domainSectionNav");
+  if(nav) nav.style.display = "flex";
+  const panel = document.getElementById("domainSectionPanel");
+  if(panel) panel.style.display = "none";
+  const generic = document.getElementById("genericPlaceholderContent");
+  if(generic) generic.style.display = "none";
+  const game = document.getElementById("gameDomainPage");
+  if(game) game.style.display = "none";
+  const writing = document.getElementById("writingDomainPage");
+  if(writing) writing.style.display = "none";
+  const fitness = document.getElementById("fitnessDomainPage");
+  if(fitness) fitness.style.display = "none";
+  const reading = document.getElementById("readingDomainPage");
+  if(reading) reading.style.display = section==="definition" ? "none" : "block";
+  document.getElementById("workspaceTitle").textContent = "Reading";
+  document.getElementById("workspaceSub").textContent = "";
+  document.querySelectorAll("#domainSectionNav .domain-section-btn").forEach(btn=>{
+    btn.classList.toggle("active", btn.dataset.domainSection===section);
+  });
+  if(section==="definition"){
+    if(reading) reading.style.display = "none";
+  } else if(window.showReadingWorkspaceSection){
+    await window.showReadingWorkspaceSection(section);
+  }
+}
+const selectDomainSectionWithReading = selectDomainSection;
+selectDomainSection = async function(section){
+  const isReading = currentLayer===3 && ((layerItems[3]||[])[currentItem-1]||"")==="Reading";
+  if(isReading && section==="definition"){
+    domainSection = section;
+    workspaceMode = "system";
+    currentPage = "definition";
+    const reading = document.getElementById("readingDomainPage");
+    if(reading) reading.style.display = "none";
+    return selectDomainSectionWithReading("definition");
+  }
+  if(isReading && ["entry","dashboard"].includes(section)){
+    domainSection = section; workspaceMode = "system"; currentPage = section;
+    tabEl("dashboardTab").classList.toggle("active", section==="dashboard");
+    tabEl("analyticsTab").classList.remove("active");
+    await showReadingDomain(section);
+    return;
+  }
+  const reading = document.getElementById("readingDomainPage");
+  if(reading) reading.style.display = "none";
+  return selectDomainSectionWithReading(section);
+};
+const renderWorkspaceWithReading = renderWorkspace;
+renderWorkspace = async function(){
+  const isReading = !osMode && currentUser && currentLayer===3 &&
+    (((layerItems[3]||[])[currentItem-1]||"")==="Reading") && workspaceMode==="system";
+  if(isReading){
+    let section = domainSection;
+    if(currentPage==="dashboard" || currentPage==="analytics") section = "dashboard";
+    if(currentPage==="entry") section = "entry";
+    await showReadingDomain(section);
+    return;
+  }
+  const reading = document.getElementById("readingDomainPage");
+  if(reading) reading.style.display = "none";
+  return renderWorkspaceWithReading();
+};
 
 // Fitness Domain Workspace integration
 function resetFitnessPlaceholderStyles(){
