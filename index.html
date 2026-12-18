@@ -7128,14 +7128,8 @@ async function renderEngineDashboard(systemName){
   }
 
   if(systemName==="Meditation"){
-    const morningYes=logged.filter(d=>data[d].morning==="yes");
-    const nightYes=logged.filter(d=>data[d].night==="yes");
-    renderEngineMetrics([
-      {label:`MORNING SESSIONS · ${dayCount} DAYS`, value:String(morningYes.length), small:`of ${logged.length} logged`},
-      {label:`NIGHT SESSIONS · ${dayCount} DAYS`, value:String(nightYes.length), small:`of ${logged.length} logged`},
-      {label:"DAYS LOGGED", value:String(logged.length), small:`of ${dayCount}`},
-      {label:"LOGGING CONSISTENCY", value:consistency, small:rangeLabel.toLowerCase()}
-    ]);
+    const mEl = document.getElementById("engineDashMetrics");
+    if(mEl){ mEl.innerHTML=""; mEl.style.display="none"; }
     const medBar=(value)=>{
       if(!value) return {height:"3px", barClass:"empty-bar"};
       if(value==="yes") return {height:"100%", barClass:"yes-bar"};
@@ -7153,14 +7147,8 @@ async function renderEngineDashboard(systemName){
     Journaling:{yes:"DAYS JOURNALED", chart:"", success:"Yes", fail:"No"},
     NoPMO:{yes:"DAYS KEPT", chart:"", success:"Yes", fail:"No"}
   }[systemName]||{yes:"YES DAYS", chart:"", success:"Yes", fail:"No"};
-  const followThrough=logged.length?Math.round(yesDays.length/logged.length*100)+"%":"—";
-  const streak=currentStreak(dates, d=>data[d]&&data[d].value==="yes");
-  renderEngineMetrics([
-    {label:`${labels.yes} · ${dayCount} DAYS`, value:String(yesDays.length), small:`${followThrough} of logged days`},
-    {label:"CURRENT STREAK", value:String(streak), small:streak===1?"day":"days"},
-    {label:"DAYS LOGGED", value:String(logged.length), small:`of ${dayCount}`},
-    {label:"LOGGING CONSISTENCY", value:consistency, small:rangeLabel.toLowerCase()}
-  ]);
+  const mEl = document.getElementById("engineDashMetrics");
+  if(mEl){ mEl.innerHTML=""; mEl.style.display="none"; }
   charts.appendChild(renderChartCard(labels.chart, renderBarChart(systemName+"Chart", dates, date=>{
     const entry=data[date];
     if(!entry||!entry.value) return {height:"3px", barClass:"empty-bar"};
