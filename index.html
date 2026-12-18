@@ -2491,7 +2491,34 @@ body.light-mode #domainWorkspaceShell .metric-small{
 
 /* Writing and Game are custom-built domain workspaces with hard-coded dark surfaces. */
 body.light-mode #gameDomainPage .game-window,
-body.light-mode #writingDomainPage .game-window{
+body.light-mode #writingDomainPage .game-window,
+
+body.light-mode #readingDomainPage .game-card{
+  background:#f7f9fc!important;border-color:#dce4ed!important;color:#34465d!important;
+}
+body.light-mode #readingDomainPage .writing-day input,
+body.light-mode #readingDomainPage .writing-step-input{
+  background:#fff!important;color:#243449!important;border-color:#d3dde8!important;
+}
+body.light-mode #readingDomainPage .writing-step-btn{
+  background:#eef3f9!important;border-color:#c5d2e0!important;color:#2c3e52!important;
+}
+body.light-mode #readingDomainPage .writing-day strong{color:#1d2b3d}
+body.light-mode #readingDomainPage .writing-day small{color:#718096}
+body.light-mode #readingDomainPage .game-date{
+  background:#f5f8fb!important;border-color:#d5dfe9!important;
+}
+body.light-mode #readingDomainPage .game-date-trigger{color:#2c3e52!important}
+body.light-mode #readingDomainPage .game-calendar-pop{
+  background:#fff!important;border-color:#dce4ed!important;
+}
+body.light-mode #readingDomainPage .game-cal-day{background:#f5f8fb!important;color:#2c3e52!important}
+body.light-mode .writing-day.is-today{
+  background:rgba(54,227,139,.18)!important;border-color:#2db866!important;
+}
+body.light-mode .writing-day.is-today strong{color:#17613b!important}
+
+body.light-mode #readingDomainPage .game-window{
   background:#fff!important;border-color:#dce4ed!important;color:#34465d!important;
 }
 body.light-mode #gameDomainPage .game-card,
@@ -2508,6 +2535,7 @@ body.light-mode #gameDomainPage .game-summary-item,
 body.light-mode #writingDomainPage .game-summary-item,
 body.light-mode #gameDomainPage .session-summary-card,
 body.light-mode #writingDomainPage .session-summary-card,
+body.light-mode #readingDomainPage .session-summary-card,
 body.light-mode #gameDomainPage .wd-breakdown-item,
 body.light-mode #writingDomainPage .wd-breakdown-item{
   background:#f7f9fc!important;border-color:#dce4ed!important;color:#34465d!important;
@@ -2519,6 +2547,7 @@ body.light-mode #gameDomainPage .game-subtab,
 body.light-mode #writingDomainPage .game-subtab,
 body.light-mode #gameDomainPage .game-btn,
 body.light-mode #writingDomainPage .game-btn,
+body.light-mode #readingDomainPage .game-btn,
 body.light-mode #writingDomainPage .wd-subtab,
 body.light-mode #writingDomainPage .wd-nav-btn{
   background:#f5f8fb!important;border-color:#d5dfe9!important;color:#53657b!important;
@@ -2700,6 +2729,7 @@ body.light-mode #gameDomainPage .game-summary-item,
 body.light-mode #writingDomainPage .game-summary-item,
 body.light-mode #gameDomainPage .session-summary-card,
 body.light-mode #writingDomainPage .session-summary-card,
+body.light-mode #readingDomainPage .session-summary-card,
 body.light-mode #gameDomainPage .wd-breakdown-item,
 body.light-mode #writingDomainPage .wd-breakdown-item{
   background:#dce1e6!important;border-color:#c1cad3!important;
