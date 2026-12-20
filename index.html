@@ -3809,7 +3809,7 @@ body.light-mode .execution-text::placeholder{color:#9aa7b7;}
                     <div class="writing-days" id="readingDays" style="margin-top:8px"></div>
                   </div>
                   <div class="session-summary-card">
-                    <h3>Total Sessions - <strong id="readingTotal">0</strong></h3>
+                    <h3>Total Sessions - <strong id="readingTotal">0</strong> /10</h3>
                   </div>
                 </div>
               </section>
@@ -6558,7 +6558,6 @@ function renderEntryHub(){
   };
   body.innerHTML=`
     <div class="hub-block">
-      <div class="hub-row">${hubLabel("Morning")}<div class="hub-controls">${yn("Morning","",true)}</div></div>
       <div class="hub-row">
         ${hubLabel("Sleep")}
         <div class="hub-controls hub-sleep-controls">
@@ -6576,6 +6575,7 @@ function renderEntryHub(){
           </div>
         </div>
       </div>
+      <div class="hub-row">${hubLabel("Morning")}<div class="hub-controls">${yn("Morning","",true)}</div></div>
       <div class="hub-row">${fieldLabel("Meditation","Meditation","Meditation","morning")}<div class="hub-controls">${yn("Meditation","morning",true)}</div></div>
       <div class="hub-row">${fieldLabel("Gym","Workout","Workout","gym")}<div class="hub-controls">${yn("Workout","gym",true)}</div></div>
     </div>
