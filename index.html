@@ -1935,6 +1935,10 @@ input:focus,select:focus{border-color:rgba(96,164,239,.65);box-shadow:0 0 0 3px 
 .writing-day.is-today{background:rgba(54,227,139,.10);border:1px solid rgba(54,227,139,.45);border-radius:10px;padding:8px 6px}
 .writing-day.is-today strong{color:#b9ffd8}
 
+.writing-day.is-locked{opacity:.45}
+.writing-day.is-locked input,.writing-day.is-locked button{pointer-events:none;cursor:not-allowed}
+
+
 #writingDomainPage{display:none}
 #readingDomainPage{display:none}
 
@@ -7866,7 +7870,12 @@ async function loadForm(key){
       const d = new Date(monday);
       d.setDate(monday.getDate() + idx);
       el.textContent = d.toLocaleDateString("en-US", {month:"short", day:"numeric"});
-      if(dayEl) dayEl.classList.toggle("is-today", getDateString(d)===todayStr);
+      const isToday = getDateString(d)===todayStr;
+      if(dayEl){
+        dayEl.classList.toggle("is-today", isToday);
+        dayEl.classList.toggle("is-locked", !isToday);
+        dayEl.querySelectorAll("input,button").forEach(ctrl=>ctrl.disabled=!isToday);
+      }
     }
   });
   if(saveStatus==="dirty" || saveStatus==="saving"){
@@ -8292,7 +8301,12 @@ renderWorkspace = async function(){
         const d = new Date(monday);
         d.setDate(monday.getDate() + idx);
         el.textContent = d.toLocaleDateString("en-US", {month:"short", day:"numeric"});
-        if(dayEl) dayEl.classList.toggle("is-today", getDateString(d)===todayStr);
+        const isToday = getDateString(d)===todayStr;
+        if(dayEl){
+          dayEl.classList.toggle("is-today", isToday);
+          dayEl.classList.toggle("is-locked", !isToday);
+          dayEl.querySelectorAll("input,button").forEach(ctrl=>ctrl.disabled=!isToday);
+        }
       }
     });
     const e = entries[key] || { sessions: {} };
