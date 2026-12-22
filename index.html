@@ -3247,7 +3247,7 @@ body.light-mode .execution-text::placeholder{color:#9aa7b7;}
 </head>
 <body>
 
-<div id="authOverlay" class="auth-overlay">
+<div id="authOverlay" class="auth-overlay" style="display:none">
   <div class="auth-card">
     <div class="auth-brand">Personal OS</div>
     <div class="auth-sub">Your personal systems, now synced through the cloud.</div>
@@ -4627,20 +4627,21 @@ function selectLayer(layer){
   document.body.classList.remove("os-health-mode");
   osMode=false;
   const osPage=document.getElementById("osPage");
-  if(osPage) osPage.classList.remove("os-dashboard-host");
+  if(osPage){ osPage.classList.remove("os-dashboard-host"); osPage.style.display="none"; }
+  const systemPage=document.getElementById("systemPage");
+  if(systemPage) systemPage.style.display="block";
   currentLayer=layer;
   if(layer===2){
     currentItem=1;
     currentPage="entry";
     workspaceMode="system";
   }else if(layer===3){
-    currentItem = lastDomainItem || 1;
-    if(currentItem < 1 || currentItem > (layerItems[3]||[]).length) currentItem = 1;
-    const domainName = (layerItems[3]||[])[currentItem-1] || "Writing";
-    const defaultSection = (domainName==="Writing" || domainName==="Game") ? "dashboard" : "entry";
-    domainSection = defaultSection;
+    currentItem = 1;
+    lastDomainItem = 1;
+    try { localStorage.setItem("personalOS_lastDomainItem", "1"); } catch(e){}
+    domainSection = "dashboard";
     workspaceMode = "system";
-    currentPage = defaultSection;
+    currentPage = "dashboard";
   }else{
     currentItem=0;
     currentPage="entry";
