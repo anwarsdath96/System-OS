@@ -1942,6 +1942,18 @@ input:focus,select:focus{border-color:rgba(96,164,239,.65);box-shadow:0 0 0 3px 
 #writingDomainPage{display:none}
 #readingDomainPage{display:none}
 
+#readingDomainPage .reading-total-row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+#readingDomainPage .reading-total-row h3{margin:0;flex:0 0 auto}
+#readingDomainPage .reading-progress{position:relative;flex:1;max-width:none;height:28px;background:#1a2838;border-radius:8px;overflow:hidden;margin-left:24px}
+#readingDomainPage .reading-progress-bar{position:absolute;left:0;top:0;height:100%;transition:width .3s}
+#readingDomainPage .reading-progress-bar.green{background:#4fd18a;border-radius:8px 0 0 8px}
+#readingDomainPage .reading-progress-bar.pink{background:#c94b6e;border-radius:0 8px 8px 0}
+
+#readingDomainPage .reading-progress-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:650;color:#fff}
+body.light-mode #readingDomainPage .reading-progress{background:#e4eaf1}
+body.light-mode #readingDomainPage .reading-progress-label{color:#1d2b3d}
+
+
 #readingDomainPage .game-cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 #readingDomainPage .game-cal-month{font-weight:700}
 #readingDomainPage .game-cal-nav{display:flex;gap:6px}
@@ -3814,8 +3826,13 @@ body.light-mode .execution-text::placeholder{color:#9aa7b7;}
                   <div class="game-card" style="margin-bottom:14px">
                     <div class="writing-days" id="readingDays" style="margin-top:8px"></div>
                   </div>
-                  <div class="session-summary-card">
+                  <div class="session-summary-card reading-total-row">
                     <h3>Total Sessions - <strong id="readingTotal">0</strong> /10</h3>
+                    <div class="reading-progress">
+                      <div class="reading-progress-bar green" id="readingProgressGreen" style="width:0%"></div>
+                      <div class="reading-progress-bar pink" id="readingProgressPink" style="width:0%"></div>
+                      <span class="reading-progress-label" id="readingProgressLabel">0%</span>
+                    </div>
                   </div>
                 </div>
               </section>
@@ -8268,6 +8285,20 @@ renderWorkspace = async function(){
     const total = [...document.querySelectorAll("#readingDomainPage [data-reading-day]")].reduce((s,i)=>s+(Number(i.value)||0),0);
     const el = $("readingTotal");
     if(el) el.textContent = total.toLocaleString();
+    const pct = Math.round(total / 10 * 100);
+    const green = $("readingProgressGreen");
+    const pink = $("readingProgressPink");
+    const label = $("readingProgressLabel");
+    if(pct <= 100){
+      if(green) green.style.width = pct + "%";
+      if(pink) pink.style.width = "0%";
+    } else {
+      const greenShare = (100 / pct) * 100;
+      const pinkShare = 100 - greenShare;
+      if(green) green.style.width = greenShare + "%";
+      if(pink){ pink.style.left = greenShare + "%"; pink.style.width = pinkShare + "%"; }
+    }
+    if(label) label.textContent = pct + "%";
   }
 
   async function loadEntries(){
